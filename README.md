@@ -55,13 +55,15 @@ Im Browser wird der Artikel sofort ausgeblendet; steht er nach 2 Tagen noch da, 
 
 ## Artikel manuell hinzufügen
 
-Oben im Dashboard gibt es ein Feld „Artikel manuell hinzufügen“. Einen Link aus einem anderen Browser-Tab
-irgendwo auf die Seite ziehen (oder einfügen), optional Titel und Excel-Blatt wählen, „Hinzufügen“ klicken
-und das vorausgefüllte GitHub-Issue absenden. Mehrere Links auf einmal gehen auch.
+Oben im Dashboard gibt es ein Feld „Artikel manuell hinzufügen“. Links aus anderen Browser-Tabs irgendwo auf
+die Seite ziehen oder in das Feld einfügen. Sie landen in einer Sammelliste, in der Sie je Link optional einen
+Titel und das Excel-Blatt angeben können. Zum Schluss „… Artikel an GitHub senden“ klicken: Es öffnet sich
+ein einziges GitHub-Fenster für alle gesammelten Links, das Sie nur noch absenden.
 
-- Der Artikel steht sofort in Ihrer Liste und kann für Excel ausgewählt werden.
-- Der nächste Lauf (spätestens nach 3 Stunden) lädt die Seite, übernimmt Titel, Anriss, Datum und Medium,
-  speichert den Artikel dauerhaft und schließt das Issue. Ist die Seite gesperrt, wird nur der Link übernommen.
+- Gesammelte Artikel stehen sofort in Ihrer Liste und können für Excel ausgewählt werden, auch vor dem Senden.
+- Der nächste Lauf (spätestens nach 3 Stunden) lädt die Seiten, übernimmt Titel, Anriss, Datum und Medium,
+  speichert die Artikel dauerhaft und schließt das Issue. Ist eine Seite gesperrt, wird nur der Link
+  (und Ihr Titel) übernommen.
 - Manuell hinzugefügte Artikel sind mit „manuell“ markiert und werden von der KI nur zusammengefasst,
   nie wegen niedriger Relevanz entfernt.
 

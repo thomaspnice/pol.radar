@@ -212,15 +212,16 @@ def test_manuell_hinzufuegen():
     issues = [
         {"number": 5, "state": "open", "title": "Artikel hinzufügen: https://k21.de/a", "author_association": "OWNER",
          "body": "https://k21.de/a?utm_source=x\n\nKategorie: Behörde\nTitel: Eigener Titel\n\nAus dem Medienmonitor."},
-        {"number": 6, "state": "open", "title": "Artikel hinzufügen: https://k21.de/b (+1 weitere)", "author_association": "OWNER",
-         "body": "https://k21.de/b\nhttps://k21.de/kaputt\n\nKategorie: Unsinn"},
+        {"number": 6, "state": "open", "title": "Artikel hinzufügen: 2 Artikel", "author_association": "OWNER",
+         "body": "https://k21.de/b | Unsinn\nhttps://k21.de/kaputt | Europa | Titel mit | Strich\n\nAus dem Medienmonitor (je Zeile: Link | Blatt | Titel)."},
         {"number": 7, "state": "closed", "title": "Artikel hinzufügen: https://k21.de/c", "author_association": "OWNER", "body": "https://k21.de/c"},
         {"number": 8, "state": "open", "title": "Artikel hinzufügen: https://boese.de", "author_association": "NONE", "body": "https://boese.de"},
     ]
     fb = scan.lade_feedback(get=lambda u: issues)
     assert [f["nummer"] for f in fb] == [5, 6, 7]                      # Fremde zählen nicht
-    assert fb[0]["kategorie"] == "Behörde" and fb[0]["titel"] == "Eigener Titel"
-    assert fb[1]["kategorie"] == "Presse" and len(fb[1]["urls"]) == 2   # unbekannte Kategorie -> Presse
+    assert fb[0]["artikel"] == [{"url": "https://k21.de/a?utm_source=x", "kategorie": "Behörde", "titel": "Eigener Titel"}]  # altes Format
+    assert fb[1]["artikel"] == [{"url": "https://k21.de/b", "kategorie": "Presse", "titel": ""},      # unbekanntes Blatt -> Presse
+                                {"url": "https://k21.de/kaputt", "kategorie": "Europa", "titel": "Titel mit | Strich"}]
     heute = datetime.now(timezone.utc).isoformat()
     def seite(u):
         if "kaputt" in u: raise RuntimeError("403")
@@ -235,7 +236,8 @@ def test_manuell_hinzufuegen():
     assert b["auszug"] == "Der Städtetag fordert eine Neuordnung." and b["datum"].startswith(heute[:10])
     assert b["treffer"] == ["Registermodernisierung"] and b["tonalitaet"] == "unbewertet"
     assert "https://k21.de/b" not in gesehen                          # war gesehen, wird trotzdem aufgenommen
-    assert kaputt["titel"] == "https://k21.de/kaputt" and kaputt["organisation"] == "k21.de"  # Seite gesperrt
+    assert kaputt["titel"] == "Titel mit | Strich" and kaputt["kategorie"] == "Europa"  # Seite gesperrt: Titel aus der Meldung
+    assert kaputt["organisation"] == "k21.de"
     neu2, _ = scan.manuell_hinzufuegen(neu, gesehen, fb, cfg, get=seite)
     assert neu2 == []                                                  # schon im Bestand: nicht doppelt
 

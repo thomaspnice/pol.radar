@@ -61,7 +61,12 @@
   .drop .zeile { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
   .drop input, .drop select { padding:8px 11px; border:1px solid var(--line); border-radius:10px; background:var(--bg); color:var(--text); font:inherit; font-size:.9rem; min-width:0; }
   .drop input:focus, .drop select:focus { outline:none; border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft); }
-  #neuUrl { flex:2 1 260px; } #neuTitel { flex:2 1 200px; }
+  #neuUrl { flex:2 1 260px; }
+  #sammel .s { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:6px; }
+  #sammel .u { flex:1 1 220px; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:.85rem; color:var(--accent); }
+  #sammel input { flex:2 1 220px; }
+  #sammel .x { padding:2px 10px; background:transparent; color:var(--muted); border:1px solid var(--line); }
+  #sammel .x:hover { color:var(--neg); border-color:var(--neg); filter:none; }
   #neuHinweis:empty { display:none; } #neuHinweis { margin-top:6px; }
   .chip.manuell { background:var(--warn-bg); color:var(--warn); }
   .melden { margin-left:auto; padding:1px 9px; font-size:.76rem; font-weight:500; background:transparent; color:var(--muted); border:1px solid var(--line); border-radius:999px; }
@@ -90,12 +95,16 @@
     <label><input type="checkbox" id="nurSel"> nur ausgewählte</label>
   </div>
   <div id="drop" class="drop" hidden>
-    <strong>Artikel manuell hinzufügen:</strong> Link aus einem anderen Tab hierher ziehen oder einfügen.
+    <strong>Artikel manuell hinzufügen:</strong> Links aus anderen Tabs auf die Seite ziehen oder hier einfügen.
+    Sie werden gesammelt und zum Schluss gemeinsam in einem GitHub-Fenster abgeschickt.
     <div class="zeile">
-      <input id="neuUrl" type="text" placeholder="https://… (mehrere Links durch Leerzeichen getrennt)" aria-label="Links">
-      <input id="neuTitel" type="text" placeholder="Titel (optional, sonst von der Seite)" aria-label="Titel">
-      <select id="neuKat" aria-label="Blatt in der Excel-Datei"></select>
-      <button id="neuOk" disabled>Hinzufügen</button>
+      <input id="neuUrl" type="text" placeholder="Link einfügen (oder eintippen und Enter)" aria-label="Link">
+      <select id="neuKat" aria-label="Blatt in der Excel-Datei für neue Links" title="Blatt in der Excel-Datei für neue Links"></select>
+    </div>
+    <div id="sammel"></div>
+    <div class="zeile" id="sammelFuss" hidden>
+      <button id="senden">Senden</button>
+      <button id="verwerfen" class="sec">Liste leeren</button>
     </div>
     <div class="sub" id="neuHinweis"></div>
   </div>
@@ -133,7 +142,7 @@ const REPO = (() => {
 })();
 
 function melden(x) {
-  if (x.lokal) { delete manuellLokal[x.url]; manuellSpeichern(); alle = mischen(); render(); return; }
+  if (x.lokal) { delete manuellLokal[x.url]; manuellSpeichern(); sammelAnzeigen(); alle = mischen(); render(); return; }
   const titel = ("Nicht relevant: " + (x.titel || x.url)).slice(0, 240);
   const text = x.url + "\n\nAus dem Medienmonitor gemeldet. Der nächste Lauf entfernt den Artikel und zeigt ihn der KI "
     + "als Beispiel für nicht relevante Artikel.";
@@ -144,14 +153,17 @@ function melden(x) {
   render();
 }
 
-// ---- Manuell hinzufügen: Issue „Artikel hinzufügen: …“; bis zum nächsten Lauf nur lokal sichtbar ----
+// ---- Manuell hinzufügen: Links sammeln, dann EIN Issue „Artikel hinzufügen: …“ für alle ----
+// Gesammelte Links stehen sofort (lokal) in der Liste. Nach dem Absenden übernimmt sie der nächste Lauf.
 const MANUELL = "medienmonitor_manuell_v1";
 let manuellLokal = {}, server = [];
 try { manuellLokal = JSON.parse(localStorage.getItem(MANUELL) || "{}"); } catch { manuellLokal = {}; }
-for (const [u, x] of Object.entries(manuellLokal)) if (Date.now() - (x.hinzugefuegt || 0) > 2 * 864e5) delete manuellLokal[u];
+// Abgesendete nach 2 Tagen vergessen (dann wohl nicht abgeschickt); ungesendete bleiben bis zum Senden.
+for (const x of Object.values(manuellLokal)) if (!("gesendet" in x)) x.gesendet = x.hinzugefuegt || Date.now();  // Einträge der Vorversion waren schon gesendet
+for (const [u, x] of Object.entries(manuellLokal)) if (x.gesendet && Date.now() - (x.gesendet || 0) > 2 * 864e5) delete manuellLokal[u];
 function manuellSpeichern() { try { localStorage.setItem(MANUELL, JSON.stringify(manuellLokal)); } catch {} }
 
-function urlsAus(text) { return [...new Set((text || "").match(/https?:\/\/[^\s<>"]+/g) || [])]; }
+function urlsAus(text) { return [...new Set((text || "").match(/https?:\/\/[^\s<>"|]+/g) || [])]; }
 function normUrl(u) {   // wie normalize_url im Scanner: Tracking-Parameter, Anker und Schluss-Schrägstrich weg
   try {
     const p = new URL(u);
@@ -165,48 +177,87 @@ function mischen() {   // lokale Einträge zeigen, bis der Lauf sie übernommen 
   manuellSpeichern();
   return [...Object.values(manuellLokal).sort((a, b) => b.hinzugefuegt - a.hinzugefuegt), ...server];
 }
+const offen = () => Object.values(manuellLokal).filter(x => !x.gesendet).sort((a, b) => a.hinzugefuegt - b.hinzugefuegt);
 
-function neuPruefen() {
-  const u = urlsAus($("neuUrl").value);
-  $("neuOk").disabled = !u.length;
-  $("neuTitel").disabled = u.length > 1;
-  $("neuHinweis").textContent = u.length > 1 ? u.length + " Links erkannt. Titel kommen von den Seiten." : "";
-}
-
-function hinzufuegen() {
-  const urls = urlsAus($("neuUrl").value); if (!urls.length) return;
-  const kat = $("neuKat").value, titel = urls.length === 1 ? $("neuTitel").value.trim() : "";
-  const issueTitel = ("Artikel hinzufügen: " + (titel || urls[0]) + (urls.length > 1 ? " (+" + (urls.length - 1) + " weitere)" : "")).slice(0, 240);
-  const text = urls.join("\n") + "\n\nKategorie: " + kat + (titel ? "\nTitel: " + titel : "")
-    + "\n\nAus dem Medienmonitor. Der nächste Lauf liest Titel, Anriss und Datum von der Seite und übernimmt den Artikel.";
-  window.open("https://github.com/" + REPO + "/issues/new?title=" + encodeURIComponent(issueTitel)
-    + "&body=" + encodeURIComponent(text), "_blank", "noopener");
-  const jetzt = Date.now();
+function sammeln(urls) {
+  const da = new Set(server.map(x => normUrl(x.url)));
+  let neu = 0, doppelt = 0;
   for (const u of urls) {
     const n = normUrl(u);
+    if (manuellLokal[n] || da.has(n)) { doppelt++; continue; }
     let org = ""; try { org = new URL(u).hostname.replace(/^www\./, ""); } catch {}
-    manuellLokal[n] = { url: n, titel: titel || u, kategorie: kat, organisation: org, quelle: "Manuell hinzugefügt",
-      datum: new Date(jetzt).toISOString(), tonalitaet: "unbewertet", treffer: [], themenfelder: [],
-      manuell: true, lokal: true, hinzugefuegt: jetzt };
+    manuellLokal[n] = { url: n, titel: "", kategorie: $("neuKat").value, organisation: org, quelle: "Manuell hinzugefügt",
+      datum: new Date().toISOString(), tonalitaet: "unbewertet", treffer: [], themenfelder: [],
+      manuell: true, lokal: true, hinzugefuegt: Date.now() + neu, gesendet: 0 };
+    neu++;
   }
   manuellSpeichern();
-  $("neuUrl").value = ""; $("neuTitel").value = ""; neuPruefen();
-  $("neuHinweis").textContent = "Bitte das Issue im neuen Tab absenden. Der Artikel steht schon in der Liste und kann "
-    + "für Excel ausgewählt werden; Titel und Anriss ergänzt der nächste Lauf (spätestens in 3 Stunden).";
-  alle = mischen(); render();
+  $("neuHinweis").textContent = doppelt ? doppelt + (doppelt === 1 ? " Link war" : " Links waren") + " schon vorhanden." : "";
+  sammelAnzeigen(); alle = mischen(); render();
+}
+
+function sammelAnzeigen() {
+  const liste = offen(), box = $("sammel");
+  box.replaceChildren();
+  for (const x of liste) {
+    const z = el("div", "s");
+    const a = el("a", "u", x.url.replace(/^https?:\/\/(www\.)?/, "")); a.href = x.url; a.target = "_blank"; a.rel = "noopener noreferrer"; a.title = x.url;
+    const t = el("input"); t.type = "text"; t.placeholder = "Titel (optional, sonst von der Seite)"; t.value = x.titel || "";
+    t.addEventListener("input", () => { x.titel = t.value; manuellSpeichern(); });
+    t.addEventListener("change", () => { alle = mischen(); render(); });
+    const k = el("select"); k.title = "Blatt in der Excel-Datei";
+    for (const n of KATEGORIEN) { const o = el("option", null, n); o.value = n; k.append(o); }
+    k.value = x.kategorie;
+    k.addEventListener("change", () => { x.kategorie = k.value; manuellSpeichern(); alle = mischen(); render(); });
+    const weg = el("button", "x", "×"); weg.title = "Aus der Liste entfernen";
+    weg.addEventListener("click", () => { delete manuellLokal[x.url]; manuellSpeichern(); sammelAnzeigen(); alle = mischen(); render(); });
+    z.append(a, t, k, weg); box.append(z);
+  }
+  $("sammelFuss").hidden = !liste.length;
+  $("senden").textContent = liste.length === 1 ? "1 Artikel an GitHub senden" : liste.length + " Artikel an GitHub senden";
+}
+
+function senden() {
+  const liste = offen(); if (!liste.length) return;
+  const fuss = "\n\nAus dem Medienmonitor (je Zeile: Link | Blatt | Titel). Der nächste Lauf liest Titel, Anriss und Datum von der Seite.";
+  const zeilen = [], mit = [];
+  for (const x of liste) {   // GitHub-Adressen dürfen nicht beliebig lang werden: Rest beim nächsten Klick
+    const z = x.url + " | " + x.kategorie + (x.titel && x.titel.trim() ? " | " + x.titel.trim().replace(/\s+/g, " ") : "");
+    if (mit.length && encodeURIComponent(zeilen.concat(z).join("\n") + fuss).length > 6500) break;
+    zeilen.push(z); mit.push(x);
+  }
+  const titel = mit.length === 1 ? "Artikel hinzufügen: " + (mit[0].titel.trim() || mit[0].url) : "Artikel hinzufügen: " + mit.length + " Artikel";
+  window.open("https://github.com/" + REPO + "/issues/new?title=" + encodeURIComponent(titel.slice(0, 240))
+    + "&body=" + encodeURIComponent(zeilen.join("\n") + fuss), "_blank", "noopener");
+  const jetzt = Date.now();
+  for (const x of mit) x.gesendet = jetzt;
+  manuellSpeichern(); sammelAnzeigen(); alle = mischen(); render();
+  const rest = liste.length - mit.length;
+  $("neuHinweis").textContent = "Bitte das Issue im neuen Tab absenden. Der nächste Lauf (spätestens in 3 Stunden) ergänzt Titel und Anriss."
+    + (rest ? " " + rest + " Links passten nicht mehr hinein: bitte noch einmal „senden“ klicken." : "");
 }
 
 function hatText(e) { const t = e.dataTransfer && [...e.dataTransfer.types]; return t && (t.includes("text/uri-list") || t.includes("text/plain")); }
-function fremdesFeld(e) { const f = e.target.closest && e.target.closest("input, textarea"); return f && f.id !== "neuUrl" && f.id !== "neuTitel"; }
+function fremdesFeld(e) { const f = e.target.closest && e.target.closest("input, textarea"); return f && f.id !== "neuUrl"; }
 
 if (REPO) {
   $("drop").hidden = false;
   for (const k of KATEGORIEN) { const o = el("option", null, k); o.value = k; $("neuKat").append(o); }
   $("neuKat").value = "Presse";
-  $("neuUrl").addEventListener("input", neuPruefen);
-  $("neuUrl").addEventListener("keydown", e => { if (e.key === "Enter" && !$("neuOk").disabled) hinzufuegen(); });
-  $("neuTitel").addEventListener("keydown", e => { if (e.key === "Enter" && !$("neuOk").disabled) hinzufuegen(); });
-  $("neuOk").addEventListener("click", hinzufuegen);
+  $("neuUrl").addEventListener("paste", e => {
+    const u = urlsAus(e.clipboardData.getData("text"));
+    if (u.length) { e.preventDefault(); sammeln(u); }
+  });
+  $("neuUrl").addEventListener("keydown", e => {
+    if (e.key !== "Enter") return;
+    const u = urlsAus($("neuUrl").value);
+    if (u.length) { sammeln(u); $("neuUrl").value = ""; }
+  });
+  $("senden").addEventListener("click", senden);
+  $("verwerfen").addEventListener("click", () => {
+    for (const x of offen()) delete manuellLokal[x.url];
+    manuellSpeichern(); sammelAnzeigen(); $("neuHinweis").textContent = ""; alle = mischen(); render();
+  });
   // Ablegen überall auf der Seite (außer in den Bearbeitungsfeldern der Artikel)
   let tiefe = 0;
   document.addEventListener("dragenter", e => { if (hatText(e) && !fremdesFeld(e)) { tiefe++; $("drop").classList.add("aktiv"); } });
@@ -217,15 +268,13 @@ if (REPO) {
     if (fremdesFeld(e)) return;
     const u = urlsAus(e.dataTransfer.getData("text/uri-list") || e.dataTransfer.getData("text/plain"));
     if (!u.length) return;
-    e.preventDefault();
-    $("neuUrl").value = [...new Set([...urlsAus($("neuUrl").value), ...u])].join(" ");
-    neuPruefen();
-    $("drop").scrollIntoView({ block: "nearest", behavior: "smooth" });
-    if (!$("neuTitel").disabled) $("neuTitel").focus();
+    e.preventDefault(); $("neuUrl").value = "";
+    sammeln(u);
   });
+  sammelAnzeigen();
 }
 
-try { auswahl = JSON.parse(localStorage.getItem(SPEICHER) || "{}"); } catch { auswahl = {}; }
+
 function speichern() { try { localStorage.setItem(SPEICHER, JSON.stringify(auswahl)); } catch {} zaehlerAktualisieren(); }
 
 function sicherLink(u) { try { const p = new URL(u); return /^https?:$/.test(p.protocol) ? p.href : null; } catch { return null; } }
@@ -300,7 +349,8 @@ function karte(x) {
   const t = el(link ? "a" : "span", "t", x.titel || x.url);
   if (link) { t.href = link; t.target = "_blank"; t.rel = "noopener noreferrer"; }
   body.append(t);
-  if (x.lokal) body.append(el("p", "sum", "Wird beim nächsten Lauf übernommen (Titel, Anriss und Datum von der Seite)."));
+  if (x.lokal) body.append(el("p", "sum", x.gesendet ? "Wird beim nächsten Lauf übernommen (Titel, Anriss und Datum von der Seite)."
+    : "Noch nicht abgeschickt: oben in der Sammelliste „senden“ klicken."));
   if (x.zusammenfassung) body.append(el("p", "sum", x.zusammenfassung));
   else if (x.auszug) body.append(el("p", "sum", anriss(x.auszug)));
   const m = el("div", "meta");

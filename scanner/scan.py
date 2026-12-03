@@ -219,11 +219,26 @@ def lade_feedback(get=None):
         if titel.startswith(FEEDBACK_PRAEFIX):
             out.append({**basis, "art": "nicht_relevant", "titel": titel[len(FEEDBACK_PRAEFIX):].strip()})
         elif titel.startswith(HINZU_PRAEFIX):
-            kat = re.search(r"^Kategorie:\s*(.+?)\s*$", body, re.M)
-            vorgabe = re.search(r"^Titel:\s*(.+?)\s*$", body, re.M)
-            out.append({**basis, "art": "hinzufuegen", "titel": vorgabe.group(1) if vorgabe else "",
-                        "kategorie": kat.group(1) if kat and kat.group(1) in KATEGORIEN else "Presse"})
+            out.append({**basis, "art": "hinzufuegen", "artikel": _hinzu_zeilen(body)})
     return out
+
+
+def _hinzu_zeilen(body):
+    """Je Zeile „Link | Blatt | Titel“ (Blatt und Titel optional). Ältere Meldungen: Links je Zeile und darunter
+    „Kategorie: …“ / „Titel: …“ für alle (Titel nur bei einem einzigen Link)."""
+    kat = re.search(r"^Kategorie:\s*(.+?)\s*$", body, re.M)
+    vorgabe = re.search(r"^Titel:\s*(.+?)\s*$", body, re.M)
+    standard = kat.group(1) if kat and kat.group(1) in KATEGORIEN else "Presse"
+    artikel = []
+    for zeile in body.splitlines():
+        m = re.match(r"^\s*(https?://[^\s|<>\"]+)\s*(?:\|\s*([^|]*?)\s*)?(?:\|\s*(.*?)\s*)?$", zeile)
+        if not m or any(a["url"] == m.group(1) for a in artikel):
+            continue
+        k = (m.group(2) or "").strip()
+        artikel.append({"url": m.group(1), "kategorie": k if k in KATEGORIEN else standard, "titel": (m.group(3) or "").strip()})
+    if vorgabe and len(artikel) == 1 and not artikel[0]["titel"]:
+        artikel[0]["titel"] = vorgabe.group(1)
+    return artikel
 
 
 def _meta(html, *namen):
@@ -298,11 +313,11 @@ def manuell_hinzufuegen(bestand, gesehen, fb, cfg, get=None):
     for f in fb:
         if f["art"] != "hinzufuegen" or not f["offen"]:
             continue
-        for u in f["urls"]:
-            n = normalize_url(u)
+        for a in f["artikel"]:
+            n = normalize_url(a["url"])
             if n in vorhanden:
                 continue
-            e = artikel_von_seite(u, cfg, f["kategorie"], f["titel"] if len(f["urls"]) == 1 else "", get)
+            e = artikel_von_seite(a["url"], cfg, a["kategorie"], a["titel"], get)
             gesehen.pop(n, None)
             vorhanden.add(n)
             neu.append(e)
