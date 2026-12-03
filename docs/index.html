@@ -68,6 +68,8 @@
   #sammel .x { padding:2px 10px; background:transparent; color:var(--muted); border:1px solid var(--line); }
   #sammel .x:hover { color:var(--neg); border-color:var(--neg); filter:none; }
   #neuHinweis:empty { display:none; } #neuHinweis { margin-top:6px; }
+  .lz { margin-top:8px; }
+  .lzknopf { display:inline-block; padding:2px 10px; border:1px solid var(--accent); border-radius:999px; color:var(--accent); text-decoration:none; font-weight:600; cursor:grab; }
   .chip.manuell { background:var(--warn-bg); color:var(--warn); }
   .melden { margin-left:auto; padding:1px 9px; font-size:.76rem; font-weight:500; background:transparent; color:var(--muted); border:1px solid var(--line); border-radius:999px; }
   .melden:hover:not(:disabled) { color:var(--neg); border-color:var(--neg); filter:none; }
@@ -96,7 +98,8 @@
   </div>
   <div id="drop" class="drop" hidden>
     <strong>Artikel manuell hinzufügen:</strong> Links aus anderen Tabs auf die Seite ziehen oder hier einfügen.
-    Sie werden gesammelt und zum Schluss gemeinsam in einem GitHub-Fenster abgeschickt.
+    Sie stehen sofort in Ihrer Liste (nur in diesem Browser). Optional alle gemeinsam an GitHub senden,
+    dann ergänzt der nächste Lauf Titel und Anriss und alle sehen sie.
     <div class="zeile">
       <input id="neuUrl" type="text" placeholder="Link einfügen (oder eintippen und Enter)" aria-label="Link">
       <select id="neuKat" aria-label="Blatt in der Excel-Datei für neue Links" title="Blatt in der Excel-Datei für neue Links"></select>
@@ -107,6 +110,8 @@
       <button id="verwerfen" class="sec">Liste leeren</button>
     </div>
     <div class="sub" id="neuHinweis"></div>
+    <div class="sub lz">Am bequemsten: <a id="lesezeichen" class="lzknopf" href="#">＋ Medienmonitor</a> in die Lesezeichenleiste
+      ziehen. Ein Klick darauf auf einer Artikelseite übernimmt Titel, Anriss, Medium und Datum direkt in die Sammelliste.</div>
   </div>
   <div id="fehler"></div>
   <details id="quellen"><summary id="quellenTitel">Quellenübersicht</summary><div id="quellenBody"></div></details>
@@ -179,21 +184,70 @@ function mischen() {   // lokale Einträge zeigen, bis der Lauf sie übernommen 
 }
 const offen = () => Object.values(manuellLokal).filter(x => !x.gesendet).sort((a, b) => a.hinzugefuegt - b.hinzugefuegt);
 
-function sammeln(urls) {
+// eintraege: Links (Text) oder Objekte {url, titel, auszug, organisation, datum} (vom Lesezeichen bzw. Linktext)
+function sammeln(eintraege) {
   const da = new Set(server.map(x => normUrl(x.url)));
   let neu = 0, doppelt = 0;
-  for (const u of urls) {
-    const n = normUrl(u);
-    if (manuellLokal[n] || da.has(n)) { doppelt++; continue; }
-    let org = ""; try { org = new URL(u).hostname.replace(/^www\./, ""); } catch {}
-    manuellLokal[n] = { url: n, titel: "", kategorie: $("neuKat").value, organisation: org, quelle: "Manuell hinzugefügt",
-      datum: new Date().toISOString(), tonalitaet: "unbewertet", treffer: [], themenfelder: [],
+  const kurz = (v, n) => String(v || "").replace(/\s+/g, " ").trim().slice(0, n);
+  for (const roh of eintraege) {
+    const e = typeof roh === "string" ? { url: roh } : roh;
+    if (!sicherLink(e.url)) continue;
+    const n = normUrl(e.url);
+    if (da.has(n)) { doppelt++; continue; }
+    const alt = manuellLokal[n];
+    if (alt) {   // schon gesammelt: fehlende Angaben ergänzen (z. B. erst gezogen, dann per Lesezeichen)
+      alt.titel = alt.titel || kurz(e.titel, 300); alt.auszug = alt.auszug || kurz(e.auszug, 500);
+      if (e.organisation) alt.organisation = kurz(e.organisation, 80);
+      doppelt++; continue;
+    }
+    let org = ""; try { org = new URL(e.url).hostname.replace(/^www\./, ""); } catch {}
+    const d = new Date(e.datum || NaN);
+    manuellLokal[n] = { url: n, titel: kurz(e.titel, 300), auszug: kurz(e.auszug, 500), kategorie: $("neuKat").value,
+      organisation: kurz(e.organisation, 80) || org, quelle: "Manuell hinzugefügt",
+      datum: (isNaN(d) ? new Date() : d).toISOString(), tonalitaet: "unbewertet", treffer: [], themenfelder: [],
       manuell: true, lokal: true, hinzugefuegt: Date.now() + neu, gesendet: 0 };
     neu++;
   }
   manuellSpeichern();
-  $("neuHinweis").textContent = doppelt ? doppelt + (doppelt === 1 ? " Link war" : " Links waren") + " schon vorhanden." : "";
+  $("neuHinweis").textContent = neu === 1 && eintraege.length === 1 && typeof eintraege[0] === "object" && eintraege[0].titel
+    ? "Hinzugefügt: " + kurz(eintraege[0].titel, 120)
+    : doppelt ? doppelt + (doppelt === 1 ? " Link war" : " Links waren") + " schon vorhanden." : "";
   sammelAnzeigen(); alle = mischen(); render();
+}
+
+// Linktext als Titel übernehmen, wenn der Browser ihn beim Ziehen mitliefert (Links auf Webseiten, Firefox-Adressleiste)
+function gezogen(dt) {
+  const titel = {};
+  const html = dt.getData("text/html");
+  if (html) for (const a of new DOMParser().parseFromString(html, "text/html").querySelectorAll("a[href]")) {
+    const t = a.textContent.replace(/\s+/g, " ").trim();
+    if (t && !/^https?:\/\//.test(t)) titel[a.href] = titel[a.href] || t;
+  }
+  const moz = (dt.getData("text/x-moz-url") || "").split("\n");
+  for (let i = 0; i + 1 < moz.length; i += 2) if (moz[i + 1] && !/^https?:\/\//.test(moz[i + 1])) titel[moz[i]] = titel[moz[i]] || moz[i + 1];
+  return urlsAus(dt.getData("text/uri-list") || dt.getData("text/plain") || Object.keys(titel).join(" "))
+    .map(u => ({ url: u, titel: titel[u] || "" }));
+}
+
+// Lesezeichen: läuft auf der Artikelseite, liest dort Titel/Anriss/Medium/Datum und öffnet das Dashboard mit #add=…
+function lesezeichenCode() {
+  const ziel = location.origin + location.pathname;
+  const f = () => {
+    const m = n => { const e = document.querySelector('meta[property="' + n + '"],meta[name="' + n + '"],meta[itemprop="' + n + '"]'); return e ? e.content : ""; };
+    const ld = (document.documentElement.innerHTML.match(/"datePublished"\s*:\s*"([^"]+)"/) || [])[1] || "";
+    const d = { url: location.href, titel: m("og:title") || document.title, auszug: m("og:description") || m("description"),
+      organisation: m("og:site_name"), datum: m("article:published_time") || m("datePublished") || ld };
+    window.open("ZIEL#add=" + encodeURIComponent(JSON.stringify(d)), "medienmonitor");
+  };
+  return "javascript:" + encodeURIComponent("(" + f.toString().replace("ZIEL", ziel) + ")()");
+}
+
+function hashAuswerten() {
+  const m = location.hash.match(/^#add=(.+)$/);
+  if (!m) return;
+  history.replaceState(null, "", location.pathname + location.search);
+  try { const d = JSON.parse(decodeURIComponent(m[1])); if (d && typeof d === "object") sammeln([d]); } catch {}
+  $("drop").scrollIntoView({ block: "nearest" });
 }
 
 function sammelAnzeigen() {
@@ -266,12 +320,16 @@ if (REPO) {
   document.addEventListener("drop", e => {
     tiefe = 0; $("drop").classList.remove("aktiv");
     if (fremdesFeld(e)) return;
-    const u = urlsAus(e.dataTransfer.getData("text/uri-list") || e.dataTransfer.getData("text/plain"));
+    const u = gezogen(e.dataTransfer);
     if (!u.length) return;
     e.preventDefault(); $("neuUrl").value = "";
     sammeln(u);
   });
+  const lz = $("lesezeichen");
+  lz.href = lesezeichenCode();
+  lz.addEventListener("click", e => { e.preventDefault(); $("neuHinweis").textContent = "Diesen Knopf in die Lesezeichenleiste ziehen, nicht anklicken."; });
   sammelAnzeigen();
+  window.addEventListener("hashchange", hashAuswerten);
 }
 
 
@@ -350,7 +408,7 @@ function karte(x) {
   if (link) { t.href = link; t.target = "_blank"; t.rel = "noopener noreferrer"; }
   body.append(t);
   if (x.lokal) body.append(el("p", "sum", x.gesendet ? "Wird beim nächsten Lauf übernommen (Titel, Anriss und Datum von der Seite)."
-    : "Noch nicht abgeschickt: oben in der Sammelliste „senden“ klicken."));
+    : "Nur in diesem Browser. Optional oben „senden“, dann übernimmt ihn der nächste Lauf für alle."));
   if (x.zusammenfassung) body.append(el("p", "sum", x.zusammenfassung));
   else if (x.auszug) body.append(el("p", "sum", anriss(x.auszug)));
   const m = el("div", "meta");
@@ -376,7 +434,7 @@ function render() {
   const grenze = Date.now() - Number($("zeit").value) * 864e5;
   const nurSel = $("nurSel").checked;
   let a = alle.filter(x =>
-    (nurSel ? !!auswahl[x.url] : new Date(x.datum) >= grenze) && !gemeldet[x.url] &&
+    (nurSel ? !!auswahl[x.url] : x.lokal || new Date(x.datum) >= grenze) && !gemeldet[x.url] &&
     (!ton || x.tonalitaet === ton) && (!qu || x.quelle === qu) && (!fe || (x.themenfelder || []).includes(fe)) &&
     (!q || (x.titel + " " + (x.zusammenfassung || "")).toLowerCase().includes(q)));
   if ($("sort").value === "relevanz") a.sort((x, y) => (y.relevanz ?? -1) - (x.relevanz ?? -1));
@@ -437,6 +495,7 @@ function quellenUebersicht(q, artikel) {
 
 fetch("data/articles.json", { cache: "no-store" }).then(r => r.json()).then(d => {
   server = d.artikel || [];
+  if (REPO) hashAuswerten();
   alle = mischen();
   quellenUebersicht(d.quellen, alle);
   $("stand").textContent = "Stand: " + new Date(d.aktualisiert).toLocaleString("de-DE") + " · " + alle.length + " Artikel gespeichert";

@@ -60,7 +60,11 @@ die Seite ziehen oder in das Feld einfügen. Sie landen in einer Sammelliste, in
 Titel und das Excel-Blatt angeben können. Zum Schluss „… Artikel an GitHub senden“ klicken: Es öffnet sich
 ein einziges GitHub-Fenster für alle gesammelten Links, das Sie nur noch absenden.
 
-- Gesammelte Artikel stehen sofort in Ihrer Liste und können für Excel ausgewählt werden, auch vor dem Senden.
+- **Lesezeichen „＋ Medienmonitor“** (im Dashboard, einmal in die Lesezeichenleiste ziehen): Ein Klick darauf auf
+  einer Artikelseite übernimmt Titel, Anriss, Medium und Datum direkt in die Sammelliste, ohne GitHub.
+  Beim Ziehen von Links wird der Linktext als Titel übernommen, wenn der Browser ihn mitliefert.
+- Gesammelte Artikel stehen sofort in Ihrer Liste und können für Excel ausgewählt werden. Senden ist
+  optional: Ungesendete Artikel bleiben nur in Ihrem Browser, bis Sie sie entfernen.
 - Der nächste Lauf (spätestens nach 3 Stunden) lädt die Seiten, übernimmt Titel, Anriss, Datum und Medium,
   speichert die Artikel dauerhaft und schließt das Issue. Ist eine Seite gesperrt, wird nur der Link
   (und Ihr Titel) übernommen.
