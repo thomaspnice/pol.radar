@@ -2,9 +2,10 @@ name: Medienmonitor
 
 on:
   schedule:
-    # Sammeln (Phase 1, ohne KI): alle 3 Stunden, damit nichts aus den kurzen Feeds herausfällt.
+    # Sammeln (Phase 1, ohne KI): stündlich, damit nichts aus den kurzen Feeds herausfällt
+    # (Zeitungs-Feeds enthalten oft nur die Artikel der letzten Stunden).
     # Uhrzeiten sind UTC (Berlin: im Winter +1 h, im Sommer +2 h).
-    - cron: "17 5-19/3 * * *"
+    - cron: "17 * * * *"
     # Täglich Sammeln + KI-Bewertung: 06:03 UTC = ca. 7 Uhr im Winter, 8 Uhr im Sommer.
     - cron: "3 6 * * *"
   workflow_dispatch:          # manueller Start über den Actions-Tab (macht beide Phasen)

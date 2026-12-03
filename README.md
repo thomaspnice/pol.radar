@@ -18,7 +18,7 @@ veröffentlicht alles als durchsuchbares Dashboard auf GitHub Pages. Läuft kost
    > Im Gratis-Kontingent von Google dürfen Anfragen zur Produktverbesserung genutzt werden. Das Tool sendet nur Titel, Quelle und Auszug öffentlicher Artikel, aber keine internen Daten.
 4. **Pages aktivieren**: Settings → Pages → Source „Deploy from a branch“ → Branch `main`, Ordner `/docs`.
 5. **Ersten Lauf starten**: Tab Actions → „Medienmonitor“ → Run workflow.
-   Danach läuft es alle 30 Minuten automatisch (GitHub kann Läufe verzögern) (Zeitplan in `.github/workflows/scan.yml`).
+   Danach sucht es stündlich automatisch, die KI-Bewertung läuft einmal täglich (GitHub kann Läufe verzögern) (Zeitplan in `.github/workflows/scan.yml`).
 
 Das Dashboard liegt dann unter `https://<ihr-name>.github.io/<repo-name>/`.
 
@@ -56,7 +56,7 @@ Kurzbeschreibung von der Artikelseite.
 ## „Nicht relevant“ melden
 
 Jeder Artikel im Dashboard hat einen Knopf „Nicht relevant“. Er öffnet ein vorausgefülltes GitHub-Issue
-(„Nicht relevant: <Titel>“), das Sie nur noch absenden. Der nächste Lauf (spätestens nach 3 Stunden)
+(„Nicht relevant: <Titel>“), das Sie nur noch absenden. Der nächste Lauf (spätestens nach einer Stunde)
 entfernt den Artikel, schließt das Issue und zeigt die letzten 30 gemeldeten Titel der KI als Beispiele für
 nicht relevante Artikel. Gezählt werden nur Issues von Ihnen und anderen Mitgliedern des Repositorys.
 Im Browser wird der Artikel sofort ausgeblendet; steht er nach 2 Tagen noch da, erscheint er wieder.
@@ -73,7 +73,7 @@ ein einziges GitHub-Fenster für alle gesammelten Links, das Sie nur noch absend
   Beim Ziehen von Links wird der Linktext als Titel übernommen, wenn der Browser ihn mitliefert.
 - Gesammelte Artikel stehen sofort in Ihrer Liste und können für Excel ausgewählt werden. Senden ist
   optional: Ungesendete Artikel bleiben nur in Ihrem Browser, bis Sie sie entfernen.
-- Der nächste Lauf (spätestens nach 3 Stunden) lädt die Seiten, übernimmt Titel, Anriss, Datum und Medium,
+- Der nächste Lauf (spätestens nach einer Stunde) lädt die Seiten, übernimmt Titel, Anriss, Datum und Medium,
   speichert die Artikel dauerhaft und schließt das Issue. Ist eine Seite gesperrt, wird nur der Link
   (und Ihr Titel) übernommen.
 - Manuell hinzugefügte Artikel sind mit „manuell“ markiert und werden von der KI nur zusammengefasst,

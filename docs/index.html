@@ -288,7 +288,7 @@ function senden() {
   for (const x of mit) x.gesendet = jetzt;
   manuellSpeichern(); sammelAnzeigen(); alle = mischen(); render();
   const rest = liste.length - mit.length;
-  $("neuHinweis").textContent = "Bitte das Issue im neuen Tab absenden. Der nächste Lauf (spätestens in 3 Stunden) ergänzt Titel und Anriss."
+  $("neuHinweis").textContent = "Bitte das Issue im neuen Tab absenden. Der nächste Lauf (spätestens in einer Stunde) ergänzt Titel und Anriss."
     + (rest ? " " + rest + " Links passten nicht mehr hinein: bitte noch einmal „senden“ klicken." : "");
 }
 

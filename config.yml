@@ -23,6 +23,11 @@ stichworte:
   datei: suchbegriffe.xlsx
   einschliessen:         # optional zusätzliche Begriffe, z. B. {Themenfeld: [Begriff, ...]}
     Relevante Themen: [Wirtschaftsdaten, Forschungsdaten]
+    # Englische Begriffe für Guardian und Economist (die deutschen Begriffe treffen dort nicht)
+    International: ["official statistics", "statistical office", "statistics office", "statistics agency",
+                    "Bureau of Labor Statistics", "census", "economic data", "GDPR", "data protection", "AI Act",
+                    "digital sovereignty", "digitalisation", "digitalization", "public administration",
+                    "e-government", "bureaucracy", "red tape", "data sharing"]
   ausschliessen: []      # Begriffe, die einen Artikel sofort aussortieren
 
 # Bei Quellen mit `streng: true` müssen mind. so viele verschiedene Begriffe treffen (einer in Titel/Anriss).
@@ -35,7 +40,7 @@ max_alter_tage: 14
 
 # Quellen. HINWEIS: Der hib-Feed enthält nur die letzten ~15 Meldungen (grob 2 Stunden bis
 # ein Tag). Rückwirkend gibt es daher nur, was die Feeds gerade noch hergeben; der Rest
-# baut sich ab dem ersten Lauf auf. Deshalb läuft der Workflow alle 30 Minuten.
+# baut sich ab dem ersten Lauf auf. Deshalb läuft die Suche stündlich.
 feeds:
   - name: hib - heute im bundestag (alle)
     streng: true
@@ -195,6 +200,150 @@ feeds:
     url: https://idw-online.de/de/pressreleasesrss
     kategorie: Presse
     organisation: idw
+
+  # ---- Nachrichtenmedien: Rubriken Politik und Wirtschaft (reichen meist ~1 Tag zurück, daher stündlicher Lauf) ----
+  - name: Spiegel - Politik
+    url: https://www.spiegel.de/politik/index.rss
+    kategorie: Presse
+    organisation: Spiegel
+  - name: Spiegel - Wirtschaft
+    url: https://www.spiegel.de/wirtschaft/index.rss
+    kategorie: Presse
+    organisation: Spiegel
+  - name: SZ - Topthemen
+    url: https://rss.sueddeutsche.de/rss/Topthemen
+    kategorie: Presse
+    organisation: Süddeutsche Zeitung
+  - name: SZ - Politik
+    url: https://rss.sueddeutsche.de/rss/Politik
+    kategorie: Presse
+    organisation: Süddeutsche Zeitung
+  - name: SZ - Wirtschaft
+    url: https://rss.sueddeutsche.de/rss/Wirtschaft
+    kategorie: Presse
+    organisation: Süddeutsche Zeitung
+  - name: FAZ - Politik
+    url: https://www.faz.net/rss/aktuell/politik/
+    kategorie: Presse
+    organisation: FAZ
+  - name: FAZ - Wirtschaft
+    url: https://www.faz.net/rss/aktuell/wirtschaft/
+    kategorie: Presse
+    organisation: FAZ
+  - name: Handelsblatt - Politik
+    url: https://www.handelsblatt.com/contentexport/feed/politik
+    kategorie: Presse
+    organisation: Handelsblatt
+  - name: Tagesspiegel - Politik
+    url: https://www.tagesspiegel.de/contentexport/feed/politik
+    kategorie: Presse
+    organisation: Tagesspiegel
+  - name: Zeit - Politik
+    url: https://newsfeed.zeit.de/politik/index
+    kategorie: Presse
+    organisation: Zeit
+  - name: Zeit - Wirtschaft
+    url: https://newsfeed.zeit.de/wirtschaft/index
+    kategorie: Presse
+    organisation: Zeit
+  - name: tagesschau - Inland
+    url: https://www.tagesschau.de/inland/index~rss2.xml
+    kategorie: Presse
+    organisation: tagesschau
+  - name: taz
+    url: https://taz.de/!p4608;rss/
+    kategorie: Presse
+    organisation: taz
+  - name: Welt - Politik
+    url: https://www.welt.de/feeds/section/politik.rss
+    kategorie: Presse
+    organisation: Welt
+  - name: Behörden Spiegel
+    url: https://www.behoerden-spiegel.de/feed/
+    kategorie: Presse
+    organisation: Behörden Spiegel
+
+  # ---- Digital-Rubriken: streng, sonst trifft jeder Artikel mit „KI“ ----
+  - name: Spiegel - Netzwelt
+    streng: true
+    url: https://www.spiegel.de/netzwelt/index.rss
+    kategorie: Presse
+    organisation: Spiegel
+  - name: SZ - Digital
+    streng: true
+    url: https://rss.sueddeutsche.de/rss/Digital
+    kategorie: Presse
+    organisation: Süddeutsche Zeitung
+  - name: FAZ - Digital
+    streng: true
+    url: https://www.faz.net/rss/aktuell/technik-motor/digital/
+    kategorie: Presse
+    organisation: FAZ
+  - name: Zeit - Digital
+    streng: true
+    url: https://newsfeed.zeit.de/digital/index
+    kategorie: Presse
+    organisation: Zeit
+  - name: Handelsblatt - Technologie
+    streng: true
+    url: https://www.handelsblatt.com/contentexport/feed/technologie
+    kategorie: Presse
+    organisation: Handelsblatt
+  - name: tagesschau - Technologie
+    streng: true
+    url: https://www.tagesschau.de/wissen/technologie/index~rss2.xml
+    kategorie: Presse
+    organisation: tagesschau
+  - name: t3n
+    streng: true
+    url: https://t3n.de/rss.xml
+    kategorie: Presse
+    organisation: t3n
+  - name: Golem
+    streng: true
+    url: https://rss.golem.de/rss.php?feed=RSS2.0
+    kategorie: Presse
+    organisation: Golem
+
+  # ---- Internationale Presse (englisch; Begriffe unter stichworte.einschliessen.International) ----
+  - name: Guardian - Germany
+    url: https://www.theguardian.com/world/germany/rss
+    kategorie: Presse
+    organisation: The Guardian
+  - name: Guardian - Europe
+    url: https://www.theguardian.com/world/europe-news/rss
+    kategorie: Presse
+    organisation: The Guardian
+  - name: Guardian - Economics
+    url: https://www.theguardian.com/business/economics/rss
+    kategorie: Presse
+    organisation: The Guardian
+  - name: Guardian - Data protection
+    url: https://www.theguardian.com/technology/data-protection/rss
+    kategorie: Presse
+    organisation: The Guardian
+  - name: Guardian - Technology
+    streng: true
+    url: https://www.theguardian.com/technology/rss
+    kategorie: Presse
+    organisation: The Guardian
+  - name: Economist - Europe
+    url: https://www.economist.com/europe/rss.xml
+    kategorie: Presse
+    organisation: The Economist
+  - name: Economist - Finance and economics
+    url: https://www.economist.com/finance-and-economics/rss.xml
+    kategorie: Presse
+    organisation: The Economist
+  - name: Economist - International
+    url: https://www.economist.com/international/rss.xml
+    kategorie: Presse
+    organisation: The Economist
+  - name: Economist - Science and technology
+    streng: true
+    url: https://www.economist.com/science-and-technology/rss.xml
+    kategorie: Presse
+    organisation: The Economist
 
 # Für diese Stellen habe ich keine eigene Feed-Adresse gefunden (Destatis, Bundeswahlleiterin,
 # BfDI, BMDS, Normenkontrollrat, IT-Planungsrat, Bitkom, Eurostat). Als Ersatz dient die
