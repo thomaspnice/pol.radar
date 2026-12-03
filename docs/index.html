@@ -70,6 +70,7 @@
   #neuHinweis:empty { display:none; } #neuHinweis { margin-top:6px; }
   .lz { margin-top:8px; }
   .lzknopf { display:inline-block; padding:2px 10px; border:1px solid var(--accent); border-radius:999px; color:var(--accent); text-decoration:none; font-weight:600; cursor:grab; }
+  .sum .ki { font-size:.72rem; font-weight:600; color:var(--muted); letter-spacing:.03em; }
   .chip.manuell { background:var(--warn-bg); color:var(--warn); }
   .melden { margin-left:auto; padding:1px 9px; font-size:.76rem; font-weight:500; background:transparent; color:var(--muted); border:1px solid var(--line); border-radius:999px; }
   .melden:hover:not(:disabled) { color:var(--neg); border-color:var(--neg); filter:none; }
@@ -352,7 +353,7 @@ function neuerEintrag(x) {
     kategorie: KATEGORIEN.includes(x.kategorie) ? x.kategorie : "Presse",
     organisation: x.organisation || x.quelle || "",
     titel: x.titel || "",
-    erlaeuterung: x.zusammenfassung || anriss(x.auszug),
+    erlaeuterung: x.anriss || x.zusammenfassung || anriss(x.auszug),   // Originaltext vor KI-Zusammenfassung
     stichwoerter: (x.treffer || []).join("; "),
     highlight: false, paywall: false,
   };
@@ -409,7 +410,9 @@ function karte(x) {
   body.append(t);
   if (x.lokal) body.append(el("p", "sum", x.gesendet ? "Wird beim nächsten Lauf übernommen (Titel, Anriss und Datum von der Seite)."
     : "Nur in diesem Browser. Optional oben „senden“, dann übernimmt ihn der nächste Lauf für alle."));
-  if (x.zusammenfassung) body.append(el("p", "sum", x.zusammenfassung));
+  // Erst der Anfang des Artikels selbst; die KI-Zusammenfassung nur, wenn es keinen Artikeltext gibt (z. B. Google News)
+  if (x.anriss) body.append(el("p", "sum", x.anriss));
+  else if (x.zusammenfassung) { const p = el("p", "sum"); p.append(el("span", "ki", "KI: "), x.zusammenfassung); body.append(p); }
   else if (x.auszug) body.append(el("p", "sum", anriss(x.auszug)));
   const m = el("div", "meta");
   m.append(el("span", null, new Date(x.datum).toLocaleString("de-DE", { dateStyle: "medium", timeStyle: "short" })));

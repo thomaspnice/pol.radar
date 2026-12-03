@@ -156,9 +156,44 @@ def begriff_regex(term):
     return re.compile(re.escape(t), re.I)
 
 
+BOILERPLATE = re.compile(r"erschien zuerst auf|appeared first on|^%PDF|weiterlesen\s*$", re.I)
+
+
+def brauchbar(text, titel=""):
+    """Ist das ein echter Anriss aus dem Artikel? Nicht: zu kurz, nur der Titel noch einmal (Google News),
+    WordPress-Floskel („erschien zuerst auf …“), Binärmüll aus PDF-Dateien."""
+    t = (text or "").strip()
+    if len(t) < 80 or BOILERPLATE.search(t) or "\ufffd" in t:
+        return False
+    if sum(c.isalpha() or c.isspace() for c in t) / len(t) < 0.7:
+        return False
+    if titel and fuzz.partial_ratio(titel.lower(), t.lower()) >= 90 and len(t) < len(titel) + 60:
+        return False
+    return True
+
+
+def originalanriss(x):
+    """Die ersten Sätze des Artikels selbst, sonst "". Google-News-Treffer haben keinen Artikeltext."""
+    if "news.google.com" in x.get("url", ""):
+        return ""
+    kandidaten = [x.get("auszug", "")]
+    if "(hib/" in x.get("text", ""):
+        kandidaten.append(textanfang(x["text"]))
+    for k in kandidaten:
+        k = textanfang(k)
+        if "bundestag.de" in x.get("url", ""):  # hib-Rubrik vorn: „Digitales und Staatsmodernisierung/Antwort Die …“
+            k = re.sub(r"^[A-ZÄÖÜ][^.!?/]{2,80}/(?:Kleine Anfrage|Große Anfrage|[A-ZÄÖÜ][\wäöüß-]*)\s+(?=[A-ZÄÖÜ„\"])", "", k.strip())
+        a = anriss(k)
+        if brauchbar(a, x.get("titel", "")):
+            return a
+    return ""
+
+
 def hole_text(url, get=None):
     """Lädt die Artikelseite und gibt den Haupttext zurück (ohne Navigation/Fußzeile)."""
     html = (get or (lambda u: requests.get(u, headers=UA, timeout=10).text))(url)
+    if html.lstrip().startswith("%PDF"):  # verlinkte PDF-Datei (z. B. bei hib): kein lesbarer Text
+        return ""
     m = re.search(r"<main\b.*?</main>", html, re.S | re.I) or re.search(r"<article\b.*?</article>", html, re.S | re.I)
     body = m.group(0) if m else html
     body = re.sub(r"<(script|style|nav|header|footer|aside|form)\b.*?</\1>", " ", body, flags=re.S | re.I)
@@ -546,6 +581,8 @@ def _speichere(out, cfg, bestand, gesehen, fehler, quellen=None):
     gesehen = {u: d for u, d in gesehen.items() if datetime.fromisoformat(d) >= grenze}
     alle = [x for x in bestand if datetime.fromisoformat(x["datum"]) >= grenze]
     for x in alle:
+        if "anriss" not in x:  # neue Artikel und einmalig der Altbestand
+            x["anriss"] = originalanriss(x)
         x.pop("_vt", None)
         x.pop("_streng", None)
         x.pop("text", None)
@@ -592,7 +629,7 @@ def suche(cfg, out, bestand=None, fetch=None, seite=None):
             geladen += 1
             try:
                 x["text"] = hole_text(x["url"], seite)
-                if not x["auszug"]:
+                if not brauchbar(x["auszug"], x["titel"]) and x["text"]:
                     x["auszug"] = anriss(textanfang(x["text"]))
             except Exception as ex:
                 if len(fehler) < 8:
@@ -601,6 +638,24 @@ def suche(cfg, out, bestand=None, fetch=None, seite=None):
     gefiltert = keyword_filter(roh, cfg)
     treffer_urls = {x["url"] for x in gefiltert}
     neu = dedupe(gefiltert, bestand)
+    # Treffer ohne echten Anriss (z. B. Kommune21: „Der Beitrag … erschien zuerst auf …“): Kurzbeschreibung von der
+    # Artikelseite holen. Nur für Treffer, damit die Stichwortsuche selbst unverändert bleibt.
+    holen = seite or (None if fetch else _lade_html)  # Tests mit `fetch`, aber ohne `seite`: kein Netz
+    for n in neu:
+        if not holen or geladen >= cfg.get("max_volltext_pro_lauf", 40):
+            break
+        if "news.google.com" in n["url"] or originalanriss(n):
+            continue
+        geladen += 1
+        try:
+            html = holen(n["url"])
+            if html.lstrip().startswith("%PDF"):
+                continue
+            beschr = _meta(html, "og:description", "description", "twitter:description")
+            if brauchbar(beschr, n["titel"]):
+                n["auszug"] = beschr[:500]
+        except Exception as ex:
+            print(f"Anriss nicht geladen für {n['url']}: {ex}", file=sys.stderr)
     for n in neu:  # sofort sichtbar, die KI-Bewertung folgt in Phase 2
         n.update(relevanz=None, tonalitaet="unbewertet", thema="", zusammenfassung="")
 

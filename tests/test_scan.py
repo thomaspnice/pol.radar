@@ -260,6 +260,46 @@ def test_manuell_altes_datum_und_bewertung():
         scan._frage_gemini = orig
 
 
+def test_originalanriss():
+    gut = "Der Deutsche Städtetag fordert, die Registermodernisierung für eine Neuordnung gewachsener Verwaltungsstrukturen zu nutzen. Weiterer Satz. Dritter Satz."
+    assert scan.originalanriss({"url": "https://k21.de/a", "titel": "Registermodernisierung", "auszug": gut}).endswith("Weiterer Satz.")
+    assert scan.originalanriss({"url": "https://news.google.com/rss/articles/X", "titel": "T", "auszug": gut}) == ""   # Google: kein Artikeltext
+    k21 = "Der Beitrag Geodaten innovativ nutzen erschien zuerst auf Kommune21 online | Kommune21 - E-Government, Internet und Informationstechnik."
+    assert scan.originalanriss({"url": "https://k21.de/b", "titel": "Geodaten innovativ nutzen", "auszug": k21}) == ""
+    pdf = "%PDF-1.7 %\ufffd\ufffd 158 0 obj 6778 endobj 3 0 obj > stream x\ufffd\ufffd=ێ%7n\ufffd\ufffd\ufffd]֍\ufffd \ufffd\ufffd\ufffdt# " * 3
+    assert scan.originalanriss({"url": "https://bundestag.de/x", "titel": "T", "auszug": pdf}) == ""
+    titel = "Bürokratieabbau in der EU: Brüssel muss härter arbeiten, sagt der Normenkontrollrat"
+    assert scan.originalanriss({"url": "https://x.de/a", "titel": titel, "auszug": titel + " Handelsblatt"}) == ""   # nur der Titel
+    hib = "Kopfzeile Menü (hib/STO) Die Bundesregierung will mit dem Programm Ende-zu-Ende-Digitalisierung die Verwaltung modernisieren. Das geht aus einer Antwort hervor."
+    assert scan.originalanriss({"url": "https://bundestag.de/h", "titel": "Antwort", "auszug": "", "text": hib}).startswith("Die Bundesregierung")
+    assert scan.hole_text("https://x.de/a.pdf", lambda u: "%PDF-1.7 binär") == ""
+    rubrik = "Digitales und Staatsmodernisierung/Antwort Die Bundesregierung will mit dem Programm die Verwaltung modernisieren. Das geht aus einer Antwort hervor."
+    assert scan.originalanriss({"url": "https://www.bundestag.de/presse/hib/1", "titel": "T", "auszug": rubrik}).startswith("Die Bundesregierung")
+    kleine = "Inneres/Kleine Anfrage Die Fraktion fragt nach dem Stand der Registermodernisierung in den Ländern und Kommunen. Zweiter Satz folgt."
+    assert scan.originalanriss({"url": "https://www.bundestag.de/presse/hib/2", "titel": "T", "auszug": kleine}).startswith("Die Fraktion")
+
+
+def test_anriss_von_seite_fuer_treffer():
+    feed = f"""<?xml version="1.0"?><rss version="2.0"><channel><title>T</title>
+<item><title>Geodaten innovativ nutzen</title><link>https://k21.de/geo</link>
+<description>Der Beitrag Geodaten innovativ nutzen erschien zuerst auf Kommune21.</description><pubDate>{NOW}</pubDate></item>
+<item><title>Wetter morgen</title><link>https://k21.de/wetter</link><description>Der Beitrag Wetter erschien zuerst auf Kommune21.</description><pubDate>{NOW}</pubDate></item>
+</channel></rss>""".encode()
+    beschr = "Die Stadt nutzt Geodaten, um Flächenpotenziale schneller zu erkennen und Planungsverfahren zu beschleunigen. Ein Pilotprojekt startet im Frühjahr."
+    abgerufen = []
+    def seite(u):
+        abgerufen.append(u)
+        return f'<html><head><meta property="og:description" content="{beschr}"></head><body>x</body></html>'
+    cfg = {**CFG, "feeds": [{"name": "K21", "url": "http://x/ok"}], "google_news": [],
+           "stichworte": {"einschliessen": ["Geodaten"], "ausschliessen": []}}
+    with tempfile.TemporaryDirectory() as d:
+        out = Path(d) / "a.json"
+        scan.lauf(cfg, out, [], ki=False, fetch=lambda u: feed, seite=seite)
+        a = json.loads(out.read_text())["artikel"]
+        assert abgerufen == ["https://k21.de/geo"]                       # nur der Treffer, nicht „Wetter“
+        assert a[0]["auszug"] == beschr and a[0]["anriss"] == beschr
+
+
 if __name__ == "__main__":
     test_gemini()
     test_ki_fehler_und_limit()
@@ -275,4 +315,6 @@ if __name__ == "__main__":
     test_feedback()
     test_manuell_hinzufuegen()
     test_manuell_altes_datum_und_bewertung()
+    test_originalanriss()
+    test_anriss_von_seite_fuer_treffer()
     print("OK")

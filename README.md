@@ -45,6 +45,14 @@ cd docs && python -m http.server        # Dashboard auf http://localhost:8000
 - Geprüfte Artikel ohne Treffer oder mit zu niedriger Relevanz werden in `docs/data/articles.json` unter `gesehen` vermerkt und nicht erneut abgerufen oder bewertet. Das schont das KI-Kontingent.
 - Das Protokoll eines Laufs (Actions → Lauf → „Feeds scannen“) zeigt je Quelle, wie viele Einträge neu waren und wie viele einen Suchbegriff enthielten.
 
+## Anriss oder KI-Zusammenfassung
+
+Dashboard und Excel-Erläuterung zeigen die ersten Sätze des Artikels selbst, wenn es sie gibt. Die
+KI-Zusammenfassung (im Dashboard mit „KI:“ markiert) erscheint nur, wenn kein Artikeltext vorliegt, vor allem
+bei Google-News-Treffern: Google liefert nur den Titel, nicht den Text. Liefert ein Feed keinen echten
+Anriss (z. B. Kommune21: „Der Beitrag … erschien zuerst auf …“), holt der Lauf bei Treffern die
+Kurzbeschreibung von der Artikelseite.
+
 ## „Nicht relevant“ melden
 
 Jeder Artikel im Dashboard hat einen Knopf „Nicht relevant“. Er öffnet ein vorausgefülltes GitHub-Issue
