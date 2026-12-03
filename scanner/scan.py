@@ -59,6 +59,16 @@ def textanfang(text):
     return m.group(1) if m else (text or "")
 
 
+def google_titel(titel):
+    """Google News hängt das Medium an: „Titel - Medium“. Liefert (Titel, Medium). Immer abtrennen, auch wenn
+    die Organisation schon feststeht, damit derselbe Artikel aus zwei Suchen als Dublette erkannt wird.
+    Bindestriche im Mediennamen sind erlaubt (Blaulichtreport-Saarland.de), getrennt wird am letzten „ - “."""
+    m = re.match(r"^(.*\S)\s+[-–]\s+(\S.{0,58}?)\s*$", titel)
+    if m and " - " not in m.group(2) and " – " not in m.group(2):
+        return m.group(1), m.group(2)
+    return titel, None
+
+
 def collect(cfg, fetch=None):
     """Liefert Rohartikel aus allen Quellen. `fetch` erlaubt Tests ohne Netz.
     Feeds mit `seiten: N` werden über WordPress-Paging (?paged=2 …) tiefer gelesen."""
@@ -80,6 +90,8 @@ def collect(cfg, fetch=None):
                 if fetch:
                     raw = fetch(_seiten_url(url, n))
                 else:
+                    if qd["google"]:
+                        time.sleep(1)  # ~70 Google-Suchen pro Lauf: kurze Pause gegen „429 Too Many Requests“
                     r = requests.get(_seiten_url(url, n), headers=UA, timeout=20)
                     r.raise_for_status()
                     raw = r.content
@@ -89,10 +101,9 @@ def collect(cfg, fetch=None):
                     if not link:
                         continue
                     titel, org = strip_html(e.get("title", "")), qd["organisation"]
-                    if qd["google"] and not org:  # Google News hängt das Medium an den Titel: „Titel - Medium“
-                        m = re.match(r"^(.*\S)\s+[-–]\s+([^-–]{2,60})$", titel)
-                        if m:
-                            titel, org = m.group(1), m.group(2).strip()
+                    if qd["google"]:
+                        titel, medium = google_titel(titel)
+                        org = org or medium
                     items.append({
                         "url": normalize_url(link),
                         "titel": titel,
@@ -173,6 +184,76 @@ def keyword_filter(items, cfg):
             it["themenfelder"] = sorted({th for _, th in treffer})
             out.append(it)
     return out
+
+
+FEEDBACK_PRAEFIX = "Nicht relevant:"
+VERTRAUT = ("OWNER", "MEMBER", "COLLABORATOR")
+
+
+def lade_feedback(get=None):
+    """Im Dashboard als „Nicht relevant“ gemeldete Artikel. Der Knopf legt ein GitHub-Issue mit dem Titel
+    „Nicht relevant: <Artikeltitel>“ und der Artikeladresse im Text an. Gezählt werden nur Issues von
+    Repository-Mitgliedern, damit Fremde weder Artikel entfernen noch der KI Text unterschieben können.
+    Liefert [] ohne GITHUB_REPOSITORY/GITHUB_TOKEN (z. B. lokal)."""
+    repo, token = os.environ.get("GITHUB_REPOSITORY"), os.environ.get("GITHUB_TOKEN")
+    if not get and not (repo and token):
+        return []
+    url = f"https://api.github.com/repos/{repo}/issues?state=all&per_page=100&sort=created&direction=desc"
+    if get:
+        daten = get(url)
+    else:
+        r = requests.get(url, headers={"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"}, timeout=20)
+        r.raise_for_status()
+        daten = r.json()
+    out = []
+    for i in daten:
+        if "pull_request" in i or not i.get("title", "").startswith(FEEDBACK_PRAEFIX):
+            continue
+        if i.get("author_association") not in VERTRAUT:
+            continue
+        m = re.search(r"https?://\S+", i.get("body") or "")
+        out.append({"titel": i["title"][len(FEEDBACK_PRAEFIX):].strip(), "url": m.group(0) if m else "",
+                    "nummer": i["number"], "offen": i.get("state") == "open"})
+    return out
+
+
+def schliesse_feedback(nummern):
+    """Erledigte Meldungen schließen (bleiben als Beispiele für die KI erhalten)."""
+    repo, token = os.environ.get("GITHUB_REPOSITORY"), os.environ.get("GITHUB_TOKEN")
+    for n in nummern:
+        try:
+            requests.patch(f"https://api.github.com/repos/{repo}/issues/{n}", json={"state": "closed"}, timeout=20,
+                           headers={"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"})
+        except Exception as ex:
+            print(f"Issue #{n} nicht geschlossen: {ex}", file=sys.stderr)
+
+
+def feedback_anwenden(bestand, gesehen, fb):
+    """Gemeldete Artikel aus dem Bestand nehmen und als gesehen merken (kommen nicht wieder)."""
+    weg = {f["url"] for f in fb if f["url"]}
+    heute = jetzt().isoformat()
+    for u in weg:
+        gesehen.setdefault(u, heute)
+    return [a for a in bestand if a["url"] not in weg]
+
+
+def _feedback_sicher(fehler=None):
+    """Feedback laden; ein Fehler bei GitHub darf den Lauf nicht stoppen."""
+    try:
+        return lade_feedback()
+    except Exception as ex:
+        print(f"Feedback nicht geladen: {ex}", file=sys.stderr)
+        if fehler is not None:
+            fehler.append(f"Feedback (GitHub-Issues): {str(ex)[:100]}")
+        return []
+
+
+def negativbeispiele(fb, n=30):
+    if not fb:
+        return ""
+    zeilen = "\n".join(f"- {f['titel']}" for f in fb[:n])
+    return ("\n\nDer Nutzer hat diese Artikel als NICHT relevant markiert. Bewerte ähnliche Artikel "
+            f"ebenfalls niedrig:\n{zeilen}")
 
 
 def dedupe(neu, vorhanden):
@@ -281,12 +362,12 @@ def ki_bewerten(items, cfg, frage=None):
             break
         try:
             if n == 1:
-                prompt = f"Beobachtungsziel: {cfg['thema']}\n\n" + _prompt_artikel(gruppe[0], 1500)
+                prompt = f"Beobachtungsziel: {cfg['thema']}{cfg.get('_negativ', '')}\n\n" + _prompt_artikel(gruppe[0], 1500)
                 d = json.loads(re.search(r"\{.*\}", frage(prompt, b), re.S).group(0))
                 _uebernehme(gruppe[0], d)
                 ok.append(gruppe[0])
             else:
-                prompt = (f"Beobachtungsziel: {cfg['thema']}\n\nBewerte die folgenden {len(gruppe)} Artikel einzeln. "
+                prompt = (f"Beobachtungsziel: {cfg['thema']}{cfg.get('_negativ', '')}\n\nBewerte die folgenden {len(gruppe)} Artikel einzeln. "
                           'Antworte mit einem JSON-Array, ein Objekt je Artikel: [{"nr": 1, "relevanz": ..., '
                           '"tonalitaet": ..., "thema": ..., "zusammenfassung": ...}, ...]\n\n')
                 prompt += "\n\n".join(f"### Artikel {k}\n" + _prompt_artikel(it, 700) for k, it in enumerate(gruppe, 1))
@@ -376,6 +457,8 @@ def suche(cfg, out, bestand=None, fetch=None, seite=None):
     bestand = alt_bestand if bestand is None else bestand
     roh, fehler = collect(cfg, fetch)
     gesamt_geholt = len(roh)
+    fb = _feedback_sicher(fehler)
+    bestand = feedback_anwenden(bestand, gesehen, fb)
     if cfg.get("max_alter_tage"):
         grenze_neu = (jetzt() - timedelta(days=cfg["max_alter_tage"])).isoformat()
         roh = [x for x in roh if x["datum"] >= grenze_neu]
@@ -429,6 +512,10 @@ def suche(cfg, out, bestand=None, fetch=None, seite=None):
         print("  Beispiele ohne Treffer:")
         for x in roh[:6]:
             print(f"    - {x['quelle']} | {x['titel'][:70]} | {(x.get('text') or x['auszug'])[:70]!r}")
+    offen = [f["nummer"] for f in fb if f["offen"]]
+    if offen:
+        schliesse_feedback(offen)
+        print(f"  {len(offen)} Meldung(en) „nicht relevant“ übernommen und geschlossen")
     print(f"SUCHE: {gesamt_geholt} geholt, {len(roh)} noch nicht geprüft, {len(gefiltert)} nach Stichwortfilter, "
           f"{len(neu)} neu gespeichert, {len(alle)} gesamt, {len(fehler)} Meldungen")
     return 0
@@ -439,6 +526,9 @@ def bewerten(cfg, out, bestand=None):
     Artikel unter `mindest_relevanz` werden entfernt. Schlägt die KI fehl, bleibt Phase 1 erhalten."""
     alt_bestand, gesehen, alt_fehler = _lade(out)
     bestand = alt_bestand if bestand is None else bestand
+    fb = _feedback_sicher()
+    bestand = feedback_anwenden(bestand, gesehen, fb)
+    cfg = {**cfg, "_negativ": negativbeispiele(fb)}
     nachholen = [a for a in bestand if a.get("tonalitaet") == "unbewertet"]
     fehler = [f for f in alt_fehler if not f.startswith("KI-Bewertung")]
     if not nachholen:

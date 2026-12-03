@@ -201,41 +201,41 @@ feeds:
 # Google-News-Suche mit site:-Filter. EXPERIMENTELL: Google News indexiert Behördenseiten nur
 # teilweise. Das Protokoll zeigt je Quelle, wie viele Einträge ankommen; leere Quellen entfernen.
 google_news:
-  - {suche: "site:bundeswahlleiterin.de", kategorie: Behörde, organisation: Bundeswahlleiterin}
-  - {suche: "site:it-planungsrat.de", kategorie: Behörde, organisation: IT-Planungsrat}
+  - {suche: "site:bundeswahlleiterin.de when:14d", kategorie: Behörde, organisation: Bundeswahlleiterin}
+  - {suche: "site:it-planungsrat.de when:14d", kategorie: Behörde, organisation: IT-Planungsrat}
   # Ministerien ohne gefundenen Feed (Prio 1-3). Domains teils nach den Umbenennungen 2025
   # geändert; liefert eine Suche 0 Einträge, im Protokoll prüfen und Domain anpassen.
-  - {suche: "site:bmi.bund.de", kategorie: Behörde, organisation: BMI}
-  - {suche: "site:bmftr.bund.de", kategorie: Behörde, organisation: BMFTR}
-  - {suche: "site:bmv.de", kategorie: Behörde, organisation: BMV}
-  - {suche: "site:bmvg.de", kategorie: Behörde, organisation: BMVg}
-  - {suche: "site:bmz.de", kategorie: Behörde, organisation: BMZ}
-  - {suche: "site:bmjv.de", kategorie: Behörde, organisation: BMJ}
-  - {suche: "site:bmwsb.bund.de", kategorie: Behörde, organisation: BMWSB}
-  - {suche: "site:bmleh.bund.de", kategorie: Behörde, organisation: BMLEH}
+  - {suche: "site:bmi.bund.de when:14d", kategorie: Behörde, organisation: BMI}
+  - {suche: "site:bmftr.bund.de when:14d", kategorie: Behörde, organisation: BMFTR}
+  - {suche: "site:bmv.de when:14d", kategorie: Behörde, organisation: BMV}
+  - {suche: "site:bmvg.de when:14d", kategorie: Behörde, organisation: BMVg}
+  - {suche: "site:bmz.de when:14d", kategorie: Behörde, organisation: BMZ}
+  - {suche: "site:bmjv.de when:14d", kategorie: Behörde, organisation: BMJ}
+  - {suche: "site:bmwsb.bund.de when:14d", kategorie: Behörde, organisation: BMWSB}
+  - {suche: "site:bmleh.bund.de when:14d", kategorie: Behörde, organisation: BMLEH}
   # Obere Bundesbehörden
-  - {suche: "site:bib.bund.de", kategorie: Behörde, organisation: BiB}
-  - {suche: "site:bva.bund.de", kategorie: Behörde, organisation: BVA}
-  - {suche: "site:normenkontrollrat.bund.de", kategorie: Behörde, organisation: NKR}
-  - {suche: "site:bka.de", kategorie: Behörde, organisation: BKA}
-  - {suche: "site:rki.de", kategorie: Behörde, organisation: RKI}
-  - {suche: "site:kba.de", kategorie: Behörde, organisation: KBA}
-  - {suche: "site:umweltbundesamt.de", kategorie: Behörde, organisation: UBA}
-  - {suche: "site:bamf.de", kategorie: Behörde, organisation: BAMF}
-  - {suche: "site:bbsr.bund.de", kategorie: Behörde, organisation: BBSR}
-  - {suche: "site:bkg.bund.de", kategorie: Behörde, organisation: BKG}
+  - {suche: "site:bib.bund.de when:14d", kategorie: Behörde, organisation: BiB}
+  - {suche: "site:bva.bund.de when:14d", kategorie: Behörde, organisation: BVA}
+  - {suche: "site:normenkontrollrat.bund.de when:14d", kategorie: Behörde, organisation: NKR}
+  - {suche: "site:bka.de when:14d", kategorie: Behörde, organisation: BKA}
+  - {suche: "site:rki.de when:14d", kategorie: Behörde, organisation: RKI}
+  - {suche: "site:kba.de when:14d", kategorie: Behörde, organisation: KBA}
+  - {suche: "site:umweltbundesamt.de when:14d", kategorie: Behörde, organisation: UBA}
+  - {suche: "site:bamf.de when:14d", kategorie: Behörde, organisation: BAMF}
+  - {suche: "site:bbsr.bund.de when:14d", kategorie: Behörde, organisation: BBSR}
+  - {suche: "site:bkg.bund.de when:14d", kategorie: Behörde, organisation: BKG}
   # Sonstige Organisationen
-  - {suche: "site:bitkom.org", kategorie: Presse, organisation: Bitkom}
-  - {suche: "site:sachverstaendigenrat-wirtschaft.de", kategorie: Presse, organisation: Sachverständigenrat}
-  - {suche: "site:fraunhofer.de", kategorie: Presse, organisation: Fraunhofer}
-  - {suche: "site:wzb.eu", kategorie: Presse, organisation: WZB}
+  - {suche: "site:bitkom.org when:14d", kategorie: Presse, organisation: Bitkom}
+  - {suche: "site:sachverstaendigenrat-wirtschaft.de when:14d", kategorie: Presse, organisation: Sachverständigenrat}
+  - {suche: "site:fraunhofer.de when:14d", kategorie: Presse, organisation: Fraunhofer}
+  - {suche: "site:wzb.eu when:14d", kategorie: Presse, organisation: WZB}
   # Europa (ohne Feed)
-  - {suche: "site:ec.europa.eu/eurostat", kategorie: Europa, organisation: Eurostat}
-  - {suche: "site:germany.representation.ec.europa.eu", kategorie: Europa, organisation: EU-Kommission}
-  - {suche: "site:curia.europa.eu", kategorie: Europa, organisation: EuGH}
-  - {suche: "site:digital-strategy.ec.europa.eu", kategorie: Europa, organisation: EU Digital Strategy}
-  - {suche: "site:data.europa.eu", kategorie: Europa, organisation: data.europa.eu}
-  - {suche: "site:europeandatajournalism.eu", kategorie: Europa, organisation: EDJNet}
+  - {suche: "site:ec.europa.eu/eurostat when:14d", kategorie: Europa, organisation: Eurostat}
+  - {suche: "site:germany.representation.ec.europa.eu when:14d", kategorie: Europa, organisation: EU-Kommission}
+  - {suche: "site:curia.europa.eu when:14d", kategorie: Europa, organisation: EuGH}
+  - {suche: "site:digital-strategy.ec.europa.eu when:14d", kategorie: Europa, organisation: EU Digital Strategy}
+  - {suche: "site:data.europa.eu when:14d", kategorie: Europa, organisation: data.europa.eu}
+  - {suche: "site:europeandatajournalism.eu when:14d", kategorie: Europa, organisation: EDJNet}
   - {suche: 'site:euractiv.de (Statistik OR Destatis OR "Statistisches Bundesamt" OR Zensus OR Mikrozensus OR Register OR Registermodernisierung OR Wahlrecht OR Bundeswahlleiterin OR Datenpolitik OR Staatsmodernisierung OR Bürokratieabbau) when:14d', kategorie: Europa, organisation: Euractiv}
   # Große Medien: Google liefert pro Suche nur die obersten Treffer der ganzen Seite, daher mit Stichwörtern
   # eingegrenzt. Allgemeine site:-Suchen ohne Begriffe würden Randthemen vor deinen Artikeln liefern.
@@ -247,10 +247,10 @@ google_news:
   - {suche: 'site:spiegel.de (Statistik OR Destatis OR "Statistisches Bundesamt" OR Zensus OR Mikrozensus OR Register OR Registermodernisierung OR Wahlrecht OR Bundeswahlleiterin OR Datenpolitik OR Staatsmodernisierung OR Bürokratieabbau) when:14d', kategorie: Presse, organisation: Spiegel}
   - {suche: 'site:tagesspiegel.de (Statistik OR Destatis OR "Statistisches Bundesamt" OR Zensus OR Mikrozensus OR Register OR Registermodernisierung OR Wahlrecht OR Bundeswahlleiterin OR Datenpolitik OR Staatsmodernisierung OR Bürokratieabbau) when:14d', kategorie: Presse, organisation: Tagesspiegel}
   # Personal
-  - {suche: "site:politik-kommunikation.de Personalwechsel", kategorie: Personal, organisation: politik&kommunikation}
-  - {suche: "site:zweite-reihe.com", kategorie: Personal, organisation: Zweite Reihe}
-  - {suche: "site:table.media Heads", kategorie: Personal, organisation: "Table.Media (Heads)"}
-  - {suche: "site:politico.eu Berlin Playbook Jobwechsel", kategorie: Personal, organisation: "Politico (Jobwechsel)"}
+  - {suche: "site:politik-kommunikation.de Personalwechsel when:14d", kategorie: Personal, organisation: politik&kommunikation}
+  - {suche: "site:zweite-reihe.com when:14d", kategorie: Personal, organisation: Zweite Reihe}
+  - {suche: "site:table.media Heads when:14d", kategorie: Personal, organisation: "Table.Media (Heads)"}
+  - {suche: "site:politico.eu Berlin Playbook Jobwechsel when:14d", kategorie: Personal, organisation: "Politico (Jobwechsel)"}
   # Allgemeine Suchen: das Medium wird aus dem Titel übernommen
   # Ohne when: liefert Google bis zu 100 Treffer, oft jahrealt; die frischen gehen darin unter.
   - {suche: '"Statistisches Bundesamt" when:14d', kategorie: Presse}

@@ -55,6 +55,8 @@
   .ed .chk { display:flex; gap:18px; align-items:center; font-size:.9rem; color:var(--text); }
   .ed .chk label { display:flex; gap:6px; align-items:center; font-size:.9rem; color:var(--text); margin:0; }
   .warn { background:var(--warn-bg); color:var(--warn); border-radius:10px; padding:9px 13px; font-size:.85rem; margin:10px 0 0; }
+  .melden { margin-left:auto; padding:1px 9px; font-size:.76rem; font-weight:500; background:transparent; color:var(--muted); border:1px solid var(--line); border-radius:999px; }
+  .melden:hover:not(:disabled) { color:var(--neg); border-color:var(--neg); filter:none; }
   .empty { text-align:center; color:var(--muted); padding:48px 0; }
   #quellen { margin-top:10px; font-size:13px; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:8px 14px; box-shadow:var(--shadow); }
   #quellen summary { cursor:pointer; color:var(--accent); font-weight:600; }
@@ -98,6 +100,29 @@ const $ = id => document.getElementById(id);
 let alle = [];
 let auswahl = {};                       // url -> bearbeitbarer Eintrag für den Excel-Export
 const SPEICHER = "medienmonitor_auswahl_v1";
+const GEMELDET = "medienmonitor_gemeldet_v1";   // lokal ausblenden, bis der nächste Lauf den Artikel entfernt
+let gemeldet = {};
+try { gemeldet = JSON.parse(localStorage.getItem(GEMELDET) || "{}"); } catch { gemeldet = {}; }
+// Nach 2 Tagen wieder einblenden: Steht der Artikel dann noch da, wurde das Issue wohl nicht abgeschickt.
+for (const [u, t] of Object.entries(gemeldet)) if (Date.now() - t > 2 * 864e5) delete gemeldet[u];
+
+// GitHub-Repository aus der Pages-Adresse ableiten: <name>.github.io/<repo>/
+const REPO = (() => {
+  const h = location.hostname.match(/^([\w-]+)\.github\.io$/);
+  const seg = location.pathname.split("/").filter(Boolean)[0];
+  return h && seg ? h[1] + "/" + seg : null;
+})();
+
+function melden(x) {
+  const titel = ("Nicht relevant: " + (x.titel || x.url)).slice(0, 240);
+  const text = x.url + "\n\nAus dem Medienmonitor gemeldet. Der nächste Lauf entfernt den Artikel und zeigt ihn der KI "
+    + "als Beispiel für nicht relevante Artikel.";
+  window.open("https://github.com/" + REPO + "/issues/new?title=" + encodeURIComponent(titel)
+    + "&body=" + encodeURIComponent(text), "_blank", "noopener");
+  gemeldet[x.url] = Date.now();
+  try { localStorage.setItem(GEMELDET, JSON.stringify(gemeldet)); } catch {}
+  render();
+}
 
 try { auswahl = JSON.parse(localStorage.getItem(SPEICHER) || "{}"); } catch { auswahl = {}; }
 function speichern() { try { localStorage.setItem(SPEICHER, JSON.stringify(auswahl)); } catch {} zaehlerAktualisieren(); }
@@ -181,6 +206,12 @@ function karte(x) {
   if (x.themenfelder && x.themenfelder.length) m.append(el("span", null, "Themenfeld: " + x.themenfelder.join(", ")));
   if (x.treffer && x.treffer.length) m.append(el("span", null, "Begriffe: " + x.treffer.join(", ")));
   m.append(el("span", "badge " + x.tonalitaet, x.tonalitaet));
+  if (REPO) {
+    const b = el("button", "melden", "Nicht relevant");
+    b.title = "Öffnet ein GitHub-Issue. Nach dem Absenden entfernt der nächste Lauf den Artikel, und die KI lernt daraus.";
+    b.addEventListener("click", () => melden(x));
+    m.append(b);
+  }
   body.append(m);
   if (gewaehlt) body.append(editor(auswahl[x.url]));
   d.append(cb, body);
@@ -192,7 +223,7 @@ function render() {
   const grenze = Date.now() - Number($("zeit").value) * 864e5;
   const nurSel = $("nurSel").checked;
   let a = alle.filter(x =>
-    (nurSel ? !!auswahl[x.url] : new Date(x.datum) >= grenze) &&
+    (nurSel ? !!auswahl[x.url] : new Date(x.datum) >= grenze) && !gemeldet[x.url] &&
     (!ton || x.tonalitaet === ton) && (!qu || x.quelle === qu) && (!fe || (x.themenfelder || []).includes(fe)) &&
     (!q || (x.titel + " " + (x.zusammenfassung || "")).toLowerCase().includes(q)));
   if ($("sort").value === "relevanz") a.sort((x, y) => (y.relevanz ?? -1) - (x.relevanz ?? -1));

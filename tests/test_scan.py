@@ -51,7 +51,7 @@ def test_gemini():
     import os; os.environ["GEMINI_API_KEY"] = "x"
     wartezeiten = []
     txt = scan._frage_gemini("p", {"modell": "m"}, post=lambda *a, **k: antworten.pop(0), pause=wartezeiten.append)
-    assert wartezeiten == [15]  # nach 429 einmal gewartet
+    assert wartezeiten == [20]  # nach 429 einmal gewartet
     items = [{"titel": "t", "quelle": "q", "auszug": "a", "url": "u"}]
     cfg = {"thema": "x", "bewertung": {"anbieter": "gemini", "max_ki_pro_lauf": 5, "pause_sekunden": 0}}
     out, fehler = scan.ki_bewerten(items, cfg, frage=lambda p, b: txt)
@@ -112,7 +112,7 @@ def test_excel():
     cfg = {"stichworte": {"datei": str(Path(__file__).resolve().parent.parent / "suchbegriffe.xlsx"),
                           "einschliessen": [], "ausschliessen": []}}
     b = scan.lade_begriffe(cfg)
-    assert len(b) == 93 and ("Destatis", "Allgemein") in b
+    assert len(b) == 92 and ("Destatis", "Allgemein") in b
     items = [{"titel": "Bundeswahlleiterin legt Wahlstatistik vor", "auszug": ""},
              {"titel": "Kinder spielen Ski", "auszug": ""}]
     out = scan.keyword_filter(items, cfg)
@@ -159,6 +159,49 @@ def test_ki_abgelehnt_wird_nicht_wiederholt():
         scan._frage_gemini = orig
 
 
+def test_google_titel():
+    assert scan.google_titel("Bürokratieabbau: Der Staat will es leichter machen - SZ.de") == \
+        ("Bürokratieabbau: Der Staat will es leichter machen", "SZ.de")
+    assert scan.google_titel("Jeder Vierte hat keinen Pass - Blaulichtreport-Saarland.de")[1] == "Blaulichtreport-Saarland.de"
+    assert scan.google_titel("Statistik - Weniger Einschulungen - Tagesspiegel") == ("Statistik - Weniger Einschulungen", "Tagesspiegel")
+    assert scan.google_titel("Titel ohne Medium") == ("Titel ohne Medium", None)
+
+
+def test_google_dublette_aus_zwei_suchen():
+    feed = lambda medium: f"""<?xml version="1.0"?><rss version="2.0"><channel><title>T</title>
+<item><title>Projekt ProAIT sichert Verwaltungswissen - {medium}</title><link>https://news.google.com/rss/articles/{medium}</link>
+<description>x</description><pubDate>{NOW}</pubDate></item></channel></rss>""".encode()
+    cfg = {**CFG, "feeds": [], "stichworte": {"einschliessen": ["Verwaltungswissen"], "ausschliessen": []},
+           "google_news": [{"suche": "site:a.de", "organisation": "IT-Planungsrat"}, {"suche": "site:b.de", "organisation": "Background"}]}
+    with tempfile.TemporaryDirectory() as d:
+        out = Path(d) / "a.json"
+        scan.lauf(cfg, out, [], ki=False, fetch=lambda u: feed("IT-Planungsrat" if "a.de" in u else "Tagesspiegel Background"))
+        artikel = json.loads(out.read_text())["artikel"]
+        assert len(artikel) == 1 and artikel[0]["titel"] == "Projekt ProAIT sichert Verwaltungswissen"
+
+
+def test_feedback():
+    issues = [
+        {"number": 1, "state": "open", "title": "Nicht relevant: Inflation sinkt", "body": "https://a.de/x\n\nText",
+         "author_association": "OWNER"},
+        {"number": 2, "state": "open", "title": "Nicht relevant: Fremd", "body": "https://b.de/y", "author_association": "NONE"},
+        {"number": 3, "state": "closed", "title": "Anderes Thema", "body": "https://c.de", "author_association": "OWNER"},
+        {"number": 4, "state": "open", "title": "Nicht relevant: PR", "body": "", "author_association": "OWNER", "pull_request": {}},
+    ]
+    fb = scan.lade_feedback(get=lambda u: issues)
+    assert [f["nummer"] for f in fb] == [1]                      # nur eigene Meldungen, keine PRs/anderen Issues
+    assert fb[0]["url"] == "https://a.de/x" and fb[0]["titel"] == "Inflation sinkt"
+    gesehen = {}
+    rest = scan.feedback_anwenden([{"url": "https://a.de/x"}, {"url": "https://b.de/y"}], gesehen, fb)
+    assert [a["url"] for a in rest] == ["https://b.de/y"] and "https://a.de/x" in gesehen
+    assert "Inflation sinkt" in scan.negativbeispiele(fb) and scan.negativbeispiele([]) == ""
+    prompts = []
+    scan.ki_bewerten([{"titel": "t", "quelle": "q", "auszug": "", "url": "u"}],
+                     {"thema": "x", "_negativ": scan.negativbeispiele(fb), "bewertung": {"anbieter": "anthropic", "max_ki_pro_lauf": 5}},
+                     frage=lambda p, b: (prompts.append(p), '{"relevanz": 5}')[1])
+    assert "Inflation sinkt" in prompts[0]
+
+
 if __name__ == "__main__":
     test_gemini()
     test_ki_fehler_und_limit()
@@ -169,4 +212,7 @@ if __name__ == "__main__":
     test_gesehen_und_volltext()
     test_ki_abgelehnt_wird_nicht_wiederholt()
     test_pipeline()
+    test_google_titel()
+    test_google_dublette_aus_zwei_suchen()
+    test_feedback()
     print("OK")

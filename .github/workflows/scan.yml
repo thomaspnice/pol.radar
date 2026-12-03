@@ -11,6 +11,7 @@ on:
 
 permissions:
   contents: write
+  issues: write             # „Nicht relevant“-Meldungen aus dem Dashboard lesen und schließen
 
 concurrency:
   group: scan
@@ -30,6 +31,8 @@ jobs:
 
       # Phase 1: schnell, ohne KI. Treffer sind danach sofort im Dashboard sichtbar.
       - name: Feeds durchsuchen (Phase 1)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python scanner/scan.py --phase suche
       - name: Treffer speichern
         run: |
@@ -48,6 +51,7 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python scanner/scan.py --phase bewertung
       - name: Bewertung speichern
         if: ${{ always() && (github.event_name == 'workflow_dispatch' || github.event.schedule == '3 6 * * *') }}

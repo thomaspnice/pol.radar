@@ -37,13 +37,21 @@ cd docs && python -m http.server        # Dashboard auf http://localhost:8000
 - Abkürzungen und kurze Begriffe (KI, OECD, NOOTS, BMDS) nur als ganzes Wort mit exakter Schreibweise, damit „KI“ nicht in „Kinder“ trifft.
 - Mehrwortbegriffe (Data Act, Open Data) als ganze Wörter.
 - Lange Einzelwörter auch als Wortteil, damit Komposita und Beugungen treffen (Statistik → Agrarstatistik, Statistiken).
-- Sehr allgemeine Begriffe wie „Statistik“, „Digitalisierung“ oder „KI“ erzeugen viele Treffer. Die KI-Bewertung sortiert Randerwähnungen über `mindest_relevanz` aus.
+- Sehr allgemeine Begriffe wie „Digitalisierung“ oder „KI“ erzeugen viele Treffer. Die KI-Bewertung sortiert Randerwähnungen über `mindest_relevanz` aus.
 
 ## Volltext und Merkliste
 
 - Feeds mit `volltext: true` (bei hib gesetzt): Das Tool lädt die Artikelseite und sucht im Haupttext, nicht nur im Titel. Navigation und Fußzeile werden ignoriert. Gespeichert wird der Text nicht.
 - Geprüfte Artikel ohne Treffer oder mit zu niedriger Relevanz werden in `docs/data/articles.json` unter `gesehen` vermerkt und nicht erneut abgerufen oder bewertet. Das schont das KI-Kontingent.
 - Das Protokoll eines Laufs (Actions → Lauf → „Feeds scannen“) zeigt je Quelle, wie viele Einträge neu waren und wie viele einen Suchbegriff enthielten.
+
+## „Nicht relevant“ melden
+
+Jeder Artikel im Dashboard hat einen Knopf „Nicht relevant“. Er öffnet ein vorausgefülltes GitHub-Issue
+(„Nicht relevant: <Titel>“), das Sie nur noch absenden. Der nächste Lauf (spätestens nach 3 Stunden)
+entfernt den Artikel, schließt das Issue und zeigt die letzten 30 gemeldeten Titel der KI als Beispiele für
+nicht relevante Artikel. Gezählt werden nur Issues von Ihnen und anderen Mitgliedern des Repositorys.
+Im Browser wird der Artikel sofort ausgeblendet; steht er nach 2 Tagen noch da, erscheint er wieder.
 
 ## Anpassen
 
