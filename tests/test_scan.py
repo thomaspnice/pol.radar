@@ -202,6 +202,62 @@ def test_feedback():
     assert "Inflation sinkt" in prompts[0]
 
 
+SEITE = """<html><head><meta property="og:title" content="Registermodernisierung als Strukturreform">
+<meta content="Der St&auml;dtetag fordert eine Neuordnung." name="description">
+<meta property="og:site_name" content="Kommune21"><meta property="article:published_time" content="{datum}">
+</head><body><nav>Menü</nav><main><p>Die Registermodernisierung soll Verwaltung vereinfachen.</p></main></body></html>"""
+
+
+def test_manuell_hinzufuegen():
+    issues = [
+        {"number": 5, "state": "open", "title": "Artikel hinzufügen: https://k21.de/a", "author_association": "OWNER",
+         "body": "https://k21.de/a?utm_source=x\n\nKategorie: Behörde\nTitel: Eigener Titel\n\nAus dem Medienmonitor."},
+        {"number": 6, "state": "open", "title": "Artikel hinzufügen: https://k21.de/b (+1 weitere)", "author_association": "OWNER",
+         "body": "https://k21.de/b\nhttps://k21.de/kaputt\n\nKategorie: Unsinn"},
+        {"number": 7, "state": "closed", "title": "Artikel hinzufügen: https://k21.de/c", "author_association": "OWNER", "body": "https://k21.de/c"},
+        {"number": 8, "state": "open", "title": "Artikel hinzufügen: https://boese.de", "author_association": "NONE", "body": "https://boese.de"},
+    ]
+    fb = scan.lade_feedback(get=lambda u: issues)
+    assert [f["nummer"] for f in fb] == [5, 6, 7]                      # Fremde zählen nicht
+    assert fb[0]["kategorie"] == "Behörde" and fb[0]["titel"] == "Eigener Titel"
+    assert fb[1]["kategorie"] == "Presse" and len(fb[1]["urls"]) == 2   # unbekannte Kategorie -> Presse
+    heute = datetime.now(timezone.utc).isoformat()
+    def seite(u):
+        if "kaputt" in u: raise RuntimeError("403")
+        return SEITE.format(datum=heute)
+    cfg = {**CFG, "stichworte": {"einschliessen": ["Registermodernisierung"], "ausschliessen": []}}
+    gesehen = {"https://k21.de/b": "x"}
+    neu, erledigt = scan.manuell_hinzufuegen([], gesehen, fb, cfg, get=seite)
+    assert erledigt == [5, 6] and [e["url"] for e in neu] == ["https://k21.de/a", "https://k21.de/b", "https://k21.de/kaputt"]
+    a, b, kaputt = neu
+    assert a["titel"] == "Eigener Titel" and a["kategorie"] == "Behörde" and a["manuell"]
+    assert b["titel"] == "Registermodernisierung als Strukturreform" and b["organisation"] == "Kommune21"
+    assert b["auszug"] == "Der Städtetag fordert eine Neuordnung." and b["datum"].startswith(heute[:10])
+    assert b["treffer"] == ["Registermodernisierung"] and b["tonalitaet"] == "unbewertet"
+    assert "https://k21.de/b" not in gesehen                          # war gesehen, wird trotzdem aufgenommen
+    assert kaputt["titel"] == "https://k21.de/kaputt" and kaputt["organisation"] == "k21.de"  # Seite gesperrt
+    neu2, _ = scan.manuell_hinzufuegen(neu, gesehen, fb, cfg, get=seite)
+    assert neu2 == []                                                  # schon im Bestand: nicht doppelt
+
+
+def test_manuell_altes_datum_und_bewertung():
+    e = scan.artikel_von_seite("https://x.de/alt", CFG, get=lambda u: SEITE.format(datum="2019-05-01T10:00:00Z"))
+    assert e["datum"][:4] != "2019"                                    # sonst fiele er sofort aus dem Bestand
+    cfg = {**CFG, "bewertung": {**CFG["bewertung"], "anbieter": "gemini", "ki_aktiv": True, "pause_sekunden": 0}}
+    import os; os.environ["GEMINI_API_KEY"] = "x"
+    orig = scan._frage_gemini
+    scan._frage_gemini = lambda p, b: '{"relevanz": 5, "tonalitaet": "neutral", "thema": "", "zusammenfassung": "s"}'
+    try:
+        with tempfile.TemporaryDirectory() as d:
+            out = Path(d) / "a.json"
+            scan._speichere(out, cfg, [e], {}, [])
+            scan.bewerten(cfg, out)
+            artikel = json.loads(out.read_text())["artikel"]
+            assert len(artikel) == 1 and artikel[0]["relevanz"] == 5  # manuell: bleibt trotz niedriger Relevanz
+    finally:
+        scan._frage_gemini = orig
+
+
 if __name__ == "__main__":
     test_gemini()
     test_ki_fehler_und_limit()
@@ -215,4 +271,6 @@ if __name__ == "__main__":
     test_google_titel()
     test_google_dublette_aus_zwei_suchen()
     test_feedback()
+    test_manuell_hinzufuegen()
+    test_manuell_altes_datum_und_bewertung()
     print("OK")

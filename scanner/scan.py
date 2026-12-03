@@ -187,14 +187,17 @@ def keyword_filter(items, cfg):
 
 
 FEEDBACK_PRAEFIX = "Nicht relevant:"
+HINZU_PRAEFIX = "Artikel hinzufügen:"
 VERTRAUT = ("OWNER", "MEMBER", "COLLABORATOR")
+KATEGORIEN = ("Bundesregierung", "Bundestag", "Behörde", "Europa", "Presse", "Personal")
 
 
 def lade_feedback(get=None):
-    """Im Dashboard als „Nicht relevant“ gemeldete Artikel. Der Knopf legt ein GitHub-Issue mit dem Titel
-    „Nicht relevant: <Artikeltitel>“ und der Artikeladresse im Text an. Gezählt werden nur Issues von
-    Repository-Mitgliedern, damit Fremde weder Artikel entfernen noch der KI Text unterschieben können.
-    Liefert [] ohne GITHUB_REPOSITORY/GITHUB_TOKEN (z. B. lokal)."""
+    """Meldungen aus dem Dashboard, die als GitHub-Issues ankommen:
+    - „Nicht relevant: <Titel>“ mit der Artikeladresse im Text (art = nicht_relevant)
+    - „Artikel hinzufügen: …“ mit einer oder mehreren Adressen, optional „Kategorie:“ und „Titel:“ (art = hinzufuegen)
+    Gezählt werden nur Issues von Repository-Mitgliedern, damit Fremde weder Artikel entfernen oder einschleusen
+    noch der KI Text unterschieben können. Liefert [] ohne GITHUB_REPOSITORY/GITHUB_TOKEN (z. B. lokal)."""
     repo, token = os.environ.get("GITHUB_REPOSITORY"), os.environ.get("GITHUB_TOKEN")
     if not get and not (repo and token):
         return []
@@ -207,14 +210,104 @@ def lade_feedback(get=None):
         daten = r.json()
     out = []
     for i in daten:
-        if "pull_request" in i or not i.get("title", "").startswith(FEEDBACK_PRAEFIX):
+        titel = i.get("title", "")
+        if "pull_request" in i or i.get("author_association") not in VERTRAUT:
             continue
-        if i.get("author_association") not in VERTRAUT:
-            continue
-        m = re.search(r"https?://\S+", i.get("body") or "")
-        out.append({"titel": i["title"][len(FEEDBACK_PRAEFIX):].strip(), "url": m.group(0) if m else "",
-                    "nummer": i["number"], "offen": i.get("state") == "open"})
+        body = i.get("body") or ""
+        urls = re.findall(r"https?://[^\s<>\"]+", body)
+        basis = {"nummer": i["number"], "offen": i.get("state") == "open", "urls": urls, "url": urls[0] if urls else ""}
+        if titel.startswith(FEEDBACK_PRAEFIX):
+            out.append({**basis, "art": "nicht_relevant", "titel": titel[len(FEEDBACK_PRAEFIX):].strip()})
+        elif titel.startswith(HINZU_PRAEFIX):
+            kat = re.search(r"^Kategorie:\s*(.+?)\s*$", body, re.M)
+            vorgabe = re.search(r"^Titel:\s*(.+?)\s*$", body, re.M)
+            out.append({**basis, "art": "hinzufuegen", "titel": vorgabe.group(1) if vorgabe else "",
+                        "kategorie": kat.group(1) if kat and kat.group(1) in KATEGORIEN else "Presse"})
     return out
+
+
+def _meta(html, *namen):
+    """Inhalt des ersten passenden <meta property/name=…>-Tags (Reihenfolge der Attribute egal)."""
+    import html as h
+    for n in namen:
+        for tag in re.findall(r"<meta\b[^>]*>", html, re.I):
+            if re.search(rf"""(?:property|name|itemprop)\s*=\s*["']{re.escape(n)}["']""", tag, re.I):
+                m = re.search(r"""content\s*=\s*(["'])(.*?)\1""", tag, re.I | re.S)
+                if m and m.group(2).strip():
+                    return h.unescape(m.group(2)).strip()
+    return ""
+
+
+def _lade_html(url):
+    r = requests.get(url, headers={**UA, "User-Agent": "Mozilla/5.0 (Medienmonitor)"}, timeout=15)
+    r.raise_for_status()
+    if "charset" not in r.headers.get("content-type", "").lower():
+        r.encoding = r.apparent_encoding  # sonst wird bei fehlender Angabe ISO-8859-1 angenommen (Umlaute kaputt)
+    return r.text
+
+
+def artikel_von_seite(url, cfg, kategorie="Presse", titel_vorgabe="", get=None):
+    """Baut aus einer Artikelseite einen Eintrag (Titel, Anriss, Datum, Medium). Ist die Seite nicht abrufbar
+    (Paywall, Sperre), entsteht ein Eintrag mit Titel aus der Meldung bzw. der Adresse."""
+    import html as h
+    eintrag = {"url": normalize_url(url), "quelle": "Manuell hinzugefügt", "kategorie": kategorie,
+               "organisation": urlparse(url).netloc.removeprefix("www."), "titel": titel_vorgabe or url,
+               "auszug": "", "datum": jetzt().isoformat(), "manuell": True}
+    try:
+        seite = (get or _lade_html)(url)
+    except Exception as ex:
+        print(f"Manuell: {url} nicht abrufbar ({ex}), nur mit Adresse übernommen", file=sys.stderr)
+        seite = ""
+    if seite:
+        t = _meta(seite, "og:title", "twitter:title")
+        if not t:
+            m = re.search(r"<title[^>]*>(.*?)</title>", seite, re.S | re.I)
+            t = h.unescape(strip_html(m.group(1))) if m else ""
+        # „Kommune21 online | Kommune21 - E-Government …“ -> „Kommune21 online“
+        org = re.split(r"\s+[|–—]\s+|\s+-\s+", _meta(seite, "og:site_name"))[0].strip() or eintrag["organisation"]
+        # Mediennamen am Titelende abtrennen („Titel - Kommune21 online | …“, „Titel | SZ.de“)
+        if t and org:
+            t = re.split(rf"\s+[-|–—]\s+{re.escape(org)}", t)[0].strip()
+        auszug = _meta(seite, "og:description", "description", "twitter:description")
+        auszug = re.sub(r"^\((?:Bild|Foto|Quelle)[^)]*\)\s*", "", auszug)
+        eintrag.update(titel=titel_vorgabe or t or url, auszug=auszug[:500], organisation=org)
+        datum = _meta(seite, "article:published_time", "datePublished", "date", "dc.date")
+        if not datum:
+            m = re.search(r'"datePublished"\s*:\s*"([^"]+)"', seite)
+            datum = m.group(1) if m else ""
+        try:
+            d = datetime.fromisoformat(datum.replace("Z", "+00:00"))
+            d = d if d.tzinfo else d.replace(tzinfo=timezone.utc)
+            # Älter als die Aufbewahrungsfrist: Tagesdatum nehmen, sonst fiele der Artikel sofort wieder heraus
+            if d >= jetzt() - timedelta(days=cfg.get("behalten_tage", 30)):
+                eintrag["datum"] = d.astimezone(timezone.utc).isoformat()
+        except ValueError:
+            pass
+        eintrag["text"] = hole_text(url, lambda u: seite)
+    treffer = keyword_filter([{**eintrag, "_streng": False}], {**cfg, "stichworte": {**cfg.get("stichworte", {}), "ausschliessen": []}})
+    eintrag["treffer"] = treffer[0]["treffer"] if treffer else []
+    eintrag["themenfelder"] = treffer[0]["themenfelder"] if treffer else []
+    eintrag.update(relevanz=None, tonalitaet="unbewertet", thema="", zusammenfassung="")
+    return eintrag
+
+
+def manuell_hinzufuegen(bestand, gesehen, fb, cfg, get=None):
+    """Offene „Artikel hinzufügen“-Meldungen übernehmen. Liefert (neue Einträge, erledigte Issue-Nummern)."""
+    vorhanden = {a["url"] for a in bestand}
+    neu, erledigt = [], []
+    for f in fb:
+        if f["art"] != "hinzufuegen" or not f["offen"]:
+            continue
+        for u in f["urls"]:
+            n = normalize_url(u)
+            if n in vorhanden:
+                continue
+            e = artikel_von_seite(u, cfg, f["kategorie"], f["titel"] if len(f["urls"]) == 1 else "", get)
+            gesehen.pop(n, None)
+            vorhanden.add(n)
+            neu.append(e)
+        erledigt.append(f["nummer"])
+    return neu, erledigt
 
 
 def schliesse_feedback(nummern):
@@ -230,7 +323,7 @@ def schliesse_feedback(nummern):
 
 def feedback_anwenden(bestand, gesehen, fb):
     """Gemeldete Artikel aus dem Bestand nehmen und als gesehen merken (kommen nicht wieder)."""
-    weg = {f["url"] for f in fb if f["url"]}
+    weg = {f["url"] for f in fb if f["art"] == "nicht_relevant" and f["url"]}
     heute = jetzt().isoformat()
     for u in weg:
         gesehen.setdefault(u, heute)
@@ -249,6 +342,7 @@ def _feedback_sicher(fehler=None):
 
 
 def negativbeispiele(fb, n=30):
+    fb = [f for f in fb if f["art"] == "nicht_relevant"]
     if not fb:
         return ""
     zeilen = "\n".join(f"- {f['titel']}" for f in fb[:n])
@@ -459,6 +553,10 @@ def suche(cfg, out, bestand=None, fetch=None, seite=None):
     gesamt_geholt = len(roh)
     fb = _feedback_sicher(fehler)
     bestand = feedback_anwenden(bestand, gesehen, fb)
+    manuell, _ = manuell_hinzufuegen(bestand, gesehen, fb, cfg, seite)
+    bestand = manuell + bestand
+    for m in manuell:
+        print(f"  Manuell hinzugefügt: {m['titel'][:80]}")
     if cfg.get("max_alter_tage"):
         grenze_neu = (jetzt() - timedelta(days=cfg["max_alter_tage"])).isoformat()
         roh = [x for x in roh if x["datum"] >= grenze_neu]
@@ -515,7 +613,7 @@ def suche(cfg, out, bestand=None, fetch=None, seite=None):
     offen = [f["nummer"] for f in fb if f["offen"]]
     if offen:
         schliesse_feedback(offen)
-        print(f"  {len(offen)} Meldung(en) „nicht relevant“ übernommen und geschlossen")
+        print(f"  {len(offen)} Meldung(en) aus dem Dashboard übernommen und geschlossen")
     print(f"SUCHE: {gesamt_geholt} geholt, {len(roh)} noch nicht geprüft, {len(gefiltert)} nach Stichwortfilter, "
           f"{len(neu)} neu gespeichert, {len(alle)} gesamt, {len(fehler)} Meldungen")
     return 0
@@ -545,7 +643,7 @@ def bewerten(cfg, out, bestand=None):
     bewertet, ki_fehler = ki_bewerten(warteschlange, cfg)
     fehler += ki_fehler
     mind = cfg["bewertung"]["mindest_relevanz"]
-    abgelehnt = {x["url"] for x in bewertet if x["relevanz"] < mind}
+    abgelehnt = {x["url"] for x in bewertet if x["relevanz"] < mind and not x.get("manuell")}  # manuelle bleiben
     heute = jetzt().isoformat()
     for x in bewertet:
         gesehen[x["url"]] = heute

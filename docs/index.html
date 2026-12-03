@@ -55,6 +55,15 @@
   .ed .chk { display:flex; gap:18px; align-items:center; font-size:.9rem; color:var(--text); }
   .ed .chk label { display:flex; gap:6px; align-items:center; font-size:.9rem; color:var(--text); margin:0; }
   .warn { background:var(--warn-bg); color:var(--warn); border-radius:10px; padding:9px 13px; font-size:.85rem; margin:10px 0 0; }
+  .drop { margin-top:10px; border:2px dashed var(--line); border-radius:14px; padding:12px 14px; background:var(--card); color:var(--muted); font-size:.88rem; transition:border-color .15s, background .15s; }
+  .drop strong { color:var(--text); font-weight:600; }
+  .drop.aktiv { border-color:var(--accent); background:var(--accent-soft); color:var(--accent); }
+  .drop .zeile { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
+  .drop input, .drop select { padding:8px 11px; border:1px solid var(--line); border-radius:10px; background:var(--bg); color:var(--text); font:inherit; font-size:.9rem; min-width:0; }
+  .drop input:focus, .drop select:focus { outline:none; border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft); }
+  #neuUrl { flex:2 1 260px; } #neuTitel { flex:2 1 200px; }
+  #neuHinweis:empty { display:none; } #neuHinweis { margin-top:6px; }
+  .chip.manuell { background:var(--warn-bg); color:var(--warn); }
   .melden { margin-left:auto; padding:1px 9px; font-size:.76rem; font-weight:500; background:transparent; color:var(--muted); border:1px solid var(--line); border-radius:999px; }
   .melden:hover:not(:disabled) { color:var(--neg); border-color:var(--neg); filter:none; }
   .empty { text-align:center; color:var(--muted); padding:48px 0; }
@@ -79,6 +88,16 @@
     <select id="zeit"><option value="1">Letzte 24 h</option><option value="7">Letzte 7 Tage</option><option value="14" selected>Letzte 14 Tage</option><option value="30">Letzte 30 Tage</option></select>
     <select id="sort"><option value="datum">Neueste zuerst</option><option value="relevanz">Relevanteste zuerst</option></select>
     <label><input type="checkbox" id="nurSel"> nur ausgewählte</label>
+  </div>
+  <div id="drop" class="drop" hidden>
+    <strong>Artikel manuell hinzufügen:</strong> Link aus einem anderen Tab hierher ziehen oder einfügen.
+    <div class="zeile">
+      <input id="neuUrl" type="text" placeholder="https://… (mehrere Links durch Leerzeichen getrennt)" aria-label="Links">
+      <input id="neuTitel" type="text" placeholder="Titel (optional, sonst von der Seite)" aria-label="Titel">
+      <select id="neuKat" aria-label="Blatt in der Excel-Datei"></select>
+      <button id="neuOk" disabled>Hinzufügen</button>
+    </div>
+    <div class="sub" id="neuHinweis"></div>
   </div>
   <div id="fehler"></div>
   <details id="quellen"><summary id="quellenTitel">Quellenübersicht</summary><div id="quellenBody"></div></details>
@@ -114,6 +133,7 @@ const REPO = (() => {
 })();
 
 function melden(x) {
+  if (x.lokal) { delete manuellLokal[x.url]; manuellSpeichern(); alle = mischen(); render(); return; }
   const titel = ("Nicht relevant: " + (x.titel || x.url)).slice(0, 240);
   const text = x.url + "\n\nAus dem Medienmonitor gemeldet. Der nächste Lauf entfernt den Artikel und zeigt ihn der KI "
     + "als Beispiel für nicht relevante Artikel.";
@@ -122,6 +142,87 @@ function melden(x) {
   gemeldet[x.url] = Date.now();
   try { localStorage.setItem(GEMELDET, JSON.stringify(gemeldet)); } catch {}
   render();
+}
+
+// ---- Manuell hinzufügen: Issue „Artikel hinzufügen: …“; bis zum nächsten Lauf nur lokal sichtbar ----
+const MANUELL = "medienmonitor_manuell_v1";
+let manuellLokal = {}, server = [];
+try { manuellLokal = JSON.parse(localStorage.getItem(MANUELL) || "{}"); } catch { manuellLokal = {}; }
+for (const [u, x] of Object.entries(manuellLokal)) if (Date.now() - (x.hinzugefuegt || 0) > 2 * 864e5) delete manuellLokal[u];
+function manuellSpeichern() { try { localStorage.setItem(MANUELL, JSON.stringify(manuellLokal)); } catch {} }
+
+function urlsAus(text) { return [...new Set((text || "").match(/https?:\/\/[^\s<>"]+/g) || [])]; }
+function normUrl(u) {   // wie normalize_url im Scanner: Tracking-Parameter, Anker und Schluss-Schrägstrich weg
+  try {
+    const p = new URL(u);
+    for (const k of [...p.searchParams.keys()]) if (/^(utm_|fbclid|gclid|mc_|ref$|cmpid|wt_mc)/i.test(k)) p.searchParams.delete(k);
+    return p.origin + p.pathname.replace(/\/+$/, "") + p.search;
+  } catch { return u; }
+}
+function mischen() {   // lokale Einträge zeigen, bis der Lauf sie übernommen hat
+  const da = new Set(server.map(x => normUrl(x.url)));
+  for (const u of Object.keys(manuellLokal)) if (da.has(u)) delete manuellLokal[u];
+  manuellSpeichern();
+  return [...Object.values(manuellLokal).sort((a, b) => b.hinzugefuegt - a.hinzugefuegt), ...server];
+}
+
+function neuPruefen() {
+  const u = urlsAus($("neuUrl").value);
+  $("neuOk").disabled = !u.length;
+  $("neuTitel").disabled = u.length > 1;
+  $("neuHinweis").textContent = u.length > 1 ? u.length + " Links erkannt. Titel kommen von den Seiten." : "";
+}
+
+function hinzufuegen() {
+  const urls = urlsAus($("neuUrl").value); if (!urls.length) return;
+  const kat = $("neuKat").value, titel = urls.length === 1 ? $("neuTitel").value.trim() : "";
+  const issueTitel = ("Artikel hinzufügen: " + (titel || urls[0]) + (urls.length > 1 ? " (+" + (urls.length - 1) + " weitere)" : "")).slice(0, 240);
+  const text = urls.join("\n") + "\n\nKategorie: " + kat + (titel ? "\nTitel: " + titel : "")
+    + "\n\nAus dem Medienmonitor. Der nächste Lauf liest Titel, Anriss und Datum von der Seite und übernimmt den Artikel.";
+  window.open("https://github.com/" + REPO + "/issues/new?title=" + encodeURIComponent(issueTitel)
+    + "&body=" + encodeURIComponent(text), "_blank", "noopener");
+  const jetzt = Date.now();
+  for (const u of urls) {
+    const n = normUrl(u);
+    let org = ""; try { org = new URL(u).hostname.replace(/^www\./, ""); } catch {}
+    manuellLokal[n] = { url: n, titel: titel || u, kategorie: kat, organisation: org, quelle: "Manuell hinzugefügt",
+      datum: new Date(jetzt).toISOString(), tonalitaet: "unbewertet", treffer: [], themenfelder: [],
+      manuell: true, lokal: true, hinzugefuegt: jetzt };
+  }
+  manuellSpeichern();
+  $("neuUrl").value = ""; $("neuTitel").value = ""; neuPruefen();
+  $("neuHinweis").textContent = "Bitte das Issue im neuen Tab absenden. Der Artikel steht schon in der Liste und kann "
+    + "für Excel ausgewählt werden; Titel und Anriss ergänzt der nächste Lauf (spätestens in 3 Stunden).";
+  alle = mischen(); render();
+}
+
+function hatText(e) { const t = e.dataTransfer && [...e.dataTransfer.types]; return t && (t.includes("text/uri-list") || t.includes("text/plain")); }
+function fremdesFeld(e) { const f = e.target.closest && e.target.closest("input, textarea"); return f && f.id !== "neuUrl" && f.id !== "neuTitel"; }
+
+if (REPO) {
+  $("drop").hidden = false;
+  for (const k of KATEGORIEN) { const o = el("option", null, k); o.value = k; $("neuKat").append(o); }
+  $("neuKat").value = "Presse";
+  $("neuUrl").addEventListener("input", neuPruefen);
+  $("neuUrl").addEventListener("keydown", e => { if (e.key === "Enter" && !$("neuOk").disabled) hinzufuegen(); });
+  $("neuTitel").addEventListener("keydown", e => { if (e.key === "Enter" && !$("neuOk").disabled) hinzufuegen(); });
+  $("neuOk").addEventListener("click", hinzufuegen);
+  // Ablegen überall auf der Seite (außer in den Bearbeitungsfeldern der Artikel)
+  let tiefe = 0;
+  document.addEventListener("dragenter", e => { if (hatText(e) && !fremdesFeld(e)) { tiefe++; $("drop").classList.add("aktiv"); } });
+  document.addEventListener("dragleave", () => { if (--tiefe <= 0) { tiefe = 0; $("drop").classList.remove("aktiv"); } });
+  document.addEventListener("dragover", e => { if (hatText(e) && !fremdesFeld(e)) e.preventDefault(); });
+  document.addEventListener("drop", e => {
+    tiefe = 0; $("drop").classList.remove("aktiv");
+    if (fremdesFeld(e)) return;
+    const u = urlsAus(e.dataTransfer.getData("text/uri-list") || e.dataTransfer.getData("text/plain"));
+    if (!u.length) return;
+    e.preventDefault();
+    $("neuUrl").value = [...new Set([...urlsAus($("neuUrl").value), ...u])].join(" ");
+    neuPruefen();
+    $("drop").scrollIntoView({ block: "nearest", behavior: "smooth" });
+    if (!$("neuTitel").disabled) $("neuTitel").focus();
+  });
 }
 
 try { auswahl = JSON.parse(localStorage.getItem(SPEICHER) || "{}"); } catch { auswahl = {}; }
@@ -191,6 +292,7 @@ function karte(x) {
   const body = el("div", "body");
   const chips = el("div", "chips");
   chips.append(el("span", "chip", KATEGORIEN.includes(x.kategorie) ? x.kategorie : "Presse"));
+  if (x.manuell) chips.append(el("span", "chip manuell", "manuell"));
   if (x.relevanz != null) chips.append(el("span", "chip rel" + (x.relevanz >= 70 ? " hoch" : ""), "Relevanz " + x.relevanz));
   body.append(chips);
   if (x.tonalitaet === "positiv" || x.tonalitaet === "negativ") d.classList.add("t-" + x.tonalitaet);
@@ -198,6 +300,7 @@ function karte(x) {
   const t = el(link ? "a" : "span", "t", x.titel || x.url);
   if (link) { t.href = link; t.target = "_blank"; t.rel = "noopener noreferrer"; }
   body.append(t);
+  if (x.lokal) body.append(el("p", "sum", "Wird beim nächsten Lauf übernommen (Titel, Anriss und Datum von der Seite)."));
   if (x.zusammenfassung) body.append(el("p", "sum", x.zusammenfassung));
   else if (x.auszug) body.append(el("p", "sum", anriss(x.auszug)));
   const m = el("div", "meta");
@@ -283,7 +386,8 @@ function quellenUebersicht(q, artikel) {
 }
 
 fetch("data/articles.json", { cache: "no-store" }).then(r => r.json()).then(d => {
-  alle = d.artikel || [];
+  server = d.artikel || [];
+  alle = mischen();
   quellenUebersicht(d.quellen, alle);
   $("stand").textContent = "Stand: " + new Date(d.aktualisiert).toLocaleString("de-DE") + " · " + alle.length + " Artikel gespeichert";
   const fs = [...new Set(alle.flatMap(x => x.themenfelder || []))].sort();
