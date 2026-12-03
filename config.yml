@@ -8,12 +8,21 @@ thema: >
   Staatsmodernisierung, Digitalisierung, Datenschutz, KI, relevante Akteure (Eurostat, OECD,
   Normenkontrollrat, IT-Planungsrat u. a.) sowie Wahlrecht, Wahlorganisation und Wahlstatistik.
   Relevant sind Meldungen, die diese Themen inhaltlich betreffen, nicht bloße Randerwähnungen.
+  NICHT relevant (Relevanz höchstens 10): Artikel, die nur Zahlen oder Ergebnisse einer Statistik
+  wiedergeben, z. B. „laut Destatis stieg die Inflation auf 2,6 %“, Meldungen zu BIP, Preisen,
+  Umsätzen, Arbeitsmarkt, Insolvenzen, Bevölkerung, Gesundheit oder Bildung, auch Statistiken anderer
+  Behörden (Kriminal-, Asyl-, Landesstatistik) und Pressemitteilungen von Destatis selbst mit neuen
+  Zahlen. Das gilt auch, wenn Destatis im Titel steht. Relevant ist Statistik nur, wenn es um die
+  Statistik selbst geht: Arbeit, Methoden, Qualität, Fehler und Korrekturen wegen Fehlern,
+  Vertrauen in amtliche Daten oder Angriffe darauf, Budget, Personal, Gesetze oder Rolle der
+  Statistikämter.
 
 # Suchbegriffe kommen aus der Excel-Datei (Spalte A: Themenfeld, Spalte B: Suchbegriff).
 # Einfach die Datei im Repository ersetzen oder bearbeiten.
 stichworte:
   datei: suchbegriffe.xlsx
-  einschliessen: []      # optional zusätzliche Begriffe, z. B. {Themenfeld: [Begriff, ...]}
+  einschliessen:         # optional zusätzliche Begriffe, z. B. {Themenfeld: [Begriff, ...]}
+    Relevante Themen: [Wirtschaftsdaten, Forschungsdaten]
   ausschliessen: []      # Begriffe, die einen Artikel sofort aussortieren
 
 # Bei Quellen mit `streng: true` müssen mind. so viele verschiedene Begriffe treffen (einer in Titel/Anriss).
@@ -171,6 +180,22 @@ feeds:
     kategorie: Presse
     organisation: DIW Berlin
 
+  # Fachpresse Verwaltungsdigitalisierung / Wissenschaft
+  - name: eGovernment - News
+    url: https://www.egovernment.de/rss/news.xml
+    kategorie: Presse
+    organisation: eGovernment
+  - name: Kommune21 - Meldungen             # /feed/ allein ist leer; nur mit post_type liefert er Einträge
+    url: https://www.kommune21.de/feed/?post_type=k21-meldungen
+    seiten: 8                                # ca. 10 Meldungen je Seite, reicht etwa eine Woche zurück
+    kategorie: Presse
+    organisation: Kommune21
+  - name: idw - Pressemitteilungen          # sehr viele Meldungen (ca. 400/Woche), daher streng
+    streng: true
+    url: https://idw-online.de/de/pressreleasesrss
+    kategorie: Presse
+    organisation: idw
+
 # Für diese Stellen habe ich keine eigene Feed-Adresse gefunden (Destatis, Bundeswahlleiterin,
 # BfDI, BMDS, Normenkontrollrat, IT-Planungsrat, Bitkom, Eurostat). Als Ersatz dient die
 # Google-News-Suche mit site:-Filter. EXPERIMENTELL: Google News indexiert Behördenseiten nur
@@ -227,9 +252,21 @@ google_news:
   - {suche: "site:table.media Heads", kategorie: Personal, organisation: "Table.Media (Heads)"}
   - {suche: "site:politico.eu Berlin Playbook Jobwechsel", kategorie: Personal, organisation: "Politico (Jobwechsel)"}
   # Allgemeine Suchen: das Medium wird aus dem Titel übernommen
-  - {suche: '"Statistisches Bundesamt"', kategorie: Presse}
-  - {suche: "Destatis", kategorie: Presse}
-  - {suche: "Bundeswahlleiterin", kategorie: Presse}
+  # Ohne when: liefert Google bis zu 100 Treffer, oft jahrealt; die frischen gehen darin unter.
+  - {suche: '"Statistisches Bundesamt" when:14d', kategorie: Presse}
+  - {suche: "Destatis when:14d", kategorie: Presse}
+  - {suche: "Bundeswahlleiterin when:14d", kategorie: Presse}
+  # Themensuchen ohne site:-Filter: finden das Thema in jedem Medium (auch SZ, Spiegel), da sie nicht
+  # wie die Medien-Suchen oben vom breiten Begriff „Statistik“ auf 100 Treffer verdrängt werden.
+  - {suche: "Bürokratieabbau when:14d", kategorie: Presse}
+  - {suche: "Staatsmodernisierung when:14d", kategorie: Presse}
+  - {suche: "(Registermodernisierung OR Verwaltungsdigitalisierung OR NOOTS) when:14d", kategorie: Presse}
+  - {suche: "(Forschungsdatengesetz OR Forschungsdaten) when:14d", kategorie: Presse}
+  - {suche: "(Datenschutzaufsicht OR Datenpolitik OR Datenstrategie) when:14d", kategorie: Presse}
+  - {suche: "(Wirtschaftsdaten OR Statistikbehörde OR Statistikamt) when:14d", kategorie: Presse}
+  # Fachpresse und Verbände ohne (aktuellen) Feed
+  - {suche: "site:bitkom.org when:14d", kategorie: Presse, organisation: Bitkom}
+  - {suche: "site:bdi.eu when:14d", kategorie: Presse, organisation: BDI}
 
 # kategorie bestimmt das Excel-Blatt (Bundesregierung, Bundestag, Behörde, Europa, Presse, Personal);
 # sie ist im Dashboard je Artikel änderbar. Ohne Angabe gilt „Presse“.
