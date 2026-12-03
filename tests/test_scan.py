@@ -300,6 +300,16 @@ def test_anriss_von_seite_fuer_treffer():
         assert a[0]["auszug"] == beschr and a[0]["anriss"] == beschr
 
 
+def test_nicht_allein():
+    cfg = {"stichworte": {"einschliessen": ["KI", "Datenschutz"], "ausschliessen": [], "nicht_allein": ["KI"]}}
+    items = [{"titel": "KI-Gipfel in Paris", "auszug": ""},
+             {"titel": "KI und Datenschutz", "auszug": ""},
+             {"titel": "Datenschutz im Netz", "auszug": ""}]
+    assert [x["titel"] for x in scan.keyword_filter(items, cfg)] == ["KI und Datenschutz", "Datenschutz im Netz"]
+    amtlich = [{"titel": "KI-Gipfel in Paris", "auszug": "", "kategorie": "Behörde"}]
+    assert len(scan.keyword_filter(amtlich, cfg)) == 1                 # amtliche Quelle: „KI“ allein genügt
+
+
 if __name__ == "__main__":
     test_gemini()
     test_ki_fehler_und_limit()
@@ -317,4 +327,5 @@ if __name__ == "__main__":
     test_manuell_altes_datum_und_bewertung()
     test_originalanriss()
     test_anriss_von_seite_fuer_treffer()
+    test_nicht_allein()
     print("OK")

@@ -200,14 +200,20 @@ def hole_text(url, get=None):
     return strip_html(body)[:4000]
 
 
+AMTLICH = ("Bundesregierung", "Bundestag", "Behörde", "Europa")  # hier zählt auch ein „nicht_allein“-Begriff allein
+
+
 def keyword_filter(items, cfg):
     st = dict(cfg["stichworte"], min_treffer_streng=cfg.get("min_treffer_streng", 2))
     muster = [(begriff_regex(t), t, th) for t, th in lade_begriffe(cfg)]
     exc = [w.lower() for w in st.get("ausschliessen") or []]
+    allein_nicht = set(st.get("nicht_allein") or [])
     out = []
     for it in items:
         text = f"{it['titel']} {it['auszug']} {it.get('text', '')}"
         treffer = [(t, th) for rx, t, th in muster if rx.search(text)]
+        if treffer and it.get("kategorie") not in AMTLICH and all(t in allein_nicht for t, _ in treffer):
+            treffer = []  # Presse mit nur „KI“: zu allgemein, zählt nur zusammen mit einem anderen Begriff
         if treffer and it.get("_streng"):
             # breite Quelle: mind. N verschiedene Begriffe, davon einer in Titel/Anriss
             kurz = f"{it['titel']} {it['auszug']}"

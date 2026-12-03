@@ -22,13 +22,16 @@ thema: >
 stichworte:
   datei: suchbegriffe.xlsx
   einschliessen:         # optional zusätzliche Begriffe, z. B. {Themenfeld: [Begriff, ...]}
-    Relevante Themen: [Wirtschaftsdaten, Forschungsdaten]
+    Relevante Themen: [Wirtschaftsdaten, Forschungsdaten, KI-Verordnung, KI-Strategie, KI-Plattform,
+                       Bundesverwaltung, öffentliche Verwaltung]
     # Englische Begriffe für Guardian und Economist (die deutschen Begriffe treffen dort nicht)
     International: ["official statistics", "statistical office", "statistics office", "statistics agency",
                     "Bureau of Labor Statistics", "census", "economic data", "GDPR", "data protection", "AI Act",
                     "digital sovereignty", "digitalisation", "digitalization", "public administration",
                     "e-government", "bureaucracy", "red tape", "data sharing"]
   ausschliessen: []      # Begriffe, die einen Artikel sofort aussortieren
+  nicht_allein: [KI]     # zählen bei Presse-Quellen nur zusammen mit einem weiteren Suchbegriff (zu allgemein);
+                         # bei Bundesregierung, Bundestag, Behörden und EU auch allein
 
 # Bei Quellen mit `streng: true` müssen mind. so viele verschiedene Begriffe treffen (einer in Titel/Anriss).
 min_treffer_streng: 2
