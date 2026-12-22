@@ -1,9 +1,10 @@
 {
- "aktualisiert": "2026-12-21T20:21:08.669186+00:00",
+ "aktualisiert": "2026-12-22T02:46:11.536937+00:00",
  "fehler": [
   "BMF - Pressemitteilungen: 503 Server Error: Service Temporarily Unavailable for url: https://www.bundesfinanzministerium.de/SiteGlobals/Functions/RSSFeed/DE/Pressemitteilungen/RSSPressemitteilungen.xml",
   "Auswärtiges Amt - Pressemitteilungen und Reden: 400 Client Error: Bad Request for url: https://www.auswaertiges-amt.de/.enodia/challenge?redirect=%2Fstatic%2Fincludes%2Frss%2FPresse-RSS-Feed.xml",
-  "Google News: site:euractiv.de (Statistik OR Destatis OR \"Statistisches Bundesamt\" OR Zensus OR Mikrozensus OR Register OR Registermodernisierung OR Wahlrecht OR Bundeswahlleiterin OR Datenpolitik OR Staatsmodernisierung OR Bürokratieabbau) when:14d: 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site%3Aeuractiv.de+%28Statistik+OR+Destatis+OR+%22Statistisches+Bundesamt%22+OR+Zensus+OR+Mikrozensus+OR+Register+OR+Registermodernisierung+OR+Wahlrecht+OR+Bundeswahlleiterin+OR+Datenpolitik+OR+Staatsmodernisierung+OR+B%C3%BCrokratieabbau%29+when%3A14d&hl=de&gl=DE&ceid=DE:de",
+  "BMDS - Newsfeed: HTTPSConnectionPool(host='bmds.bund.de', port=443): Read timed out. (read timeout=20)",
+  "Google News: site:bva.bund.de when:14d: 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site%3Abva.bund.de+when%3A14d&hl=de&gl=DE&ceid=DE:de",
   "KI-Bewertung abgebrochen: Gemini-Kontingent erschöpft oder Dienst überlastet (HTTP 503). Rest folgt im nächsten Lauf."
  ],
  "quellen": [
@@ -14,10 +15,10 @@
    "kategorie": "Bundestag",
    "organisation": "hib",
    "streng": true,
-   "letzter_lauf_neu": 12,
+   "letzter_lauf_neu": 0,
    "letzter_lauf_treffer": 0,
    "fehler": "",
-   "zuletzt_ok": "2026-12-21T20:21:08.663996+00:00"
+   "zuletzt_ok": "2026-12-22T02:46:11.532487+00:00"
   },
   {
    "name": "hib - Digitales und Staatsmodernisierung",
@@ -29,7 +30,7 @@
    "letzter_lauf_neu": 0,
    "letzter_lauf_treffer": 0,
    "fehler": "",
-   "zuletzt_ok": "2026-12-21T20:21:08.664014+00:00"
+   "zuletzt_ok": "2026-12-22T02:46:11.532509+00:00"
   },
   {
    "name": "hib - Inneres",
@@ -41,7 +42,7 @@
    "letzter_lauf_neu": 0,
    "letzter_lauf_treffer": 0,
    "fehler": "",
-   "zuletzt_ok": "2026-12-21T20:21:08.664018+00:00"
+   "zuletzt_ok": "2026-12-22T02:46:11.532513+00:00"
   },
   {
    "name": "hib - Wahlprüfung, Immunität und Geschäftsordnung",
@@ -53,7 +54,7 @@
    "letzter_lauf_neu": 0,
    "letzter_lauf_treffer": 0,
    "fehler": "",
-   "zuletzt_ok": "2026-12-21T20:21:08.664021+00:00"
+   "zuletzt_ok": "2026-12-22T02:46:11.532516+00:00"
   },
   {
    "name": "netzpolitik.org Ticker",
@@ -62,10 +63,10 @@
    "kategorie": "Presse",
    "organisation": "netzpolitik.org",
    "streng": true,
-   "letzter_lauf_neu": 6,
+   "letzter_lauf_neu": 0,
    "letzter_lauf_treffer": 0,
    "fehler": "",
-   "zuletzt_ok": "2026-12-21T20:21:08.664024+00:00"
+   "zuletzt_ok": "2026-12-22T02:46:11.532518+00:00"
   },
   {
    "name": "Bundestag - Pressemitteilungen",
@@ -77,7 +78,7 @@
    "letzter_lauf_neu": 0,
    "letzter_lauf_treffer": 0,
    "fehler": "",
-   "zuletzt_ok": "2026-12-21T20:21:08.664027+00:00"
+   "zuletzt_ok": "2026-12-22T02:46:11.532521+00:00"
   },
   {
    "name": "Bundestag - Drucksachen",
@@ -86,10 +87,10 @@
    "kategorie": "Bundestag",
    "organisation": "Bundestag",
    "streng": true,
-   "letzter_lauf_neu": 1,
+   "letzter_lauf_neu": 0,
    "letzter_lauf_treffer": 0,
    "fehler": "",
-   "zuletzt_ok": "2026-12-21T20:21:08.664029+00:00"
+   "zuletzt_ok": "2026-12-22T02:46:11.532523+00:00"
   },
   {
    "name": "Bundestag - Wissenschaftliche Dienste",
@@ -101,7 +102,7 @@
    "letzter_lauf_neu": 0,
    "letzter_lauf_treffer": 0,
    "fehler": "",
-   "zuletzt_ok": "2026-12-21T20:21:08.664032+00:00"
+   "zuletzt_ok": "2026-12-22T02:46:11.532525+00:00"
   },
   {
    "name": "Bundesregierung - Pressemitteilungen",
@@ -113,7 +114,7 @@
    "letzter_lauf_neu": 0,
    "letzter_lauf_treffer": 0,
    "fehler": "",
-   "zuletzt_ok": "2026-12-21T20:21:08.664034+00:00"
+   "zuletzt_ok": "2026-12-22T02:46:11.532527+00:00"
   },
   {
    "name": "Bundesregierung - Artikel",
@@ -125,7 +126,7 @@
    "letzter_lauf_neu": 0,
    "letzter_lauf_treffer": 0,
    "fehler": "",
-   "zuletzt_ok": "2026-12-21T20:21:08.664037+00:00"
+   "zuletzt_ok": "2026-12-22T02:46:11.532530+00:00"
   },
   {
    "name": "heise online News",
@@ -134,10 +135,10 @@
    "kategorie": "Presse",
    "organisation": "heise online",
    "streng": true,
-   "letzter_lauf_neu": 19,
-   "letzter_lauf_treffer": 1,
+   "letzter_lauf_neu": 1,
+   "letzter_lauf_treffer": 0,
    "fehler": "",
-   "zuletzt_ok": "2026-12-21T20:21:08.664040+00:00"
+   "zuletzt_ok": "2026-12-22T02:46:11.532533+00:00"
   },
   {
    "name": "BMWE - Pressemitteilungen",
@@ -146,10 +147,10 @@
    "kategorie": "Behörde",
    "organisation": "BMWE",
    "streng": false,
-   "letzter_lauf_neu": 2,
+   "letzter_lauf_neu": 0,
    "letzter_lauf_treffer": 0,
    "fehler": "",
-   "zuletzt_ok": "2026-12-21T20:21:08.664042+00:00"
+   "zuletzt_ok": "2026-12-22T02:46:11.532535+00:00"
   },
   {
    "name": "BMAS - Newsfeed",
@@ -161,7 +162,7 @@
    "letzter_lauf_neu": 0,
    "letzter_lauf_treffer": 0,
    "fehler": "",
-   "zuletzt_ok": "2026-12-21T20:21:08.664044+00:00"
+   "zuletzt_ok": "2026-12-22T02:46:11.532537+00:00"
   },
   {
    "name": "BMF - Pressemitteilungen",
@@ -185,7 +186,7 @@
    "letzter_lauf_neu": 0,
    "letzter_lauf_treffer": 0,
    "fehler": "",
-   "zuletzt_ok": "2026-12-21T20:21:08.664051+00:00"
+   "zuletzt_ok": "2026-12-22T02:46:11.532548+00:00"
   },
   {
    "name": "BMG - Pressemitteilungen",
@@ -197,7 +198,7 @@
    "letzter_lauf_neu": 0,
    "letzter_lauf_treffer": 0,
    "fehler": "",
-   "zuletzt_ok": "2026-12-21T20:21:08.664054+00:00"
+   "zuletzt_ok": "2026-12-22T02:46:11.532550+00:00"
   },
   {
    "name": "Auswärtiges Amt - Pressemitteilungen und Reden",
@@ -221,7 +222,7 @@
    "letzter_lauf_neu": 0,
    "letzter_lauf_treffer": 0,
    "fehler": "",
-   "zuletzt_ok": "2026-12-21T20:21:08.664059+00:00"
+   "zuletzt_ok": "2026-12-22T02:46:11.532554+00:00"
   },
   {
    "name": "BMDS - Newsfeed",
@@ -232,7 +233,7 @@
    "streng": false,
    "letzter_lauf_neu": 0,
    "letzter_lauf_treffer": 0,
-   "fehler": "",
+   "fehler": "HTTPSConnectionPool(host='bmds.bund.de', port=443): Read timed out. (read timeout=20)",
    "zuletzt_ok": "2026-12-21T20:21:08.664061+00:00"
   },
   {
@@ -245,7 +246,7 @@
    "letzter_lauf_neu": 0,
    "letzter_lauf_treffer": 0,
    "fehler": "",
-   "zuletzt_ok": "2026-12-21T20:21:08.664063+00:00"
+   "zuletzt_ok": "2026-12-22T02:46:11.532558+00:00"
   },
   {
    "name": "BSI - Presse und Veranstaltungen",
@@ -257,7 +258,7 @@
    "letzter_lauf_neu": 0,
    "letzter_lauf_treffer": 0,
    "fehler": "",
-   "zuletzt_ok": "2026-12-21T20:21:08.664065+00:00"
+   "zuletzt_ok": "2026-12-22T02:46:11.532560+00:00"
   },
   {
    "name": "bpb - Aus Politik und Zeitgeschichte",
@@ -269,7 +270,7 @@
    "letzter_lauf_neu": 0,
    "letzter_lauf_treffer": 0,
    "fehler": "",
-   "zuletzt_ok": "2026-12-21T20:21:08.664068+00:00"
+   "zuletzt_ok": "2026-12-22T02:46:11.532562+00:00"
   },
   {
    "name": "Europäisches Parlament - Pressemitteilungen (EN)",
@@ -281,7 +282,7 @@
    "letzter_lauf_neu": 0,
    "letzter_lauf_treffer": 0,
    "fehler": "",
-   "zuletzt_ok": "2026-12-21T20:21:08.664070+00:00"
+   "zuletzt_ok": "2026-12-22T02:46:11.532563+00:00"
   },
   {
    "name": "Rat der EU - Pressemitteilungen (EN)",
@@ -290,10 +291,10 @@
    "kategorie": "Europa",
    "organisation": "Rat der EU",
    "streng": false,
-   "letzter_lauf_neu": 0,
+   "letzter_lauf_neu": 1,
    "letzter_lauf_treffer": 0,
    "fehler": "",
-   "zuletzt_ok": "2026-12-21T20:21:08.664072+00:00"
+   "zuletzt_ok": "2026-12-22T02:46:11.532565+00:00"
   },
   {
    "name": "Bertelsmann Stiftung - Pressemitteilungen",
@@ -305,7 +306,7 @@
    "letzter_lauf_neu": 0,
    "letzter_lauf_treffer": 0,
    "fehler": "",
-   "zuletzt_ok": "2026-12-21T20:21:08.664074+00:00"
+   "zuletzt_ok": "2026-12-22T02:46:11.532567+00:00"
   },
   {
    "name": "Bertelsmann Stiftung - Digitalisierung und Gemeinwohl",
@@ -317,7 +318,7 @@
    "letzter_lauf_neu": 0,
    "letzter_lauf_treffer": 0,
    "fehler": "",
-   "zuletzt_ok": "2026-12-21T20:21:08.664076+00:00"
+   "zuletzt_ok": "2026-12-22T02:46:11.532569+00:00"
   },
   {
    "name": "DIW Berlin - Pressemitteilungen (EN)",
@@ -329,7 +330,7 @@
    "letzter_lauf_neu": 0,
    "letzter_lauf_treffer": 0,
    "fehler": "",
-   "zuletzt_ok": "2026-12-21T20:21:08.664078+00:00"
+   "zuletzt_ok": "2026-12-22T02:46:11.532571+00:00"
   },
   {
    "name": "eGovernment - News",
@@ -341,7 +342,7 @@
    "letzter_lauf_neu": 0,
    "letzter_lauf_treffer": 0,
    "fehler": "",
-   "zuletzt_ok": "2026-12-21T20:21:08.664081+00:00"
+   "zuletzt_ok": "2026-12-22T02:46:11.532573+00:00"
   },
   {
    "name": "Kommune21 - Meldungen",
@@ -353,7 +354,7 @@
    "letzter_lauf_neu": 0,
    "letzter_lauf_treffer": 0,
    "fehler": "",
-   "zuletzt_ok": "2026-12-21T20:21:08.664083+00:00"
+   "zuletzt_ok": "2026-12-22T02:46:11.532574+00:00"
   },
   {
    "name": "idw - Pressemitteilungen",
@@ -362,10 +363,10 @@
    "kategorie": "Presse",
    "organisation": "idw",
    "streng": true,
-   "letzter_lauf_neu": 4,
+   "letzter_lauf_neu": 0,
    "letzter_lauf_treffer": 0,
    "fehler": "",
-   "zuletzt_ok": "2026-12-21T20:21:08.664085+00:00"
+   "zuletzt_ok": "2026-12-22T02:46:11.532576+00:00"
   },
   {
    "name": "Spiegel - Politik",
@@ -374,10 +375,10 @@
    "kategorie": "Presse",
    "organisation": "Spiegel",
    "streng": false,
-   "letzter_lauf_neu": 7,
+   "letzter_lauf_neu": 1,
    "letzter_lauf_treffer": 0,
    "fehler": "",
-   "zuletzt_ok": "2026-12-21T20:21:08.664087+00:00"
+   "zuletzt_ok": "2026-12-22T02:46:11.532578+00:00"
   },
   {
    "name": "Spiegel - Wirtschaft",
@@ -386,10 +387,10 @@
    "kategorie": "Presse",
    "organisation": "Spiegel",
    "streng": false,
-   "letzter_lauf_neu": 6,
+   "letzter_lauf_neu": 0,
    "letzter_lauf_treffer": 0,
    "fehler": "",
-   "zuletzt_ok": "2026-12-21T20:21:08.664090+00:00"
+   "zuletzt_ok": "2026-12-22T02:46:11.532580+00:00"
   },
   {
    "name": "SZ - Topthemen",
@@ -398,10 +399,10 @@
    "kategorie": "Presse",
    "organisation": "Süddeutsche Zeitung",
    "streng": false,
-   "letzter_lauf_neu": 9,
+   "letzter_lauf_neu": 4,
    "letzter_lauf_treffer": 0,
    "fehler": "",
-   "zuletzt_ok": "2026-12-21T20:21:08.664092+00:00"
+   "zuletzt_ok": "2026-12-22T02:46:11.532582+00:00"
   },
   {
    "name": "SZ - Politik",
@@ -410,10 +411,10 @@
    "kategorie": "Presse",
    "organisation": "Süddeutsche Zeitung",
    "streng": false,
-   "letzter_lauf_neu": 7,
+   "letzter_lauf_neu": 2,
    "letzter_lauf_treffer": 0,
    "fehler": "",
-   "zuletzt_ok": "2026-12-21T20:21:08.664094+00:00"
+   "zuletzt_ok": "2026-12-22T02:46:11.532583+00:00"
   },
   {
    "name": "SZ - Wirtschaft",
@@ -422,10 +423,10 @@
    "kategorie": "Presse",
    "organisation": "Süddeutsche Zeitung",
    "streng": false,
-   "letzter_lauf_neu": 0,
+   "letzter_lauf_neu": 1,
    "letzter_lauf_treffer": 0,
    "fehler": "",
-   "zuletzt_ok": "2026-12-21T20:21:08.664096+00:00"
+   "zuletzt_ok": "2026-12-22T02:46:11.532585+00:00"
   },
   {
    "name": "FAZ - Politik",
@@ -437,7 +438,7 @@
    "letzter_lauf_neu": 5,
    "letzter_lauf_treffer": 0,
    "fehler": "",
-   "zuletzt_ok": "2026-12-21T20:21:08.664098+00:00"
+   "zuletzt_ok": "2026-12-22T02:46:11.532587+00:00"
   },
   {
    "name": "FAZ - Wirtschaft",
@@ -446,10 +447,10 @@
    "kategorie": "Presse",
    "organisation": "FAZ",
    "streng": false,
-   "letzter_lauf_neu": 9,
+   "letzter_lauf_neu": 1,
    "letzter_lauf_treffer": 0,
    "fehler": "",
-   "zuletzt_ok": "2026-12-21T20:21:08.664100+00:00"
+   "zuletzt_ok": "2026-12-22T02:46:11.532589+00:00"
   },
   {
    "name": "Handelsblatt - Politik",
@@ -458,10 +459,10 @@
    "kategorie": "Presse",
    "organisation": "Handelsblatt",
    "streng": false,
-   "letzter_lauf_neu": 2,
+   "letzter_lauf_neu": 5,
    "letzter_lauf_treffer": 0,
    "fehler": "",
-   "zuletzt_ok": "2026-12-21T20:21:08.664103+00:00"
+   "zuletzt_ok": "2026-12-22T02:46:11.532590+00:00"
   },
   {
    "name": "Tagesspiegel - Politik",
@@ -470,10 +471,10 @@
    "kategorie": "Presse",
    "organisation": "Tagesspiegel",
    "streng": false,
-   "letzter_lauf_neu": 3,
+   "letzter_lauf_neu": 1,
    "letzter_lauf_treffer": 0,
    "fehler": "",
-   "zuletzt_ok": "2026-12-21T20:21:08.664105+00:00"
+   "zuletzt_ok": "2026-12-22T02:46:11.532592+00:00"
   },
   {
    "name": "Zeit - Politik",
@@ -482,10 +483,10 @@
    "kategorie": "Presse",
    "organisation": "Zeit",
    "streng": false,
-   "letzter_lauf_neu": 7,
+   "letzter_lauf_neu": 4,
    "letzter_lauf_treffer": 0,
    "fehler": "",
-   "zuletzt_ok": "2026-12-21T20:21:08.664107+00:00"
+   "zuletzt_ok": "2026-12-22T02:46:11.532594+00:00"
   },
   {
    "name": "Zeit - Wirtschaft",
@@ -494,10 +495,10 @@
    "kategorie": "Presse",
    "organisation": "Zeit",
    "streng": false,
-   "letzter_lauf_neu": 3,
+   "letzter_lauf_neu": 2,
    "letzter_lauf_treffer": 0,
    "fehler": "",
-   "zuletzt_ok": "2026-12-21T20:21:08.664109+00:00"
+   "zuletzt_ok": "2026-12-22T02:46:11.532595+00:00"
   },
   {
    "name": "tagesschau - Inland",
@@ -506,10 +507,10 @@
    "kategorie": "Presse",
    "organisation": "tagesschau",
    "streng": false,
-   "letzter_lauf_neu": 2,
+   "letzter_lauf_neu": 0,
    "letzter_lauf_treffer": 0,
    "fehler": "",
-   "zuletzt_ok": "2026-12-21T20:21:08.664111+00:00"
+   "zuletzt_ok": "2026-12-22T02:46:11.532597+00:00"
   },
   {
    "name": "taz",
@@ -518,10 +519,10 @@
    "kategorie": "Presse",
    "organisation": "taz",
    "streng": false,
-   "letzter_lauf_neu": 28,
+   "letzter_lauf_neu": 0,
    "letzter_lauf_treffer": 0,
    "fehler": "",
-   "zuletzt_ok": "2026-12-21T20:21:08.664113+00:00"
+   "zuletzt_ok": "2026-12-22T02:46:11.532599+00:00"
   },
   {
    "name": "Welt - Politik",
@@ -530,10 +531,10 @@
    "kategorie": "Presse",
    "organisation": "Welt",
    "streng": false,
-   "letzter_lauf_neu": 12,
+   "letzter_lauf_neu": 4,
    "letzter_lauf_treffer": 0,
    "fehler": "",
-   "zuletzt_ok": "2026-12-21T20:21:08.664115+00:00"
+   "zuletzt_ok": "2026-12-22T02:46:11.532601+00:00"
   },
   {
    "name": "Behörden Spiegel",
@@ -545,7 +546,7 @@
    "letzter_lauf_neu": 0,
    "letzter_lauf_treffer": 0,
    "fehler": "",
-   "zuletzt_ok": "2026-12-21T20:21:08.664118+00:00"
+   "zuletzt_ok": "2026-12-22T02:46:11.532603+00:00"
   },
   {
    "name": "Spiegel - Netzwelt",
@@ -554,10 +555,10 @@
    "kategorie": "Presse",
    "organisation": "Spiegel",
    "streng": true,
-   "letzter_lauf_neu": 1,
+   "letzter_lauf_neu": 0,
    "letzter_lauf_treffer": 0,
    "fehler": "",
-   "zuletzt_ok": "2026-12-21T20:21:08.664120+00:00"
+   "zuletzt_ok": "2026-12-22T02:46:11.532605+00:00"
   },
   {
    "name": "SZ - Digital",
@@ -569,7 +570,7 @@
    "letzter_lauf_neu": 0,
    "letzter_lauf_treffer": 0,
    "fehler": "",
-   "zuletzt_ok": "2026-12-21T20:21:08.664122+00:00"
+   "zuletzt_ok": "2026-12-22T02:46:11.532607+00:00"
   },
   {
    "name": "FAZ - Digital",
@@ -581,7 +582,7 @@
    "letzter_lauf_neu": 0,
    "letzter_lauf_treffer": 0,
    "fehler": "",
-   "zuletzt_ok": "2026-12-21T20:21:08.664124+00:00"
+   "zuletzt_ok": "2026-12-22T02:46:11.532608+00:00"
   },
   {
    "name": "Zeit - Digital",
@@ -590,10 +591,10 @@
    "kategorie": "Presse",
    "organisation": "Zeit",
    "streng": true,
-   "letzter_lauf_neu": 0,
+   "letzter_lauf_neu": 1,
    "letzter_lauf_treffer": 0,
    "fehler": "",
-   "zuletzt_ok": "2026-12-21T20:21:08.664127+00:00"
+   "zuletzt_ok": "2026-12-22T02:46:11.532610+00:00"
   },
   {
    "name": "Handelsblatt - Technologie",
@@ -602,10 +603,10 @@
    "kategorie": "Presse",
    "organisation": "Handelsblatt",
    "streng": true,
-   "letzter_lauf_neu": 0,
+   "letzter_lauf_neu": 1,
    "letzter_lauf_treffer": 0,
    "fehler": "",
-   "zuletzt_ok": "2026-12-21T20:21:08.664129+00:00"
+   "zuletzt_ok": "2026-12-22T02:46:11.532612+00:00"
   },
   {
    "name": "tagesschau - Technologie",
@@ -617,7 +618,7 @@
    "letzter_lauf_neu": 0,
    "letzter_lauf_treffer": 0,
    "fehler": "",
-   "zuletzt_ok": "2026-12-21T20:21:08.664131+00:00"
+   "zuletzt_ok": "2026-12-22T02:46:11.532614+00:00"
   },
   {
    "name": "t3n",
@@ -626,10 +627,10 @@
    "kategorie": "Presse",
    "organisation": "t3n",
    "streng": true,
-   "letzter_lauf_neu": 4,
+   "letzter_lauf_neu": 1,
    "letzter_lauf_treffer": 0,
    "fehler": "",
-   "zuletzt_ok": "2026-12-21T20:21:08.664133+00:00"
+   "zuletzt_ok": "2026-12-22T02:46:11.532615+00:00"
   },
   {
    "name": "Golem",
@@ -638,10 +639,10 @@
    "kategorie": "Presse",
    "organisation": "Golem",
    "streng": true,
-   "letzter_lauf_neu": 7,
+   "letzter_lauf_neu": 0,
    "letzter_lauf_treffer": 0,
    "fehler": "",
-   "zuletzt_ok": "2026-12-21T20:21:08.664135+00:00"
+   "zuletzt_ok": "2026-12-22T02:46:11.532617+00:00"
   },
   {
    "name": "Guardian - Germany",
@@ -653,7 +654,7 @@
    "letzter_lauf_neu": 0,
    "letzter_lauf_treffer": 0,
    "fehler": "",
-   "zuletzt_ok": "2026-12-21T20:21:08.664138+00:00"
+   "zuletzt_ok": "2026-12-22T02:46:11.532619+00:00"
   },
   {
    "name": "Guardian - Europe",
@@ -662,10 +663,10 @@
    "kategorie": "Presse",
    "organisation": "The Guardian",
    "streng": false,
-   "letzter_lauf_neu": 2,
+   "letzter_lauf_neu": 1,
    "letzter_lauf_treffer": 0,
    "fehler": "",
-   "zuletzt_ok": "2026-12-21T20:21:08.664140+00:00"
+   "zuletzt_ok": "2026-12-22T02:46:11.532621+00:00"
   },
   {
    "name": "Guardian - Economics",
@@ -677,7 +678,7 @@
    "letzter_lauf_neu": 0,
    "letzter_lauf_treffer": 0,
    "fehler": "",
-   "zuletzt_ok": "2026-12-21T20:21:08.664142+00:00"
+   "zuletzt_ok": "2026-12-22T02:46:11.532623+00:00"
   },
   {
    "name": "Guardian - Data protection",
@@ -689,7 +690,7 @@
    "letzter_lauf_neu": 0,
    "letzter_lauf_treffer": 0,
    "fehler": "",
-   "zuletzt_ok": "2026-12-21T20:21:08.664144+00:00"
+   "zuletzt_ok": "2026-12-22T02:46:11.532625+00:00"
   },
   {
    "name": "Guardian - Technology",
@@ -698,10 +699,10 @@
    "kategorie": "Presse",
    "organisation": "The Guardian",
    "streng": true,
-   "letzter_lauf_neu": 0,
+   "letzter_lauf_neu": 1,
    "letzter_lauf_treffer": 0,
    "fehler": "",
-   "zuletzt_ok": "2026-12-21T20:21:08.664146+00:00"
+   "zuletzt_ok": "2026-12-22T02:46:11.532626+00:00"
   },
   {
    "name": "Economist - Europe",
@@ -713,7 +714,7 @@
    "letzter_lauf_neu": 0,
    "letzter_lauf_treffer": 0,
    "fehler": "",
-   "zuletzt_ok": "2026-12-21T20:21:08.664149+00:00"
+   "zuletzt_ok": "2026-12-22T02:46:11.532628+00:00"
   },
   {
    "name": "Economist - Finance and economics",
@@ -725,7 +726,7 @@
    "letzter_lauf_neu": 0,
    "letzter_lauf_treffer": 0,
    "fehler": "",
-   "zuletzt_ok": "2026-12-21T20:21:08.664151+00:00"
+   "zuletzt_ok": "2026-12-22T02:46:11.532630+00:00"
   },
   {
    "name": "Economist - International",
@@ -734,10 +735,10 @@
    "kategorie": "Presse",
    "organisation": "The Economist",
    "streng": false,
-   "letzter_lauf_neu": 1,
+   "letzter_lauf_neu": 0,
    "letzter_lauf_treffer": 0,
    "fehler": "",
-   "zuletzt_ok": "2026-12-21T20:21:08.664153+00:00"
+   "zuletzt_ok": "2026-12-22T02:46:11.532632+00:00"
   },
   {
    "name": "Economist - Science and technology",
@@ -749,7 +750,7 @@
    "letzter_lauf_neu": 0,
    "letzter_lauf_treffer": 0,
    "fehler": "",
-   "zuletzt_ok": "2026-12-21T20:21:08.664155+00:00"
+   "zuletzt_ok": "2026-12-22T02:46:11.532634+00:00"
   },
   {
    "name": "Google News: site:bundeswahlleiterin.de when:14d",
@@ -761,7 +762,7 @@
    "letzter_lauf_neu": 0,
    "letzter_lauf_treffer": 0,
    "fehler": "",
-   "zuletzt_ok": "2026-12-21T20:21:08.664158+00:00"
+   "zuletzt_ok": "2026-12-22T02:46:11.532636+00:00"
   },
   {
    "name": "Google News: site:it-planungsrat.de when:14d",
@@ -773,7 +774,7 @@
    "letzter_lauf_neu": 0,
    "letzter_lauf_treffer": 0,
    "fehler": "",
-   "zuletzt_ok": "2026-12-21T20:21:08.664160+00:00"
+   "zuletzt_ok": "2026-12-22T02:46:11.532637+00:00"
   },
   {
    "name": "Google News: site:bmi.bund.de when:14d",
@@ -785,7 +786,7 @@
    "letzter_lauf_neu": 0,
    "letzter_lauf_treffer": 0,
    "fehler": "",
-   "zuletzt_ok": "2026-12-21T20:21:08.664162+00:00"
+   "zuletzt_ok": "2026-12-22T02:46:11.532639+00:00"
   },
   {
    "name": "Google News: site:bmftr.bund.de when:14d",
@@ -794,10 +795,10 @@
    "kategorie": "Behörde",
    "organisation": "BMFTR",
    "streng": false,
-   "letzter_lauf_neu": 1,
+   "letzter_lauf_neu": 3,
    "letzter_lauf_treffer": 0,
    "fehler": "",
-   "zuletzt_ok": "2026-12-21T20:21:08.664165+00:00"
+   "zuletzt_ok": "2026-12-22T02:46:11.532641+00:00"
   },
   {
    "name": "Google News: site:bmv.de when:14d",
@@ -809,7 +810,7 @@
    "letzter_lauf_neu": 1,
    "letzter_lauf_treffer": 0,
    "fehler": "",
-   "zuletzt_ok": "2026-12-21T20:21:08.664167+00:00"
+   "zuletzt_ok": "2026-12-22T02:46:11.532643+00:00"
   },
   {
    "name": "Google News: site:bmvg.de when:14d",
@@ -818,10 +819,10 @@
    "kategorie": "Behörde",
    "organisation": "BMVg",
    "streng": false,
-   "letzter_lauf_neu": 0,
+   "letzter_lauf_neu": 1,
    "letzter_lauf_treffer": 0,
    "fehler": "",
-   "zuletzt_ok": "2026-12-21T20:21:08.664169+00:00"
+   "zuletzt_ok": "2026-12-22T02:46:11.532645+00:00"
   },
   {
    "name": "Google News: site:bmz.de when:14d",
@@ -833,7 +834,7 @@
    "letzter_lauf_neu": 0,
    "letzter_lauf_treffer": 0,
    "fehler": "",
-   "zuletzt_ok": "2026-12-21T20:21:08.664171+00:00"
+   "zuletzt_ok": "2026-12-22T02:46:11.532646+00:00"
   },
   {
    "name": "Google News: site:bmjv.de when:14d",
@@ -845,7 +846,7 @@
    "letzter_lauf_neu": 13,
    "letzter_lauf_treffer": 0,
    "fehler": "",
-   "zuletzt_ok": "2026-12-21T20:21:08.664173+00:00"
+   "zuletzt_ok": "2026-12-22T02:46:11.532648+00:00"
   },
   {
    "name": "Google News: site:bmwsb.bund.de when:14d",
@@ -854,10 +855,10 @@
    "kategorie": "Behörde",
    "organisation": "BMWSB",
    "streng": false,
-   "letzter_lauf_neu": 0,
+   "letzter_lauf_neu": 1,
    "letzter_lauf_treffer": 0,
    "fehler": "",
-   "zuletzt_ok": "2026-12-21T20:21:08.664175+00:00"
+   "zuletzt_ok": "2026-12-22T02:46:11.532650+00:00"
   },
   {
    "name": "Google News: site:bmleh.bund.de when:14d",
@@ -869,7 +870,7 @@
    "letzter_lauf_neu": 0,
    "letzter_lauf_treffer": 0,
    "fehler": "",
-   "zuletzt_ok": "2026-12-21T20:21:08.664178+00:00"
+   "zuletzt_ok": "2026-12-22T02:46:11.532652+00:00"
   },
   {
    "name": "Google News: site:bib.bund.de when:14d",
@@ -881,7 +882,7 @@
    "letzter_lauf_neu": 0,
    "letzter_lauf_treffer": 0,
    "fehler": "",
-   "zuletzt_ok": "2026-12-21T20:21:08.664180+00:00"
+   "zuletzt_ok": "2026-12-22T02:46:11.532653+00:00"
   },
   {
    "name": "Google News: site:bva.bund.de when:14d",
@@ -890,9 +891,9 @@
    "kategorie": "Behörde",
    "organisation": "BVA",
    "streng": false,
-   "letzter_lauf_neu": 6,
-   "letzter_lauf_treffer": 6,
-   "fehler": "",
+   "letzter_lauf_neu": 0,
+   "letzter_lauf_treffer": 0,
+   "fehler": "429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site%3Abva.bund.de+when%3A14d&hl=de&gl=DE&ceid=DE:de",
    "zuletzt_ok": "2026-12-21T20:21:08.664182+00:00"
   },
   {
@@ -905,7 +906,7 @@
    "letzter_lauf_neu": 0,
    "letzter_lauf_treffer": 0,
    "fehler": "",
-   "zuletzt_ok": "2026-12-21T20:21:08.664184+00:00"
+   "zuletzt_ok": "2026-12-22T02:46:11.532657+00:00"
   },
   {
    "name": "Google News: site:bka.de when:14d",
@@ -914,10 +915,10 @@
    "kategorie": "Behörde",
    "organisation": "BKA",
    "streng": false,
-   "letzter_lauf_neu": 3,
+   "letzter_lauf_neu": 0,
    "letzter_lauf_treffer": 0,
    "fehler": "",
-   "zuletzt_ok": "2026-12-21T20:21:08.664187+00:00"
+   "zuletzt_ok": "2026-12-22T02:46:11.532658+00:00"
   },
   {
    "name": "Google News: site:rki.de when:14d",
@@ -929,7 +930,7 @@
    "letzter_lauf_neu": 1,
    "letzter_lauf_treffer": 0,
    "fehler": "",
-   "zuletzt_ok": "2026-12-21T20:21:08.664189+00:00"
+   "zuletzt_ok": "2026-12-22T02:46:11.532660+00:00"
   },
   {
    "name": "Google News: site:kba.de when:14d",
@@ -941,7 +942,7 @@
    "letzter_lauf_neu": 0,
    "letzter_lauf_treffer": 0,
    "fehler": "",
-   "zuletzt_ok": "2026-12-21T20:21:08.664191+00:00"
+   "zuletzt_ok": "2026-12-22T02:46:11.532662+00:00"
   },
   {
    "name": "Google News: site:umweltbundesamt.de when:14d",
@@ -950,10 +951,10 @@
    "kategorie": "Behörde",
    "organisation": "UBA",
    "streng": false,
-   "letzter_lauf_neu": 1,
+   "letzter_lauf_neu": 0,
    "letzter_lauf_treffer": 0,
    "fehler": "",
-   "zuletzt_ok": "2026-12-21T20:21:08.664194+00:00"
+   "zuletzt_ok": "2026-12-22T02:46:11.532664+00:00"
   },
   {
    "name": "Google News: site:bamf.de when:14d",
@@ -962,10 +963,10 @@
    "kategorie": "Behörde",
    "organisation": "BAMF",
    "streng": false,
-   "letzter_lauf_neu": 0,
+   "letzter_lauf_neu": 1,
    "letzter_lauf_treffer": 0,
    "fehler": "",
-   "zuletzt_ok": "2026-12-21T20:21:08.664196+00:00"
+   "zuletzt_ok": "2026-12-22T02:46:11.532666+00:00"
   },
   {
    "name": "Google News: site:bbsr.bund.de when:14d",
@@ -977,7 +978,7 @@
    "letzter_lauf_neu": 0,
    "letzter_lauf_treffer": 0,
    "fehler": "",
-   "zuletzt_ok": "2026-12-21T20:21:08.664198+00:00"
+   "zuletzt_ok": "2026-12-22T02:46:11.532667+00:00"
   },
   {
    "name": "Google News: site:bkg.bund.de when:14d",
@@ -986,10 +987,10 @@
    "kategorie": "Behörde",
    "organisation": "BKG",
    "streng": false,
-   "letzter_lauf_neu": 1,
+   "letzter_lauf_neu": 0,
    "letzter_lauf_treffer": 0,
    "fehler": "",
-   "zuletzt_ok": "2026-12-21T20:21:08.664200+00:00"
+   "zuletzt_ok": "2026-12-22T02:46:11.532669+00:00"
   },
   {
    "name": "Google News: site:bitkom.org when:14d",
@@ -998,10 +999,10 @@
    "kategorie": "Presse",
    "organisation": "Bitkom",
    "streng": false,
-   "letzter_lauf_neu": 3,
-   "letzter_lauf_treffer": 1,
+   "letzter_lauf_neu": 0,
+   "letzter_lauf_treffer": 0,
    "fehler": "",
-   "zuletzt_ok": "2026-12-21T20:21:08.664202+00:00"
+   "zuletzt_ok": "2026-12-22T02:46:11.532671+00:00"
   },
   {
    "name": "Google News: site:sachverstaendigenrat-wirtschaft.de when:14d",
@@ -1013,7 +1014,7 @@
    "letzter_lauf_neu": 0,
    "letzter_lauf_treffer": 0,
    "fehler": "",
-   "zuletzt_ok": "2026-12-21T20:21:08.664215+00:00"
+   "zuletzt_ok": "2026-12-22T02:46:11.532673+00:00"
   },
   {
    "name": "Google News: site:fraunhofer.de when:14d",
@@ -1022,10 +1023,10 @@
    "kategorie": "Presse",
    "organisation": "Fraunhofer",
    "streng": false,
-   "letzter_lauf_neu": 13,
+   "letzter_lauf_neu": 1,
    "letzter_lauf_treffer": 0,
    "fehler": "",
-   "zuletzt_ok": "2026-12-21T20:21:08.664217+00:00"
+   "zuletzt_ok": "2026-12-22T02:46:11.532674+00:00"
   },
   {
    "name": "Google News: site:wzb.eu when:14d",
@@ -1037,7 +1038,7 @@
    "letzter_lauf_neu": 0,
    "letzter_lauf_treffer": 0,
    "fehler": "",
-   "zuletzt_ok": "2026-12-21T20:21:08.664219+00:00"
+   "zuletzt_ok": "2026-12-22T02:46:11.532676+00:00"
   },
   {
    "name": "Google News: site:ec.europa.eu/eurostat when:14d",
@@ -1046,10 +1047,10 @@
    "kategorie": "Europa",
    "organisation": "Eurostat",
    "streng": false,
-   "letzter_lauf_neu": 1,
+   "letzter_lauf_neu": 2,
    "letzter_lauf_treffer": 0,
    "fehler": "",
-   "zuletzt_ok": "2026-12-21T20:21:08.664221+00:00"
+   "zuletzt_ok": "2026-12-22T02:46:11.532678+00:00"
   },
   {
    "name": "Google News: site:germany.representation.ec.europa.eu when:14d",
@@ -1061,7 +1062,7 @@
    "letzter_lauf_neu": 0,
    "letzter_lauf_treffer": 0,
    "fehler": "",
-   "zuletzt_ok": "2026-12-21T20:21:08.664224+00:00"
+   "zuletzt_ok": "2026-12-22T02:46:11.532680+00:00"
   },
   {
    "name": "Google News: site:curia.europa.eu when:14d",
@@ -1070,10 +1071,10 @@
    "kategorie": "Europa",
    "organisation": "EuGH",
    "streng": false,
-   "letzter_lauf_neu": 2,
+   "letzter_lauf_neu": 0,
    "letzter_lauf_treffer": 0,
    "fehler": "",
-   "zuletzt_ok": "2026-12-21T20:21:08.664226+00:00"
+   "zuletzt_ok": "2026-12-22T02:46:11.532682+00:00"
   },
   {
    "name": "Google News: site:digital-strategy.ec.europa.eu when:14d",
@@ -1082,10 +1083,10 @@
    "kategorie": "Europa",
    "organisation": "EU Digital Strategy",
    "streng": false,
-   "letzter_lauf_neu": 1,
+   "letzter_lauf_neu": 0,
    "letzter_lauf_treffer": 0,
    "fehler": "",
-   "zuletzt_ok": "2026-12-21T20:21:08.664228+00:00"
+   "zuletzt_ok": "2026-12-22T02:46:11.532683+00:00"
   },
   {
    "name": "Google News: site:data.europa.eu when:14d",
@@ -1097,7 +1098,7 @@
    "letzter_lauf_neu": 0,
    "letzter_lauf_treffer": 0,
    "fehler": "",
-   "zuletzt_ok": "2026-12-21T20:21:08.664230+00:00"
+   "zuletzt_ok": "2026-12-22T02:46:11.532685+00:00"
   },
   {
    "name": "Google News: site:europeandatajournalism.eu when:14d",
@@ -1109,7 +1110,7 @@
    "letzter_lauf_neu": 0,
    "letzter_lauf_treffer": 0,
    "fehler": "",
-   "zuletzt_ok": "2026-12-21T20:21:08.664232+00:00"
+   "zuletzt_ok": "2026-12-22T02:46:11.532687+00:00"
   },
   {
    "name": "Google News: site:euractiv.de (Statistik OR Destatis OR \"Statistisches Bundesamt\" OR Zensus OR Mikrozensus OR Register OR Registermodernisierung OR Wahlrecht OR Bundeswahlleiterin OR Datenpolitik OR Staatsmodernisierung OR Bürokratieabbau) when:14d",
@@ -1120,8 +1121,8 @@
    "streng": false,
    "letzter_lauf_neu": 0,
    "letzter_lauf_treffer": 0,
-   "fehler": "429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site%3Aeuractiv.de+%28Statistik+OR+Destatis+OR+%22Statistisches+Bund",
-   "zuletzt_ok": "2026-12-21T14:46:56.885437+00:00"
+   "fehler": "",
+   "zuletzt_ok": "2026-12-22T02:46:11.532689+00:00"
   },
   {
    "name": "Google News: site:background.tagesspiegel.de (Statistik OR Destatis OR \"Statistisches Bundesamt\" OR Zensus OR Mikrozensus OR Register OR Registermodernisierung OR Wahlrecht OR Bundeswahlleiterin OR Datenpolitik OR Staatsmodernisierung OR Bürokratieabbau) when:14d",
@@ -1130,10 +1131,10 @@
    "kategorie": "Presse",
    "organisation": "Tagesspiegel Background",
    "streng": false,
-   "letzter_lauf_neu": 3,
+   "letzter_lauf_neu": 0,
    "letzter_lauf_treffer": 0,
    "fehler": "",
-   "zuletzt_ok": "2026-12-21T20:21:08.664238+00:00"
+   "zuletzt_ok": "2026-12-22T02:46:11.532692+00:00"
   },
   {
    "name": "Google News: site:handelsblatt.com (Statistik OR Destatis OR \"Statistisches Bundesamt\" OR Zensus OR Mikrozensus OR Register OR Registermodernisierung OR Wahlrecht OR Bundeswahlleiterin OR Datenpolitik OR Staatsmodernisierung OR Bürokratieabbau) when:14d",
@@ -1145,7 +1146,7 @@
    "letzter_lauf_neu": 0,
    "letzter_lauf_treffer": 0,
    "fehler": "",
-   "zuletzt_ok": "2026-12-21T20:21:08.664240+00:00"
+   "zuletzt_ok": "2026-12-22T02:46:11.532694+00:00"
   },
   {
    "name": "Google News: site:faz.net (Statistik OR Destatis OR \"Statistisches Bundesamt\" OR Zensus OR Mikrozensus OR Register OR Registermodernisierung OR Wahlrecht OR Bundeswahlleiterin OR Datenpolitik OR Staatsmodernisierung OR Bürokratieabbau) when:14d",
@@ -1154,10 +1155,10 @@
    "kategorie": "Presse",
    "organisation": "FAZ",
    "streng": false,
-   "letzter_lauf_neu": 0,
+   "letzter_lauf_neu": 2,
    "letzter_lauf_treffer": 0,
    "fehler": "",
-   "zuletzt_ok": "2026-12-21T20:21:08.664243+00:00"
+   "zuletzt_ok": "2026-12-22T02:46:11.532696+00:00"
   },
   {
    "name": "Google News: site:sueddeutsche.de (Statistik OR Destatis OR \"Statistisches Bundesamt\" OR Zensus OR Mikrozensus OR Register OR Registermodernisierung OR Wahlrecht OR Bundeswahlleiterin OR Datenpolitik OR Staatsmodernisierung OR Bürokratieabbau) when:14d",
@@ -1166,10 +1167,10 @@
    "kategorie": "Presse",
    "organisation": "Süddeutsche Zeitung",
    "streng": false,
-   "letzter_lauf_neu": 2,
+   "letzter_lauf_neu": 3,
    "letzter_lauf_treffer": 0,
    "fehler": "",
-   "zuletzt_ok": "2026-12-21T20:21:08.664245+00:00"
+   "zuletzt_ok": "2026-12-22T02:46:11.532698+00:00"
   },
   {
    "name": "Google News: site:spiegel.de (Statistik OR Destatis OR \"Statistisches Bundesamt\" OR Zensus OR Mikrozensus OR Register OR Registermodernisierung OR Wahlrecht OR Bundeswahlleiterin OR Datenpolitik OR Staatsmodernisierung OR Bürokratieabbau) when:14d",
@@ -1178,10 +1179,10 @@
    "kategorie": "Presse",
    "organisation": "Spiegel",
    "streng": false,
-   "letzter_lauf_neu": 3,
+   "letzter_lauf_neu": 0,
    "letzter_lauf_treffer": 0,
    "fehler": "",
-   "zuletzt_ok": "2026-12-21T20:21:08.664247+00:00"
+   "zuletzt_ok": "2026-12-22T02:46:11.532700+00:00"
   },
   {
    "name": "Google News: site:tagesspiegel.de (Statistik OR Destatis OR \"Statistisches Bundesamt\" OR Zensus OR Mikrozensus OR Register OR Registermodernisierung OR Wahlrecht OR Bundeswahlleiterin OR Datenpolitik OR Staatsmodernisierung OR Bürokratieabbau) when:14d",
@@ -1193,7 +1194,7 @@
    "letzter_lauf_neu": 0,
    "letzter_lauf_treffer": 0,
    "fehler": "",
-   "zuletzt_ok": "2026-12-21T20:21:08.664249+00:00"
+   "zuletzt_ok": "2026-12-22T02:46:11.532701+00:00"
   },
   {
    "name": "Google News: site:politik-kommunikation.de Personalwechsel when:14d",
@@ -1205,7 +1206,7 @@
    "letzter_lauf_neu": 0,
    "letzter_lauf_treffer": 0,
    "fehler": "",
-   "zuletzt_ok": "2026-12-21T20:21:08.664251+00:00"
+   "zuletzt_ok": "2026-12-22T02:46:11.532703+00:00"
   },
   {
    "name": "Google News: site:zweite-reihe.com when:14d",
@@ -1217,7 +1218,7 @@
    "letzter_lauf_neu": 0,
    "letzter_lauf_treffer": 0,
    "fehler": "",
-   "zuletzt_ok": "2026-12-21T20:21:08.664254+00:00"
+   "zuletzt_ok": "2026-12-22T02:46:11.532705+00:00"
   },
   {
    "name": "Google News: site:table.media Heads when:14d",
@@ -1226,10 +1227,10 @@
    "kategorie": "Personal",
    "organisation": "Table.Media (Heads)",
    "streng": false,
-   "letzter_lauf_neu": 2,
+   "letzter_lauf_neu": 3,
    "letzter_lauf_treffer": 0,
    "fehler": "",
-   "zuletzt_ok": "2026-12-21T20:21:08.664256+00:00"
+   "zuletzt_ok": "2026-12-22T02:46:11.532707+00:00"
   },
   {
    "name": "Google News: site:politico.eu Berlin Playbook Jobwechsel when:14d",
@@ -1241,7 +1242,7 @@
    "letzter_lauf_neu": 0,
    "letzter_lauf_treffer": 0,
    "fehler": "",
-   "zuletzt_ok": "2026-12-21T20:21:08.664258+00:00"
+   "zuletzt_ok": "2026-12-22T02:46:11.532709+00:00"
   },
   {
    "name": "Google News: Statistisches Bundesamt\" when:14d",
@@ -1250,10 +1251,10 @@
    "kategorie": "Presse",
    "organisation": "",
    "streng": false,
-   "letzter_lauf_neu": 2,
-   "letzter_lauf_treffer": 1,
+   "letzter_lauf_neu": 0,
+   "letzter_lauf_treffer": 0,
    "fehler": "",
-   "zuletzt_ok": "2026-12-21T20:21:08.664260+00:00"
+   "zuletzt_ok": "2026-12-22T02:46:11.532711+00:00"
   },
   {
    "name": "Google News: Destatis when:14d",
@@ -1262,10 +1263,10 @@
    "kategorie": "Presse",
    "organisation": "",
    "streng": false,
-   "letzter_lauf_neu": 0,
-   "letzter_lauf_treffer": 0,
+   "letzter_lauf_neu": 1,
+   "letzter_lauf_treffer": 1,
    "fehler": "",
-   "zuletzt_ok": "2026-12-21T20:21:08.664263+00:00"
+   "zuletzt_ok": "2026-12-22T02:46:11.532713+00:00"
   },
   {
    "name": "Google News: Bundeswahlleiterin when:14d",
@@ -1277,7 +1278,7 @@
    "letzter_lauf_neu": 0,
    "letzter_lauf_treffer": 0,
    "fehler": "",
-   "zuletzt_ok": "2026-12-21T20:21:08.664265+00:00"
+   "zuletzt_ok": "2026-12-22T02:46:11.532714+00:00"
   },
   {
    "name": "Google News: Bürokratieabbau when:14d",
@@ -1286,10 +1287,10 @@
    "kategorie": "Presse",
    "organisation": "",
    "streng": false,
-   "letzter_lauf_neu": 2,
-   "letzter_lauf_treffer": 2,
+   "letzter_lauf_neu": 1,
+   "letzter_lauf_treffer": 0,
    "fehler": "",
-   "zuletzt_ok": "2026-12-21T20:21:08.664267+00:00"
+   "zuletzt_ok": "2026-12-22T02:46:11.532716+00:00"
   },
   {
    "name": "Google News: Staatsmodernisierung when:14d",
@@ -1301,7 +1302,7 @@
    "letzter_lauf_neu": 1,
    "letzter_lauf_treffer": 0,
    "fehler": "",
-   "zuletzt_ok": "2026-12-21T20:21:08.664269+00:00"
+   "zuletzt_ok": "2026-12-22T02:46:11.532718+00:00"
   },
   {
    "name": "Google News: (Registermodernisierung OR Verwaltungsdigitalisierung OR NOOTS) when:14d",
@@ -1311,9 +1312,9 @@
    "organisation": "",
    "streng": false,
    "letzter_lauf_neu": 1,
-   "letzter_lauf_treffer": 0,
+   "letzter_lauf_treffer": 1,
    "fehler": "",
-   "zuletzt_ok": "2026-12-21T20:21:08.664272+00:00"
+   "zuletzt_ok": "2026-12-22T02:46:11.532720+00:00"
   },
   {
    "name": "Google News: (Forschungsdatengesetz OR Forschungsdaten) when:14d",
@@ -1322,10 +1323,10 @@
    "kategorie": "Presse",
    "organisation": "",
    "streng": false,
-   "letzter_lauf_neu": 1,
+   "letzter_lauf_neu": 0,
    "letzter_lauf_treffer": 0,
    "fehler": "",
-   "zuletzt_ok": "2026-12-21T20:21:08.664274+00:00"
+   "zuletzt_ok": "2026-12-22T02:46:11.532722+00:00"
   },
   {
    "name": "Google News: (Datenschutzaufsicht OR Datenpolitik OR Datenstrategie) when:14d",
@@ -1334,10 +1335,10 @@
    "kategorie": "Presse",
    "organisation": "",
    "streng": false,
-   "letzter_lauf_neu": 2,
-   "letzter_lauf_treffer": 1,
+   "letzter_lauf_neu": 1,
+   "letzter_lauf_treffer": 0,
    "fehler": "",
-   "zuletzt_ok": "2026-12-21T20:21:08.664276+00:00"
+   "zuletzt_ok": "2026-12-22T02:46:11.532724+00:00"
   },
   {
    "name": "Google News: (Wirtschaftsdaten OR Statistikbehörde OR Statistikamt) when:14d",
@@ -1346,10 +1347,10 @@
    "kategorie": "Presse",
    "organisation": "",
    "streng": false,
-   "letzter_lauf_neu": 1,
+   "letzter_lauf_neu": 0,
    "letzter_lauf_treffer": 0,
    "fehler": "",
-   "zuletzt_ok": "2026-12-21T20:21:08.664279+00:00"
+   "zuletzt_ok": "2026-12-22T02:46:11.532726+00:00"
   },
   {
    "name": "Google News: site:bitkom.org when:14d",
@@ -1358,10 +1359,10 @@
    "kategorie": "Presse",
    "organisation": "Bitkom",
    "streng": false,
-   "letzter_lauf_neu": 3,
-   "letzter_lauf_treffer": 1,
+   "letzter_lauf_neu": 0,
+   "letzter_lauf_treffer": 0,
    "fehler": "",
-   "zuletzt_ok": "2026-12-21T20:21:08.664281+00:00"
+   "zuletzt_ok": "2026-12-22T02:46:11.532728+00:00"
   },
   {
    "name": "Google News: site:bdi.eu when:14d",
@@ -1373,10 +1374,50 @@
    "letzter_lauf_neu": 0,
    "letzter_lauf_treffer": 0,
    "fehler": "",
-   "zuletzt_ok": "2026-12-21T20:21:08.664283+00:00"
+   "zuletzt_ok": "2026-12-22T02:46:11.532730+00:00"
   }
  ],
  "artikel": [
+  {
+   "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQekhVUFNvdURuLXJvcUtWNWNlZnJvUjh4U0ttb3I0a18yLTBtb1R0V0JwTk5abU9VbTZnQzFmNHhnMW0zWnQtMkdJSGhoQlgwbkF0M3pvSkxGUkVDbTd1QVFsdGtReElHMFdrNk43cUN0TGliUUUwU3JrNnJOaU9wa3d6QzI0alpUUVlJVkZORFRZcWl5VEFSV2ZtZGt6YzZJWEwzZ0Q1dHpsUEJ0bmhBT2pDMmNnMFd3SUE2dTEtS1hlR01nb1puUVpueGNNd3c?oc=5",
+   "titel": "Suizide in Deutschland: Destatis zählt 11.330 Fälle und einen Anstieg um 9,3 Prozent",
+   "auszug": "Suizide in Deutschland: Destatis zählt 11.330 Fälle und einen Anstieg um 9,3 Prozent &nbsp;&nbsp; AD HOC NEWS",
+   "quelle": "Google News: Destatis when:14d",
+   "kategorie": "Presse",
+   "organisation": "AD HOC NEWS",
+   "datum": "2026-12-21T20:39:24+00:00",
+   "treffer": [
+    "Destatis"
+   ],
+   "themenfelder": [
+    "Allgemein"
+   ],
+   "relevanz": null,
+   "tonalitaet": "unbewertet",
+   "thema": "",
+   "zusammenfassung": "",
+   "anriss": ""
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOUWtPUHNGOW5xVGZCSkFmTkdTRWVWNFFzVDhmcVpQWjBLeHRoYl8tN0hKOE14MXhTREt2bDVEVzNKcDVsS2laczkyQ0V6OHh3TURySkNxUW8tcTNDUGF3SGdhZTRiam92a0NDaGNfVVZfOENLSUhLNWdNX0I1UE1KZ2tWYkxzVVpQeFA3dHE1TXNvLUE?oc=5",
+   "titel": "Hessen baut Zentrale Stelle für Verwaltungsdigitalisierung auf",
+   "auszug": "Hessen baut Zentrale Stelle für Verwaltungsdigitalisierung auf &nbsp;&nbsp; fuldainfo.de",
+   "quelle": "Google News: (Registermodernisierung OR Verwaltungsdigitalisierung OR NOOTS) when:14d",
+   "kategorie": "Presse",
+   "organisation": "fuldainfo.de",
+   "datum": "2026-12-21T19:38:38+00:00",
+   "treffer": [
+    "Digitalisierung"
+   ],
+   "themenfelder": [
+    "Relevante Themen"
+   ],
+   "relevanz": null,
+   "tonalitaet": "unbewertet",
+   "thema": "",
+   "zusammenfassung": "",
+   "anriss": ""
+  },
   {
    "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQa0NhWEZmQ0thVTBxa2thWTVQOGxPX2dmVHpJN2NoQnM0bXBQQTRVOVFkenBrcXVicTREQ0l3WjM4UE5NdVFQN1FMWFRFQ1JnRFpBQTA2ZG1ySzFaaHN5T2pUYWJtZWFFWUxyei15S2ZrdzFfd2hTcUZ3M0F5RVpUTXJxb2gtQXB4cW5hRUxWSEFTMjhsWVNmX1hJcGZJeDNDVmcwN0VDX1BRSkNobHJHN3U0ZW9zVHZxa3RR?oc=5",
    "titel": "Krankenhausdaten bei BinDoc: Neue Details zum Streit mit der Datenschutzaufsicht",
@@ -6921,29 +6962,6 @@
   "https://netzpolitik.org/ticker/ticker-news-von-heise-online-vom-18-11-2026-2": "2026-11-26T16:45:50.986949+00:00",
   "https://news.google.com/rss/articles/CBMijAFBVV95cUxQS2pnZHNRY1NNNUlkMG8xc04tNE5wTE5hcW5ZZUsycXl1czczdlZaLUhJUGVoWHpPa0w5a1FDMDd2R0FsQ2JPRFhvMXBHdGpMd3ZJdjNyemhLUHNmTTBYSjgyNjkxNkNzaG9zNkd1UWNiLW1LLTg4eWlKdExBUWlUSHFjYTJuT3dmU0V3WQ?oc=5": "2026-11-26T16:45:50.986949+00:00",
   "https://news.google.com/rss/articles/CBMihwFBVV95cUxQbTVLRFdNM1BhT2wxU0xnUUxBd0E5cDNENFdVZXlVX0VtZTBLUmp5cDc3NVdaaDk4dXBJUU5YWmNPNnc3WUtMZk5GSFdDaXowZTFPY09vY1pYcjhwNUM2UGliakZ0RUFnSEprVnNId2JWdG8ycDlUZm50S0hoc1l2R29HZXdXOGc?oc=5": "2026-11-26T16:45:50.986949+00:00",
-  "https://www.heise.de/bestenlisten/testsieger/top-10-das-beste-smartphone-im-test-motorola-ueberraschender-testsieger/5qx1bd1": "2026-11-21T20:35:06.065816+00:00",
-  "https://www.heise.de/news/Internet-Archive-soll-Gewerkschaft-bekommen-11533592.html": "2026-11-21T20:35:06.065816+00:00",
-  "https://www.heise.de/news/Killer-Roboter-UN-Konferenz-endet-ohne-Mandat-fuer-verbindliches-Verbot-11533596.html": "2026-11-21T20:35:06.065816+00:00",
-  "https://www.heise.de/bestenlisten/testbericht/ecovacs-winbot-w2s-pro-omni-im-test-akku-fensterputzroboter-mit-filz-fuer-kanten/dvyy2hy": "2026-11-21T20:35:06.065816+00:00",
-  "https://www.heise.de/news/Fuenf-EU-Staaten-wollen-Zentrum-fuer-KI-in-der-Verteidigung-gruenden-11533498.html": "2026-11-21T20:35:06.065816+00:00",
-  "https://news.google.com/rss/articles/CBMiWkFVX3lxTFAzOGxZTXdkbEZpaFQ5RHBNQzU2QUhZVFRtRDdzTGNPZW1QVDZLbTBON3YzcVR6RXp1UF9PQ0RLUmdSQjlUNEpEOTRPbGpuVUFUSGZrdlNmWXREdw?oc=5": "2026-11-21T20:35:06.065816+00:00",
-  "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNbm5Ba0c3czZ4VmZyOGh3NDQ4RzlkZUs1NHB1NVZVSUMwd2NkQjVSTmlMRGN3TGdfSVNOQm5fYTI0WGR3eWY3Z19kRFJOck9tbUxFRGw5TTdhUUhVTTltc0J6eU0tY2VOaExqbEFtaVJUZWFETUJvMjlVRHpPeU1jeng2em04c29sX2lUS3g1NU84Q0ZoZDZFeHRlLWZyRU1VNXZNV3JoUGdVUE5EVHNscG9uY013enVwcU51b09vNVdjclY5WnBFaGhMWWt3YTc5OGc?oc=5": "2026-11-21T20:35:06.065816+00:00",
-  "https://news.google.com/rss/articles/CBMixgFBVV95cUxNdmItVVJsSnBkZXhUMWVDZktIUnFXY3picTVRR0JLckZFVjJmcVVPcDU5U21nUExRbGFYa0tyTEJSWjdhWHpCMm5xYzZrNDhBNlhKQUFnaWQ5M1dpalZHV3hvc1ZqZTA3dG5sUU1qZ2NfVGtaaHY2eEFERnAtYjhQWHFwZ1VDcEp1TUpOZnZHMGEwdTZhbk9sYWs0NGJ1NjZrX3dxUjdNYkNySTZ5d0liaEgySHhlZ21xekxPY0piYmZSSk9SWHc?oc=5": "2026-11-21T20:35:06.065816+00:00",
-  "https://news.google.com/rss/articles/CBMigwFBVV95cUxNTEkyT01CelJwb2RZMEc1TFFCR2JYS2F6ZDEwN1pjSDdDM3h1NnhDaXh3T2VvU1JFdGdmTTFLR1BzVFVUZXBTbWxkdkg0Q05YNmRfc3V2cWhsSGNyamExdllaSENQeVJvVWZQYWlyblRYcjRCVklneGVtU3lESTU0WVRwdw?oc=5": "2026-11-21T20:35:06.065816+00:00",
-  "https://news.google.com/rss/articles/CBMizAFBVV95cUxNZUw4eUFxVmZxeXNnMEUtSEZXQWxMS09tRUVwNE94WjU2SkFmaVdCUkpTRjdsZDktdTZoem1Qc0ZvU0wyS0RvTHppbU5jLWU0OTROOUJmdXRVR2RmV1JlR3JURVJhNHU2THd1TmRYVmY3T25ta2YwSDgyaHBKMnNUMDcwZDViYWVoQURpRzF0S2JvVDdDa2wyRnR3Y2ZzWHgtVk9MeDlRTGQzT29BSC04NFZsc1dBTzV4TXVpc3hDZTN4cmo3UzBzYU1LcUY?oc=5": "2026-11-21T20:35:06.065816+00:00",
-  "https://news.google.com/rss/articles/CBMiywFBVV95cUxOZ2JvbVF5UXl1TmNpWnhPMml1ZmRhMnhIMmczSFlaSTBmZjV4S0lvVzlXUXpvdUdBNkNtZl91RHlQc0VFSy1ySkxQQVE5ZjF5SklOUlZ1SkJqLUdfV2V6elhiYXVEaEsxaGhTSVVTR25JaHdFYlhuSTc0WTRDVWVKdTB5NlNKTGh3NnRnLW1VdTdGTkFBM0t2MnhaUXZpcElQYXdob3MyRlJDc2ZPdDBXVmE5TGxvaFg0QnhObV9Ldk00WXg1N1BLYThOaw?oc=5": "2026-11-21T20:35:06.065816+00:00",
-  "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQZjFCZjlqQ1UyZjhHb09NbEVJOElSWE5sTFZfTTR6Z3dEeWxBUlVHdzN3a25FaUVMZTdZZVRNLVhwV1J5c0k0ZkJYbWZMZ2FDWVc2WjlwZGd6N1pueDJBZTRKNmtoM2doT1BRX0JHRG85X1E1RFpyT2Z6bkdJbkZUUzRydDduQXcteDl5RjJobll6TnoxeG9iSk12S2d4ZV9JdUtRbm9UZ3NOeUNtSlRCQU54NGpKb1JPS1JLVTY2THlqaFBJUG1PVlphcHdfU055Znc?oc=5": "2026-11-21T20:35:06.065816+00:00",
-  "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPZXNVZEoxOE91THN5NW5USGJxX3dLWXA4UW9pNFdBbUpjVVhoSWVobFBmRlNjMHQ4NVlvZTMxWnQ5UTMxTzdSMDRrMXd1YjI0dUEtWU9RelZYOERkcGFzSUNjejZKUlh4MzBRLUR3dTAtUTJIRlE3YUdjS1ZiMXQyTDlUMUh0aUF4VGluZlJLamZWcHF3SGI0YjFRN0pLMnNFSzVXWnFUdTJ4cDFOS05hQkV3R0lWUVQtaU1KQWlTcTRLTlA4dEJ1dQ?oc=5": "2026-11-21T20:35:06.065816+00:00",
-  "https://news.google.com/rss/articles/CBMizAFBVV95cUxPOEtWSjVKSFMyTXQzRVJoY0Vyb3NnXzQ1U3AzUlNKQm9IM3czYndFODlUaUp1VUpTRy0zN1hjalo3Tk92emt0SU1aWjVCeW1LaUx0eFdDa19LYWtGd29jalNNeVotdmFZQXV4dXdQcXBuNGc2LVU3bUFRdkdoWk4xUnB4QnVQa1BGOW9tR01FS2xncjFZdXZ2UktteG1hNUtDa0ZjMHJuTG40V2Zic05qVU1HVGlROUV2ZnBSTmZJRWpjbVVUejVFQmNzbzM?oc=5": "2026-11-21T20:35:06.065816+00:00",
-  "https://news.google.com/rss/articles/CBMirwFBVV95cUxQdUwxTEhra3phbzVmMm4tbWtud2VPSUoxcHpiS1o2SmhOS0gxdDIxbjZBSlNLUEwxWU94NU5UcDN3aHJmblM3V2xIWDZHVGFNR0NpRmxySnVfbFVkQlIzdFJJTm5SWHdndS1talhZRXhSbC1SMlFkTjBSOTQ1aURlOVFrVjV6MG9Jd3JJcnBfRFprSUN2Q3pZTmw4bXVzVHJ5Q2Y2YlNNbUdibThNVWNj?oc=5": "2026-11-21T20:35:06.065816+00:00",
-  "https://news.google.com/rss/articles/CBMi3wFBVV95cUxORVF6YUVIbHNidS1rWUNfbmVycExRMV9SdVFiekl0cUlZYlM3TDFTVDdoZFNqek1rZms5am5jNktTWnA3STZMcmxocXFUMVlldGlkVHRQWEswQkU1N2otcEZ5dG5Vb3VHWjV3QXJabzFzRTlldmNLN2I2Y1plTko4SEhJX1J3RnJiMThkb1hvWDZibDJIN2dvV21meDA5YTAwT1Y2OEdZR19YaDItMDhPcHkzb3FPSWNNbzRrTjgxYUpaUFpBRWM2X2I0aXZ1VlRudFN0bmEwX0RQa1hsb3Rj?oc=5": "2026-11-21T20:35:06.065816+00:00",
-  "https://news.google.com/rss/articles/CBMi4AFBVV95cUxNQm80U0VCY3k2OGZobWFtYlBjZjdwOW9IbkZvbzFjTjBOYWxfUEZWVXc1TDZ0VE56TW14T1dhLWZSZmdvQVAtNFBKc2pUMEtDZ2h4TFU3NEh2Q0ZrbEg1MTM3UXBQUVpNdHoxUG4xQVd5Y1cwaG5tMTUtWVZhS0dRYlhPcGZQcFd6akkzVWFVZVF2NmxRam15Y2IyQjR2NlpZclhiSTgxVERMTWU5OW92VkNJYU1XdXkxb3NQeFNHNk44Zkh0cnExRl9TaEF6cTV1Ympua0RBaEhWUWZLa3J5TQ?oc=5": "2026-11-21T20:35:06.065816+00:00",
-  "https://news.google.com/rss/articles/CBMihgFBVV95cUxPa01JSWNuVnNhQllCZ0RnTW5yUzJyRGh1c3o2YUs2RUI3S1ZJWW51TmNsMlhHd25CREw1TTR5RG9vdWp3c0NMcnJ1cnJLYVgzYzRGVzVwbEhpNTUyQm1Mbnp2aC1fR040bS01ZVdibUI3OUdpU3FkUE1fWlBzY29ZNlREeDU3QQ?oc=5": "2026-11-21T20:35:06.065816+00:00",
-  "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOM2NxSEhlQ3UxaG1hTV9aLWc3VDUxTGhmSU5GQjNZNVFoY29SV1JFTFdCSmpxbHduZDdBMG95ME5sRFdhWUhGdE9kOWR6Vmc4NHRIRldYMDk5WVdNbWpjR194Wk5QMW1QcU51dUlDeWJNdkZsZUpCZDNhS1lpcXpIdjZXX1JudXJtQzdEUHowZkwxbWJLVENtcmdudUpXQ1JYNkNuQU1ENC03SWpIb1pSUlJCemJhVmlhY0ZiN1dkWE8?oc=5": "2026-11-21T20:35:06.065816+00:00",
-  "https://news.google.com/rss/articles/CBMimwFBVV95cUxPd05PbWZGakFxVW9iQ1VLcV9peURWb0Y0c2s3X0lkQ0ZsMHdxWXlEem5iR2lQYVhRcTk1dWlUSWk0VDllSjc0YlVPengtVlVfbno1T0dQWDUzeGtHSDVZVDhBc1FLa05FNFkxREcxSWVrYU0zRTU3SElnd3pNUGZWaWhqSzhJLUlmNzJucG5NTm83TUVDSFBVZDBvSQ?oc=5": "2026-11-21T20:35:06.065816+00:00",
-  "https://news.google.com/rss/articles/CBMirAFBVV95cUxOazgtRWRVbXZqd29HYUI0Zm9uLThxa05zMEptUDc3VGI5SmlJMHNGOGlUVE9RNDlDeGllZ2RoVDV0cmFCVGVfUVBub0k1bTVxQkdVSmdXNlZic2dQbEZ0clR2LWFpMFp4TldzeTZRb1VnZ0QzYTNtWHFOSmU1Tlc1S2hMVHZVTjRtbi1vQjgwQ25JMWd6V1Y4Uk5jc1Y5QXlvZ1VrVGNsM2JwUGtD?oc=5": "2026-11-21T20:35:06.065816+00:00",
-  "https://news.google.com/rss/articles/CBMiswFBVV95cUxOTmZCcEViUXg0QzRiNXZtY1JTNENtOEZCNEhCcmV5emd2WkxaaWlfTXV1Qno2YjMtcWhaZU9kaHA3VE1sNllFcnVrNTU3bmxHdTdTZ2VVd0JGT3NnS3ZtWVRWaDAzZzFUbE9seHlobmlkRlRoMTBOX2NPRlNyMk1MM0VRNko2aThxQ0JjY1pfODRWeDQxU2U1M3dhakJKMlZPZndkWkd4dzhCV1RzVzh2aTd3MA?oc=5": "2026-11-21T20:35:06.065816+00:00",
-  "https://news.google.com/rss/articles/CBMikAFBVV95cUxNSVNWa2hmcW9GYXdRTnk0SXdTc3FLT2JIZDBSM3RTRzNadFVVYU4zZW04Q2ZjTWxCem93cHBRa1lVRUlEc1R1M25iejFwR28zSUlPZjJxT2hHTDZndjhnOTRSYUl6b21jdDlZaV9qQjdTeHVCRXpvWVhOMDBfYWhvUm1DeXMxeHQtZmNRaDhTQUw?oc=5": "2026-11-21T20:35:06.065816+00:00",
   "https://www.heise.de/hintergrund/c-t-Story-Daemonen-WG-11483727.html": "2026-11-22T13:25:14.179153+00:00",
   "https://www.heise.de/news/TDWI-Muenchen-2027-Vortraege-fuer-die-Konferenz-zu-Data-Analytics-und-KI-gesucht-11532059.html": "2026-11-22T13:25:14.179153+00:00",
   "https://www.heise.de/news/FISA-Gesetz-Section-702-mit-parlamentarischen-Tricks-vor-Verlaengerung-11533750.html": "2026-11-22T13:25:14.179153+00:00",
@@ -27776,6 +27794,78 @@
   "https://news.google.com/rss/articles/CBMif0FVX3lxTE41ZDdZcmJVX1dZQ3BmOHk5VTJzWmJXRnY2UWZ4TWxtU2hiUHlZZmFGMjJOZURfaENrZ3ZaSThuZzZKampkV1lKMGtfS0dzM2tsa0t2amVWRWQ0dTV3bFMtMl9pNnlaS3g0MGNTQXlteXMxMDdLMFVldy11eTRfRk0?oc=5": "2026-12-21T20:21:08.629832+00:00",
   "https://news.google.com/rss/articles/CBMilwFBVV95cUxQRUNobmJra3dVUDE3cnpKdnBzNDFpVmxza0FBWVJES2lPLWV6ZmZpcjZrWFp6SzlGTGxZZGdkNTFCZ1NmZ09yNDRMZ2hoUm9TeUNsMnRiZHIzUFhQdUZ3OF9Eby1iT3d4Q2lEYVRYeVptenlYY0w1QmlaSnJTRjQzWXZzTjZUWURqdktWSmpWSlgtUWNzbl9Z?oc=5": "2026-12-21T20:21:08.629832+00:00",
   "https://news.google.com/rss/articles/CBMiswFBVV95cUxONUpRekFrNTEtZHhiWTJJZjBURGNjTFVGMWpTbTFBTVJ4d3M0WEJGbmNhWXVLaDlWVDF3SGNhQU9uMWlVVjBuckx2ejNKcVhqM0lCcWZoMVpqYlBZc2xEMi1rMHJBVlVnNmF3UUNIdWNEbzBySVRZbWdwdmRETlQ1Y2U5cXZLeTYxelhfd1pUbTBOeVR1bXdzMWE2azBJUEZ1WWNvdTJxZG5iT21jRkVPbTlEdw?oc=5": "2026-12-21T20:21:08.629832+00:00",
-  "https://news.google.com/rss/articles/CBMijgFBVV95cUxQN05FZjdRQlFaVll4ZzdRNGJ6TWxkM0toR1Zaa21HV1MzMXFrSGJEalM5b2x1anktZDhRM25HbXgwcHVqSWZTRkFvQkxKYnpCSnIwT2M3Y2xrR0Iyb3NVSmhwLW02SllFeW4zVTIzRjg5STVOb0U2bUdZbE0yaWFCWEV1WEJWSVdFLThqNXFR?oc=5": "2026-12-21T20:21:08.629832+00:00"
+  "https://news.google.com/rss/articles/CBMijgFBVV95cUxQN05FZjdRQlFaVll4ZzdRNGJ6TWxkM0toR1Zaa21HV1MzMXFrSGJEalM5b2x1anktZDhRM25HbXgwcHVqSWZTRkFvQkxKYnpCSnIwT2M3Y2xrR0Iyb3NVSmhwLW02SllFeW4zVTIzRjg5STVOb0U2bUdZbE0yaWFCWEV1WEJWSVdFLThqNXFR?oc=5": "2026-12-21T20:21:08.629832+00:00",
+  "https://www.heise.de/news/Datenlecks-Millionenschwere-Einigung-von-AT-T-mit-FCC-und-US-Bundesstaaten-11568824.html": "2026-12-22T02:46:11.504347+00:00",
+  "https://www.consilium.europa.eu/en/press/press-releases/2026/12/21/statement-by-president-costa-on-the-adoption-by-the-us-congress-of-the-match-act": "2026-12-22T02:46:11.504347+00:00",
+  "https://www.spiegel.de/politik/manuela-schwesig-fordert-bund-laender-gespraeche-ueber-afd-verbots-pruefung-a-30520579-4acb-4329-b0e6-948772b66164": "2026-12-22T02:46:11.504347+00:00",
+  "https://www.sueddeutsche.de/politik/catherine-pollard-un-kommissarische-generalsekretaerin-portraet-sicherheitsrat-vereinte-nationen-li.3599756": "2026-12-22T02:46:11.504347+00:00",
+  "https://www.sueddeutsche.de/politik/un-catherine-pollard-generalsekretaerin-kommissarisch-antonio-guterres-streit-sicherheitsrat-li.3599689": "2026-12-22T02:46:11.504347+00:00",
+  "https://www.sueddeutsche.de/politik/bundesregierung-liveblog-afd-verbot-verfahren-csu-landesgruppenchef-li.3587609": "2026-12-22T02:46:11.504347+00:00",
+  "https://www.sueddeutsche.de/politik/un-generalsekretaer-guterres-nachfolge-catherine-pollard-li.3599737": "2026-12-22T02:46:11.504347+00:00",
+  "https://www.sueddeutsche.de/politik/pflegeheim-platz-kosten-deutlich-gestiegen-studie-li.3599898": "2026-12-22T02:46:11.504347+00:00",
+  "https://www.sueddeutsche.de/politik/groenland-trump-entfuehrung-nielsen-nato-maduro-li.3599878": "2026-12-22T02:46:11.504347+00:00",
+  "https://www.sueddeutsche.de/wirtschaft/vw-streik-ig-metall-warnstreiks-china-oliver-blume-trump-porsche-li.3599614": "2026-12-22T02:46:11.504347+00:00",
+  "https://www.faz.net/aktuell/politik/ausland/guterres-nachfolge-un-sicherheitsrat-nominiert-pollard-als-interimsloesung-201797413.html": "2026-12-22T02:46:11.504347+00:00",
+  "https://www.faz.net/aktuell/politik/inland/liveblog-politik-deutschland-schwesig-fordert-bund-laender-gespraeche-faz-110093143.html": "2026-12-22T02:46:11.504347+00:00",
+  "https://www.faz.net/aktuell/politik/ausland/liveblog-nahost-eisenkot-iran-wird-beim-treffen-mit-trump-das-wichtigste-thema-sein-faz-200583539.html": "2026-12-22T02:46:11.504347+00:00",
+  "https://www.faz.net/aktuell/politik/inland/polizei-in-berlin-nimmt-dutzende-vermummte-an-rigaer-94-fest-201797568.html": "2026-12-22T02:46:11.504347+00:00",
+  "https://www.faz.net/aktuell/politik/ausland/maedchen-in-iran-umarmt-fussballspieler-und-wird-abgefuehrt-201795418.html": "2026-12-22T02:46:11.504347+00:00",
+  "https://www.faz.net/aktuell/wirtschaft/unternehmen/spacex-faengt-bei-starship-testflug-raketen-booster-erfolgreich-auf-accg-201797705.html": "2026-12-22T02:46:11.504347+00:00",
+  "https://www.handelsblatt.com/politik/international/chipindustrie-neuer-ki-chip-bann-des-us-kongresses-trifft-auch-europaeische-konzerne/100279582.html": "2026-12-22T02:46:11.504347+00:00",
+  "https://www.handelsblatt.com/politik/international/nach-maduro-vorfall-us-kongress-verbietet-wetten-auf-todesfaelle-und-kriege/100279587.html": "2026-12-22T02:46:11.504347+00:00",
+  "https://www.handelsblatt.com/politik/international/catherine-pollard-un-sicherheitsrat-nominiert-vorlaeufige-generalsekretaerin/100279575.html": "2026-12-22T02:46:11.504347+00:00",
+  "https://www.handelsblatt.com/politik/international/italien-meloni-gewinnt-haushalts-vertrauensabstimmung/100279572.html": "2026-12-22T02:46:11.504347+00:00",
+  "https://www.handelsblatt.com/politik/international/nahost-konflikt-usa-greifen-iranische-ziele-im-irak-an-irakischer-regierungschef-verurteilt-angriff/100136895.html": "2026-12-22T02:46:11.504347+00:00",
+  "https://www.tagesspiegel.de/politik/dpa-streit-uber-afd-verbot-csu-politiker-schlagt-landern-afd-prufung-ohne-den-bund-vor-16439559.html": "2026-12-22T02:46:11.504347+00:00",
+  "https://www.zeit.de/politik/ausland/2026-12/un-generalsekretaer-nachfolge-catherine-pollard-antonio-guterres": "2026-12-22T02:46:11.504347+00:00",
+  "https://www.zeit.de/politik/ausland/2026-12/exportkontrollen-ki-chips-usa-kongress-repraesentantenhaus-nvidia-china-match-act": "2026-12-22T02:46:11.504347+00:00",
+  "https://www.zeit.de/politik/ausland/2026-12/aserbaidschan-natiq-cavadli-tod-journalist-meydan-tv": "2026-12-22T02:46:11.504347+00:00",
+  "https://www.zeit.de/politik/deutschland/2026-12/sternsinger-magdeburg-afd-bistum-kirche-ulrich-siegmund": "2026-12-22T02:46:11.504347+00:00",
+  "https://www.zeit.de/wirtschaft/2026-12/mietbelastung-mieten-bestandsmieten-angebotsmieten-einkommen": "2026-12-22T02:46:11.504347+00:00",
+  "https://www.zeit.de/wirtschaft/unternehmen/2026-12/commerzbank-unicredit-uebernahme-bettina-orlopp-vorstaende-ruecktritt-angeboten": "2026-12-22T02:46:11.504347+00:00",
+  "https://www.welt.de/politik/deutschland/article6b29b421369371d2290f119b/mv-ministerpraesidentin-gemeinsame-loesung-schwesig-fordert-gespraeche-mit-bundesregierung-ueber-afd-verbotsverfahren.html": "2026-12-22T02:46:11.504347+00:00",
+  "https://www.welt.de/politik/deutschland/article6b2995d89418357c2b2fbf29/afd-moeglicherweise-schleuse-geoeffnet-antisemitismusbeauftragte-warnt-vor-ns-verharmlosung.html": "2026-12-22T02:46:11.504347+00:00",
+  "https://www.welt.de/politik/ausland/article6b2997cc9418357c2b2fbf45/un-sicherheitsrat-nominiert-in-ungewoehnlichem-schritt-vorlaeufige-generalsekretaerin.html": "2026-12-22T02:46:11.504347+00:00",
+  "https://www.welt.de/politik/article6b2993739418357c2b2fbef8/urteil-giffey-darf-linken-aktivistin-hannah-bruns-antisemitin-nennen-die-kuendigt-juristische-schritte-an.html": "2026-12-22T02:46:11.504347+00:00",
+  "https://www.zeit.de/digital/2026-12/cyberangriff-daad-monitoringtool-lernplattform-datenschutz": "2026-12-22T02:46:11.504347+00:00",
+  "https://www.handelsblatt.com/technik/raumfahrt-fangversuch-bei-starship-testflug-gelungen/100279579.html": "2026-12-22T02:46:11.504347+00:00",
+  "https://t3n.de/news/chip-game-openai-gpt-ada-1779641": "2026-12-22T02:46:11.504347+00:00",
+  "https://www.theguardian.com/world/2026/dec/22/ukraine-war-briefing-kyiv-says-100-sq-km-of-frontline-territory-reclaimed-across-eastern-donbas": "2026-12-22T02:46:11.504347+00:00",
+  "https://www.theguardian.com/us-news/2026/dec/21/congress-china-exports-ai-chips": "2026-12-22T02:46:11.504347+00:00",
+  "https://news.google.com/rss/articles/CBMimgFBVV95cUxPRzN6cnB3YnhwdkFIVDFSMnc3eUdiaVo4SEpoZlBNcTVUUHVDRFJSZEw0TkFvQTY4RTN1Y0puaUhlUmVBeGpQd0YxTzZNOTFRMGhVdlZRWXA3VTd5SE1UN2NGRUllT0Z6UExmR3QyQm1fRXpUU0M1MjlibDlURUYzTE02NnJqUmZNTzlwNk13ajRaMjBtVEs1Rktn?oc=5": "2026-12-22T02:46:11.504347+00:00",
+  "https://news.google.com/rss/articles/CBMitwFBVV95cUxOZkZNd1JyS1pYc1J6TjliakZvNEQxMXZ5ODR0SlVrREtnR2ZNcjI1WDcxRWRDNE91ZDZHVW9Hc1pORmk4T3pGRzBRMGtIQ04waGRsQXFBRngtYXpxclNMYWEySlJndC1pbGhVMml3MUc0WmxoT3F5Qzg4TlhPTGNSY1U5Z2Q3aS0tRlpzY0I2dk1sLXptY2UwVVZHWDZuWDR1SWs4ZlpuSzZ2VUtIX3huUG5IclBuNU0?oc=5": "2026-12-22T02:46:11.504347+00:00",
+  "https://news.google.com/rss/articles/CBMitwFBVV95cUxQdXNkTUNsZC1VVzRybkVDZ2NyVHRfVURpcDBaYTYyeGV1ZkF4b0txdnFkeGMxUmM1cE5GV1dtcC1wc2hQbkE4c2IydnkxTjV1R09hMkY2MzJycGtVTFpaWkxJUlk0QTBRX1pzd1FieF9kckoyOHJGWmlRYUNiWXEwVGRKRUZVOVNTdGxzV184ektFNVpwMUY1LV9EZ3pFcWZQMDl6M3RtR2V0U1lBMHk5a3Fwd243Z00?oc=5": "2026-12-22T02:46:11.504347+00:00",
+  "https://news.google.com/rss/articles/CBMinwJBVV95cUxNV05aMGNKZ2UzTG01aDZvWmhoYldkUXVlNmM2NjBnSDBkUHNEaWhTVWRKbUcydXNSYXZvVzl2dERIUFpXSWNVRDFNWXM4T3gzYkViNWo4ZG04NTl4czFkV09vUnlXa2ZlYU5PYWhsRlo4SFhidGF2ZjlQc3EzQS1VZzZxSkhFb0ZJbE9iYlZrNW1yY3hDRmRfV1dEeEZDWFJ3QXJuNHVhZGxfRFIyUkNXaGxCTXZfODczUVlUVXdVZURPb241Q1R0X0pCY3VKNldLWExKNXZLZU9iOFJlajgwS0pjVk1wYjhtUThIN3o4RjRWNklCQi1ZSlh0eEdfWWxqMXdMc2pZUXhQUFFhN3VkNlhfYnRTMndPa2NZQnpRbw?oc=5": "2026-12-22T02:46:11.504347+00:00",
+  "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNc0dCNlh1ZVZjQTJYcy1OdTZXSk40cVg3aWFaLWQ4cnk2aGl4UXlHU2tpUm16NDJfV05rdWk4UTlHSUFYZ21ZbDBPeUJ4ZWdLUFhXbVllT09mMU5nODV6cFZ2MFJ3TGdRUWRsTDdZWlN1VExvS21OaDVmRDdZcEZ3bGJpWnpaX0h5?oc=5": "2026-12-22T02:46:11.504347+00:00",
+  "https://news.google.com/rss/articles/CBMixAVBVV95cUxNOEZpR2RGWDc5QUs2NVU4V3ZzaVZFNFBoYWFIbzFWLXk4YW1jY2ItdlY4X0pSWkxwZFRLc2pvdTd4eW1RWktjVEw1Yk9qMElOc1dvWGx5NDFNdFpLNW1QWWdocTc1bDg5cTh1UENBVTZQNndRVjBzNFdHNEFXQUU3LUhJMExnTG9OWmdFOXI3dlVtdEM5eHE0WGxNYVJQU1ByWDNmVHZnM1VDNkMtTFRxa1dZeDd4SmRhaVZmN2RGdmZnMVl1MGVjVTl6VVlBQUVFNU9TUUxacmp6TEhoM2hlY1dEUnlfZE9jQzRCLXYxM3hnNUpDMEZMSDhBa1ZLYnB2aDlrNXV2NUd2dzhxOG1SeFJGZXJwX0p4ZEFpeGFZc3gtUUtIamg0ZUJ6NTJ0MXNpVUhnM09FMWY1d0RjT0RqM2E5S0FmREgxTUdaTERTVU1DdXZKNjJSbEJsU0x5SVJjTFNhZ1ZEbHZmUF9zSzlibnBOdXhoRXVMVUlBcldaU29odTFBbWFEekthb0t5VmZaeHBjVTR0OEJZZGFHc3pPNzg1X3VFRGVJWDA1QzdMRWpmY09wRXlZTWR2d2ZNbUt6OVRwUVRXUnk1bnI1S1FPc2QzR3RwME5tYVJVUWZ4TkNadjlhYnBjT3Njbk05R2pXc3laUVRMaXFfS0ZFOUo5TFlycTZZU21CdDdsMlN2Z3I3aTRGOFlGWXlZQ0pFNEJIZmJGMVhtWG84TUxOV2ZiVWs2Rl9MZk5INHcxSnlFMHk3Y29nelV3Q3JrcHpwd2F1RXZDc1BDQTNmYXpaUVlDOG9BWHNLeGJ1NWZkSm9pa2ZpUmpCWlJ4MlQ5WXlyR1p5dV82YUs1NElBRlVzbjhhbkhDdEJhRURlTnFQVVp6bEktUjZjakFia0tqRkVhczJfVEhKNXZVZ2dLWXRXSk9nZWRlUXY?oc=5": "2026-12-22T02:46:11.504347+00:00",
+  "https://news.google.com/rss/articles/CBMi9gRBVV95cUxPSGlhYTg3LUl2TFdXdno0cDFDSnltdEpYYW90U0FHTDZpSFZPS1VvZENFbTlYWk5NY3hNNDRXRHJ4c3NlcXZQOUFUel8xeW1KN2RjdWFYMW5Mc2hBaWR4S0M1X1YzRjBOOURiMVhiYVJ5OVNNSVlZcHBLS1Q2NHdiaWZnalVGbHFWNWxlVm5Dd25tRERXTmdkcVVvcHoyYUxkc1VMOE8wX3IzVmNQeXNLLXp0elBvclBLcHhnZkVDNklIWHF4aHFESkZmN2RVYUxGeEZOeEJ0WTVMeVRhaFZINTdMdHhlWHJET2ZTalFsYzVLVnFhYnlDSzBGTHNFQk03ak1VTWJuQnFudDdKT09iREt5VUY3MlcwYWZUWnZVSHpLNXRIU1JyZ1gtYmZRTTJ2VDloY1JKaTJRb3ZoRHN2NE1kZU9LTEo2NlptUFZCbi00RVRUX25SZklNNVYtX1hGT1U1bldHY0I5VS16Y3BLcUZ2b1l1SnhtTDNqeGVMdzFiZFNiUGNIZXlpNEFBSFl5aWZiQmRtN1ZBVHo1N0JIN2hBYVBGcVVkZURLWHlfNW9MazZaMnZmSy16VGhQQjlyN2xWOVRlc1l4NWtFNUdqV2s5NFR5SDBEMVoyUGRodjUtWjJSb0NpOS1iOUpJY0dmTG81SUo5azVScXVJV2hGUHd6YzhDQ2RicF8ydGlpcFZGNjNVY003bndOZXZnYkdiakFPR01SbnpwM0NDQi1LWTRjeWFac1NrLXhhMkN5eVdKOTZCWldSbFZkVkhDY0tXQnQ3X3ZHaEFqd2kyNlA1ZjhWYUtZZk83dmVCWE9kdjFLTlUxOFE?oc=5": "2026-12-22T02:46:11.504347+00:00",
+  "https://news.google.com/rss/articles/CBMiwwVBVV95cUxPN2ZfWFUtbHhhU215dDlsZGVvOXlIaFMxVENHOFBoREhZUUJ4REl4QzlCcnBuMmJIeEg3VEVhT1lrcTRiNXhhWjVOME15ZlhJcjdWSXZidjY3RTI1WnlWU2pITzlVMGxNX2pGUXdjZHZYRVE0bUdlU3VpTE5EU3RmTHQ5dUllU1YtYjVPdVduc21Dek5xR2hCeHBOUXBIRDZ2MW0zMmllMzJCTWhRTjlZLVU3aEdnT3BsSk15TU9KaFJhNFdDWGdrLXBHbHlkS245N1cxUERVVDRuQmVzNGlXTjVUcTdnZTB5U0tNYzNiMG1EZzdhbWVYTVNTVFFrUWNlanRvTklPNzRYOUd3aDZGWEFQOU5WbWVuakZjSVpCLWsxTE14ajc0ZVkwVjVFX2thRlZMYnIzN3h0X01tblQ5MU9PZEdmWjNBcFM1LU5YVFRnX0p2elpsV1ZXdlZxUUtaTDlzTkR1ZlFCVzRLX3g5Q2VoakpwanBmUzhjaUx3UFg3OWZROHV4cHAyYU9sRjNYaXU1VU9rdDZZaEtBblVSamRFZWNJdnVaclpUbm9NOGd6VHhfT1BZYkdIZ1UtMUFhSnRMek9fR2pGdDlUWEpPeTNEM20za3BCVjlZMThvQm5JMm5FMGhSY3RUMlNXaTdPRjc1emg4Q3JLOTFHNEcyek9ZSkFHdVZrTEFweFBxbVk3TEJtdHF4UXdVNWFLSktEcEgyYnlMWi1GekUydXdONmQyS1h6VFVPVWdlYVpmd2p2Ry1vSjJrSHNRRjZJMDNiWE5hY0NURDZQLW5MNnRwTUZfVnNNcndVeHdFZjZHVjY1NGNIc1BRZmNaR3BkbHFESEpOVDZiVDB4QTVVZEEwLXg5STdtMVIzT2FWUEo3cjVabU5NWHVLdU93SWxNSjlmN1puY0xpUVBEbGN4dXBucFpjSQ?oc=5": "2026-12-22T02:46:11.504347+00:00",
+  "https://news.google.com/rss/articles/CBMi9wRBVV95cUxQOVlJUDY3T3FxTjBlLUlEVXZSMGZGSWJMYTFJM0UxcnVQNFd1MXI3ekNWOGY1a2FzRXRnNzItV3VPaC1FaElrNUdkbXhJQVJwM2s3OE9iLTFpTFVvZVRySXkyZTVqQUdCcHl2OWJrRWFMWVljOGtKd0pZblBnN1BBdHpzdE94Qkx4SHo2UjdxQmNPUnFKdHBqdWNqNjRFTXhxV0d1a3VobFhXXzA4Qll0aDY1cnh0T3BTdW5MQkw2SlpQRkVYS3RZZnFQNDBTS0xFRTFjNzhyWnJiRGc4RkdBaGpsVXN0WVJmRjNRVUg2ME1rbGpXSEdWRkg0VGU3b0RTOEMtVFhINFNDbkFOSm1fQ1V3WG1HNGVTemUxeV9UdHdEb3pEQ3Z4YnE0SVZiTjhIU2hoRGt4cXFOQ0xGRjAxaDNwRDR1MDg4T1ljTTBRN3VNYXVZS3UzWEtxZ3Jad0ZkNWRPM3FiQUU2SDVvZTR1RmtQc1l0Y3ZRNmJNbmJmR3ZLWTU4Z29jbkpIa1hHdU1UM2ZRVVVoNTFBMWJwTVBSZ0hKaXE1cnFxNkZscTd1dERXYlBZOTdsYlcyUUtjU3h3ZmhfMkpZYktFbnRQOURPRk1CemQ4clZ1aVoxMnJFVk1pRWwzQTFiSHBCZnRRa1BackNCNVY0VWIzT0pPN2NlX0VnVVU0b2ZMcHlScmNQaFFzWV9pa1RXWWE5MHg4cVl3R3VnZS1XVmprVTE5amdDUWtVZkQ3TDlrU1VPNDYtZmZmZ0E5TGVEc19IX0phblJjOERFa3hXS1pQenpYbUxrQWw2a1BwcGY3a280VnhXbFVwOTBFaFZZ?oc=5": "2026-12-22T02:46:11.504347+00:00",
+  "https://news.google.com/rss/articles/CBMi4AdBVV95cUxPSnI3NlFURzB3SnU0N1JoRHpOLW9xeHZ0SkE2Z3FadVFzZ0NsZ2FJc2RXY1VncHhLdXNuelo4VWplZklxNGdyODJjWWJKNXpjUks3cVBmaEpiVm9CN0tMcEppcjhoR2huTGF3WU5kOFBjR1J0ZU1nNFIyRU9IbHE3NGl4UnBfeTF4bl9vYU90bUM5dWhhUW5iOEVkM0FtcEVVd2NXTjBrZFAwOEE4WFJqVWlJeVhRQkkzQ3ZtLUc1WFYza3RLME9ZclVZYnc4RDhCYXpfdk90Ul9RLXM3eFN1b0htVDRsRjJnV2xLcWZWZGVrQXp4XzBBRkEtTUtQUkZOeEExVFdVWHpRWS1ZMEl0VzRONERwekl2dG45Q0JwQkZLZ2VXQm9VSUZ3THlfRWZlR0VldzhXQjZqMWxYeVJiN1BRQWZ5XzV1ZHlaT2ZlOUhxNVdwUklyOTlsdTFWY3dHUkJkaHc3djBNbDBkVHZMZWVsdkdmQ29acDVHNWlqN2tua19SamVaVFdreGtPakxwVnBYTGRacVNoY05Kc2xlc25ZSF9nZW9KV2F3UnJjNElHQ0hCSkctVzNGN0p5TnFEWDRTT1NZQml3a1dvTVVYZ05DN0RLWEZiamdfRnlJRVVZM2hoNFdJQW9IV1ZhdHBjQ3N5N0tYZ3NtWlJidU9KYnpZZnc0VUhtTWJVRTk0Mkd6M3NGY25fOWZBejh2U3BOalZVZVVlWkM4YU9jVVJ5bzlMWUVad2diZkhad1MxTHlKYzlCUE5LVGdxUlRmMGlLaTVZbmJWT1o4cUl1Q2NnV29HWnZBNXJLa3FDSU9fRUF6OVBmYTJWUTZSb3l4OEk0dHhnajY2S3FHVHhZQWlXUjVFQlY0MzBFZFJ4YWZJMERQcU1QdVk4YWhlYXUxMkNSU1pnQmZIR0NUUjlpVVV3TGxHRy1vNFU0SmFCTVpucEVMa1RKNjV4OFMxRHMtYkNrOWF3a2U3YUp3TjRSTDE5NmhReUg4WmNTaFJqNmFoV0g3VVBsMGJFWDk2VEgxWVFpNUUyTkNRazQ1U0tiR2hsdkt6NS13MzRkNjBRbmpKeUFCUWgwMGJsblZBRFc1N21DNmFuQWdNT0EyQkl5Z3luMWZpZWZ2S0NLNHd5MDBIR2FMLWhiYS1JeHF0NFRDUV9CRlBkQ3B5QmVUdUQyd1BKSGtNckk1dTZHZUVCOU1pZHp0MnlpVHZzUGdjU0FXUDdaR2xHdTBLQnFaR1VfQ3BHR0NoNWdrZ09EMVpqbG1GWG5nVWRIMHRmTEFiYjF3cnpJZmFLOGZYM3F5YjlfLUwtZg?oc=5": "2026-12-22T02:46:11.504347+00:00",
+  "https://news.google.com/rss/articles/CBMiwghBVV95cUxQb19DTEN0LTNGSXZ6TWxRbFpIc3RRNnBSSWJlZHBXWk8wRjBXTl9kVmNzVWhQa3d2ak9QNTRRdWNfcWRWREN6R3QzUkw3cm5DMlNJd05Vc21pZHo3SVpRdXFrTnFDZk5lckpPcmFiWXN0VnZCY0N3MkVkLURsVUZjTXNNbVRPVU5idTVSRVRieVBBYUFiNjdCVHIxYU4xdU16RUJ6NGFuUndHOFFvZTRwNVk3X1lmNVViYkhfQnZoWGZmbklzZWUtTHRKbXctcnpGeXgwVjZIYjh4cy1JVGRUdjl2ZmYwVmNmQ3VKX2paTG9pczBjVmJSZmZtMlJRMU9BVHI0SWF2OWZEeE9fbDRiazJXa3c2aEpOd1RuMHJNWEZhOUR6X0ZwRkNHTVFSNGdqeE5tVi1mOHFwR1V3TllTbUlNV3NyOG5KclJHUC01dUJabmd6NlNSQWo1ejIyd0xyVm1qVG9YVjBsYVFua0ctTVd3cmFSTVlDZUVhZHNielR6OWxhaWNBQ2QwUFRjZERpN0VQc01RMzZ0bUs2TUd6cTR6VlVUWjlWRHJESjdvZElaNUlWLTN6c0lMNEdJUTFLT0hXS0RtSW13d2xyaGYyalJXazdyWWdHWURKbDFlWUFxZjloVFhqaWFoVmZ2QmR2WnR6ajcyb3ZfTktrRTk1ckpOak45eW5GZmZudGZEOVVjQmZVbmp0RWZlZndjZ0pETDVfQnAweFlqVWstc01jUXNwNkRvZWVHRzA4bWVjcXQ5M0F1Y0RWdmZxdThockpQeE1UaUxMZmtza2FJRmFTZnlrM0tGd0lJZy12S29UUU14VGxDaGJJQzVYbnBhLWdDend3ME5uanprdEhWRkh1cU0yVGs0eTJ1VXY5enpKTEJSdUhCZ3BRZWxmUG96Z2ZySWF5NmxBYmVhRlZVRGpFRDlTRmJrbEp4X0djbGg3VXpJcFE3eVNlblNhczlmYy1sdVU1bTYzY29BeFhEbmVzMFpBUDFHSzlHdXVia0xNRXlzQ0I0eWxIeFV3TGhPOE9menBFZzI1ci0xQkIzb0owLTFla1ZldlU5dnZQTUNJaU92OG40eEMtOV9fTUxGYkFJWFI4S3JiLUw1YTRFcm5rZHd0enZaZGVueC11R0RhUDQzd1Vfd0ZoZFJIdkVRNnNIanJaNGpWMEdMV21jUFJmOVFfb0ZQYkt5RnBXT1R4emhTQVNOSW5Zckp4VEs1cHdWd1VZX19oelBUbVRSVE1mT09KN2hlRDBfQXFNRlp2d2lHSUhYVjlyRi1UYmhteUpwN2ZoVFNCczVvVnducWxsS3oyemJyQy1QdHd2SlppRk9Ob0RHU0duc0NqUlNBXzdmbFMtQjVvQVlVOUlUNWplbFpaR201amNobzhUb0cwNkMtSUdROENwZVJHc0hWazBudVNjSjNabFhJSWIxY2F6TFBR?oc=5": "2026-12-22T02:46:11.504347+00:00",
+  "https://news.google.com/rss/articles/CBMi9gRBVV95cUxOdDh3V0VpQTV5bEVJMm1UR1QtbEh4TU5XTWJ3b3hMLUl4Y0twYUtlekpUNUhiQ1BBYXJ3YXEzMmp5UDM3aGh4aXZGRkZSUEtySEE3Y25ScGxQNURac25PYmFhVDB3QVRqYm9NMTMzM2J0T1R4dU9ndGxHVWhaRjhnWHJsY204bkVyUzgwQVpaOFNQWmhWWlFEekNMWTU5ZUNxV3RDdGlWUV9DNnBsT0lQYmk2RnRHc1I0cWptbXVsNjZtaEpUWHBIT1l3Szg0eERWSFdLVU9NWkNLam5CVXNMZmxaVEwxVjd3VFRCSXBoYjRJSThpcHZSV3NZbVNnMktqa2xYdlRVQkRsT2tJamRaUTlhdEFnMDZSVDU4RHp5V0VoZTlrWGlfSUhoeFVIUzlFQTVJczdpY0tyalJRNm1sckpXeGRkOHczRG9fenlrUlBmWjNPbkNfT3luRHFtcWtCdXdxeEo4VzZJbV9faExNNVJRWjJOT1hLU2dUUk0wWnZ0dmhWdDZwMTlmNWRyQjZObU9DVDREU3lOVDkwb0t1MVFjRnFmT1M0WDgxR0RGcEFyelRyY0Z5NXhWdUhZWHR2NTB0dTVJZ1N6UzZ5Ry1NQnBBdXVZY2l2S3VmZ294RmE4Y1VzeGpTUURvalNNQm8yUGFRMjVIdy1KWjM3WDhXZjNhRV9XVlo2NnhzMDdnaFZmVFVNaFFpTnI0Ri1KMUFoUXJkWFllRmhCTFBLanJRbm1PUTRlbUxKeTBWcW8xME1PczNqZE5vaWFNUVlUNjBqSGVxcmRmNi1FcnloTVRuOGxOM0ZSOG1YbzlzWXktVGVWNkVPWUE?oc=5": "2026-12-22T02:46:11.504347+00:00",
+  "https://news.google.com/rss/articles/CBMi9gRBVV95cUxNUFpZclVKMEtpYVZMYjU4NmJZVTFtb1c4andpSzVFSlpMWWRlU3lWMmFqTG1HNlZ1NmlHdHJjWUk4X2N6R1pjUjJla2g1TV91U1EtZHR1Q0JzWEZvcEZQSFJEWkR1N2l4ODNLcjc2ZHJXTlBENnV0WGNzY2pzOW5xeDhPWW9aeGJ0ekVUTnRDUE4tNUNUNlpYa3NyTGxSSEFjYVRZMmQxM2U1Y3NUVDNSWmZiYjUtdG9BOXpyUm56RzJueHl3UXZKQ25hQU8yQUR1T2NXcFBGTkJwV19hQ0Uyalc4RmZrYURLSzRGeFdZcHlNOV9GZWdJQVRPWVJONjR0bFI3N1F2N1dqcW1PUFlTLUgzQ3VSMTdiSl9taGRiTUFmNXg0NGFBSTB2YTB4YTE2REhXaU5HRVliWS1sbnBzQ0dKeW52WGpfWWd4NGVFTF9hOFhfdVVvbk1jUEFrMUNSLWs4ZzgwWFotMnBmalFHc0lpUHpsTHlCS1hVTGhTSGlGTWROOGpaVldlY2o5OGtPVTFKNDdrbl9fbWZCdG1oR1JxaHFJVnR1R0dnd25oMnRPSTNSN0NnVkhPTm5lTk9FVV80X1JQZXNfSzNXeF8xUHk0RG1maVRWMWFIbFk4UXFxaHM1bFljVGx3TkY5VmxoN3JmVm1NcjVwZWRWSUo0LTN1TWNnMndWV08wU1prcXZFcXk3S013N25OazlTclJQRlRNeV82cFB5bUdjd3I4LUdlQUdxMkJySmVCcXBpc1NnN2pWMnJibHZ0VVQyb09EVmRieDlEYThyUS1oWGVia2hDSGt5Uk05dHYyT0syeDZLbFhRVnc?oc=5": "2026-12-22T02:46:11.504347+00:00",
+  "https://news.google.com/rss/articles/CBMi9gRBVV95cUxNeWJNM3d4NnJYLVNjd1VLM0Fmak9CZ2JvR2FFWjN3c0VwWU9hd2FfLTZITDk4UVJLazdvQ25Jb2o0UkFMdlE4UHNiOFhNeE12bWxvakRON0RRc0RhUEU5a01IT1Nxc1lsZnp6ZmVBU2lGckpMTXduVks4ajc0RTZoUHhHNUFBNjV3UklDdGxqMUZNck9Ubmt4QmZqTVI4N3YtV19WbG1PSnpnV2pPYlJRNm1WUVdaOGlGRmkxZXJSZWc5YlpHLXR0NUN6VUlXd2ktR3dVLTRONFF4WlpZU1JvVW13QWdLQXNwNFFSekc0blNRM2l3S1h2Z1FiMGR3Xzl5UHdha0paVTQwVFk0NW9scGdSZ1RlaUg0Mm1oN1RSQVF0bVR6SHQ4LWlJUDNhajVBS1NKR3lfNEgwaG5YakhCb0dEVkdKMm1ld19VX3ZZdVNPT0pXLWhRd3BSd3RMc1BSdVNTaDJVeEpfcWVGdENvTFNOaWxuTENqeTNzY0hUdDhBd2oxUF9GaDhyY29BX1JtNFNGa1dZeGh6WWdaR2FRaG4xY1ZZU2lkcy1icURyQ0NRUGxBckZkYmlxRzV3VWowSy1TUTBkdkNzYll6dHhlMnN0S1IyaTFiajNDRXpWTVEzS3JWeEVZeHJCX1hUUTdYTC0zdjlGRFVkLXF5S2FTWkJjeFp3dlNObE9UOGJZNjQyVnE3RUZ0TG0yd1pyWFMzTF9tZ2J5UTE5U1o5MlFobGdkWkxTOUZCTHRtanduZzZHa3F5M0JnRWhIcU91bHh1Sm41M183ZVIyMGlkQmVRTjJpeC1wY2N5N0tZY09Nd25rc1E3bmc?oc=5": "2026-12-22T02:46:11.504347+00:00",
+  "https://news.google.com/rss/articles/CBMiowdBVV95cUxNWmZyVjh5Y00zTEVGU0Jscld4TWZ6VXZrejVIQjZZX1ZlVTNPYV9QLUl1THZ3c1RncE5TU2E4c2toSGNMRVNkMW9Va20xbnI2S0dad1VCX3NMT254SmlMVlpPeFJwLTVkWWlxbDhzLU1HWElWMHhCQ09aZ0hwR18tRml0cTdiTUt3Nlo2Um5WVDlBeG9Tc3JQcXFWWHFYVDZ3ZDZqc3Z6OW43NW9mMlpKODA5VFJQTDY5T081YmtadzdDSWZVMTJCcFd3UWxCVXplclh1ZndQTE9NaTBKcG1GUGVtQVNueExUdWh0WjQyaC1NZmFZSnpsM3FkSXlYMks5eG9rS0p5VDJTSllxeDE3RGVjelRnRnV2REdxTEZGb1dPc1JzWTdTbFF1NjFBSHdHRXVEdm1tN0VRUHJJTkRkZzVTRkRGejM2Unl4RTJwbHZYbms0OUVjTEl6eVRlenViYkt0RDhjU0k0b0ZoQ1k0VVlpVVRZdE9vcmtGbzB4Y0NpV2E2ZW5pamk1U05CNnh1S0w5Vk1VM1JieC05bnhDY1dLeGNmZ09sVUFCbmIyc3V4bkJrTGJfMmlObnZPbG1rTjU2Uk5vY0JIWl9nbXp3QnVCVnN5S0duNF9nSkVtTkVQX0NGRU4wVTRJUjBQaWlHODdEMlBSZlhLd19sYXVYRUkxUUhsd2ZseXlqTlBaSmdEWXhmVjRNQUdWVzl1d0dLRGxrQVdiU3ZORmxYX2pBOUt5TkdZcVJrZnRoYjB6TG1iRWRpQWVpOFBVa2s3R28yM1F4V3pKRDZzUUFuS0p0YzBWRDdwNWhaMDZBN0V4eVQtZ3E3UlF0Njd6Wkt3S3M5U2dYbjdVaWNWRnhGUnJXU3N4djJTVlFDdGFfUUlTUEc2dXZaQzhHcDJWVkJPMXE5US1ucjBMQ1g4NzdISVh2OUVWSDdNbnpGeXBiR0dUZWFadXdBUlBsZTJRYlZQbXU3QkRPOS02QlBxQjdRM1Zvdk5mU0ttVlZibzVSZWxzeU1jOGpMYTV0Nl8xZXU2QkRQZmM1Z3JhSU1OanAwaEMwVWJ0RmVVQU4yYWgxMDJEanhSTlEzNDA2QUlSQVN0d3FGM08xeXZtb204MTJ3OXdtRGdMZnRuTGhBVTNPSFBvc2NrVERiWVk4NjFPUEh4OWpYUnNxTzByZXozVlFqY1owMnBRRG5val83eEZjVjNkNmhhNWVYUE4zT2ZQX2JSbEhCZ2hZ?oc=5": "2026-12-22T02:46:11.504347+00:00",
+  "https://news.google.com/rss/articles/CBMi4AdBVV95cUxNUXZUQ3oxTzEwNlVEUmpGd1l1SFhkZk8wS0JBejRUcUZtM05Ra2FDZGUzVWVQTkhBYXc0M1NxdnhNeVZjSjVEeUZLLTEzZ29ncDM2a2NkNVFmNzhYemhmOEt4eHJWbFBydGp3NW5fbXpsV1JQMlVFWkJPYThnMDhFYTlhR0JpZi1GSkxaR1d5ZURudTk0a0lDcWNPZjY5Z0FFUDVrSXRsd1l1VG45X09mM2ZNUklNMmJOWjc5SGwtQ1A3MF9JdU91b3hHYjAzaGhzTXV4SFMtU2QxY2taXzNFYjlYNEZycXI2YmdnakV0ek55UEk0Qm90US1IQmRLSGptZkV0ZWxCX1I0RWNSdV8wbE1JaW5icVhrVmRaVldlQ3VjTFozbW9PY3UwUUdRMjlOR1l0eU10aWdJWjdhMzNKaFZMWDI5TkVQWXdMUHpDaTBzRi1iVVluQ1hLc1V4Y0M5VTkwTWFKSnQ2aVJTcU9ZeEVsblNKMThwdUs3V2s2OERpS1J1Nk13dWd2RHBERVJmcVBxZndvRVpxQ1JIMDloaDlFRzgxRXRXVE1jUE1kWGRKVV91TFdvRzd0YXpXY2xkWjN0SV82d1hXSkZ3TWdYN1VwMUthSDdMYmlEMWJidWRHYTJVUnhYVDd6OEZLeFlqWDJKMFBxbHJsclpzYndVRGxvSHZ4c2NvSDJyZDJHeVNPSVU1VXB4bnRzb2hEbjdDSFIzQURHZHlINHIydDBWS011VHpIZXFkdy15NkVkR3NwdE9jSi0zRnVZbk9nTlpUMXdHblJBTUtVbnRfa2RiUDZRcUNEZldXMDB1eGdwWXVCRVlKcEFkbE5SWlR6UGR4WlhDVFdFR29Jc0QxZG5rcmh3TzlZMEFZdGJ1eWhoaGNxOHpqSzhLQ3JhVzBGTDUzQjRQOXBjdEpjLVZjcVcycVpXX2U1UGdKRXZkMmlBSkYwVjBrVUo2VkV3Rk1zYXdsbEZ0dm56eVlpbmltRWNMNlhuTklJUW5kM1NnX2RpYXVneDlqcmpiV3psXzlxS0FuM0Nib2E4WjFTSjVmQlFsYkxaNUZLTWVwSGg1ZkVDdDR4blR1OEhmWW1ITExneGUzT05zdVd0OTZ1MU0zZHlVS0d0YmxJV2RSNDdmUEtmcDZlTjFvSzB0R29UbkVDaktZUnJwVURMSENXU3BVSU1qa0hsQXRHTmtLeElUT0k1bFNWRzZiNVdDTjdDa1pCT1B1cEQ5djlVYnV2RUxBLXhjRUwtWE5DQk9wdnFhRU52TEhNb1ladjRyZUFkWnVMWFJ4RUZ1QXlpalB2WUhGSXlBTQ?oc=5": "2026-12-22T02:46:11.504347+00:00",
+  "https://news.google.com/rss/articles/CBMi9gRBVV95cUxOVVdQckFqX19GeDAwZEpaemhrY1hFMVYyTll5bzRqZ1o3bVlHd1FTbFF5eFJsSUFGY0FxamlER212S0JtdUtQb0R3dTBWbGtHcjU5YzJZaE1tWVFyMG5pdzJSaUlGblhWbE1hVnN0OU1leWMwbmhrcVZSWTY1NXpVYnZXMmFSU0RPMjJXZDY3QUg4bnZodGRxMFl0ZkVmYWFEekNubTV5STNTeWJGc2FpWFNkQkxKa2hyb193N19wRm5paWYtTDNvLTZkZHNZUElwRUZWR0FSN3JscTJfYUxsOEMzNzdWZ1hrUTNPSUNCN2tXQ0ZfaDdhUURIek9ObENVbXdwQnRQNXg2R051M09SeWxXbDc2QmZYRXc5bGRONzlQMVVybE9YUTVPS2s2b2pxdG9NVGFrSFhHV2F6M0RwYk9zRXpOcWpwTHNxcTBqU09ONnZYTE9QUk4xOGswaEdCS2NUVzl3OGllWjBxejVXNWZoV2lzbXFqcFhRZ2tMeXJsUEJtNEFmY19EM1ZYSFdBUjBjT3VWRy04eW9Od2xpaVhORUVQUzAwNUpyX1hVQVVNY19nTlRGQ3l6akJFU2VGcllNU1h4eFh3b1NJZWtWQi1sakFnNFE3OF94T1lsbGRkRzk2c01jLVR6YkFQQU43T2hrdVZpcWNOSG9KZmtEeVh2MzVVYXBidmlaSGRXLS1iWnJELU5nWXNFS0x4NkJpRW94NEV2TWpJamt0T3k3VktqQ3JCMkVTSFBxdV9qeTBJaEVpb0kwWlNST21tN3otMllXZ25RQjdtRjl1Z1B6YXFMaE1sTWkzTXJQTWRUejdlcy1VbUE?oc=5": "2026-12-22T02:46:11.504347+00:00",
+  "https://news.google.com/rss/articles/CBMiowdBVV95cUxOZXU1VG01ZXlhSHlocEFZSjY2bzZXTlJNWTJyeWRJazM5VDVVbW8teTNVNXgtT0lKN3laZVZOU2M5STNJLUt6NzFzVDdsd0lEeUhRTHpUQV9OUkFXaTVKeS1iTHdvOVd4MU9kZlBJUzNBWnBvVW9aeTh0ZEwtYWVoWi1OYkc4VDFfRmVTSHpDTnVoV05fbkdzTEZJMU9oSEx0UXFidFRGV2Z4SHNLWjJxLV9UVGRFUmNGTm9nVk1JVDJnUXpNM0dRSllKS05uN09fU1JGT2VhZTZfQmFLV1ZTeUc4VkE1MjNSMGhsdW8zR0dMbVhPRjVQVjJ3Um5laURHVlBWN0duZDE0Y2FQeEJaRjBfQ2JZdnZXdGxNa3gwelV1Wm1wRFUtcGRjLW90dTFhZXBzOElqWEEwUExNX1lOQjhlYURFV1lHN2dEbGVJV0pvS1cxWEdtcFEtdm9TU3JWR2lGd041SEFKSXBkWElwaUtuUDI0aVhfU1hmZnJKT3FZS1ZSbTlkQ2VjaV9lMWZieUFCZTFJZDlNck96N1h1Q21vMFI3VVA4cy1yOTcxQzlCUXpSeU85QXprczFKWDZramRCaTd5T0htV1p1cUdkSGJzRVFnakZiN2RzQkhZeURkX0I2dlJXWHVSOXFLakQ4OFNKdE1ISUJpMVpfQW40eHZkOVd4bm4wcVBaV1hVUEJiQnhSZWwwUDNiRzlCTXJ4ZTVWTVJfU2ZOUnV4MTdPOUVGSkdSclNZR3RYRGU2WTE3ZkQzMDk2bmlQQ1pDdlFhTnBHWWpqYTh1MmNLa29rTGxGb0F3TUhzc0xZUWp2aExqaFRILTR2cnZSSlRCWjROdWhPVDh6M3RwRTdqdmljSzFXNzJvVm5UQmJfS3c0TGFrT3lOREdZVnB4Um10WWwwbFQ5WjZ1TXhPRFBMMXRCSVAweTVzUUJpTnFnTWZJdzA3ODJHc2FVODU0OWhlbHpwaU5rQzVNdnp4RXpqRGRTaGdjNXFzdkxiTzFGaDZqRUlWWjRFUFdlcEpSNFNUSjYydmJ0cE9jVEtjV3FxU2xVenNQVl9MVEF2bms0TUs0TjFqckxMS2E0cVpKY3ZQZWhoazM2cW5QNzB0WjhiVi1EZ2lBcEk3UWo5Zkk5bXYtUk9aTWhRTlRlMGJVNGI1OFJlSHZNQVdYY3M3eHFtd2dUVmtQNU9NQUpTWjR3MTN1VFI2YURndjdpV3d6Ukt4M0xtQk5V?oc=5": "2026-12-22T02:46:11.504347+00:00",
+  "https://news.google.com/rss/articles/CBMickFVX3lxTE5KbGZlLVNXOTAtdVB1ZFltVEgyY0tTZ0FmYURJTmFSQ25iSkc1Z2ljWTJhWk5XOEF2aU1FZWZSNjlTWUlZb2E1SGhCUWltRzY1YWdNMDFNWmZtVG40aVlzbUxmQ0hBeWRQdTRyVElmMDFPUQ?oc=5": "2026-12-22T02:46:11.504347+00:00",
+  "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPaE5yeUF6U3ExdjEybFZxQmNxUHVpSVRpTVJRS0dWMFJrWmJTVVpNNHZJa0F6SzhZZlFHUnlHekprMW1zWlJYVDViMURxNFd0c0VycU9OQ0tjbUI4Q2tkTXdHVVgxaU1Dc2dYajBzRFJEQ2w4NkJvMmpBcU15UEt0cEZZaHUxalgtdjNSTDN3QUVqYTQ2UTgwYV9GNzNsRW1fUFpmY3VBRVlFU0ZRT1J3djdrSFdQTXZMSktrRVk1YTd1a0JoaTdseTB2SGRidmZGdWk4?oc=5": "2026-12-22T02:46:11.504347+00:00",
+  "https://news.google.com/rss/articles/CBMi2AFBVV95cUxOMC1iWWFjVDl4MVhQSGc2eloxWWFhdnd6UG9FbkVSQlljTDNEMk42VHBmdjRvZlZseEtzT0JmVVgtUDgtVDh2VGI0S093enNoTk84UVVoSEJXTkRVVTRtcDVLWVFBVkhBMDNDRUtkV3RPV0c1OW1MN0hsNWhmMXg1OGtxQWVkRWIyRURfRGZtRlZfNmlmQXMtenowSXRDZ1RKcFVvelNGWEJLRWRtVHh6X29nWWNubVI5NmlUV2dVZmQ3T3NXYV9XN1N3OFAzV01ONHUtNzdMUFY?oc=5": "2026-12-22T02:46:11.504347+00:00",
+  "https://news.google.com/rss/articles/CBMia0FVX3lxTFBLMkxKbGhBbjdCMTVWTmdaN1dJR2VEdGh3OHc1RWJucGNpeU9rcHdxS004ZENJenY3U19nQ0toczlDUXZkclN1M2k1YnpBLTJWUk92ZTd6NVhtaWFKSmpsaDYzd0tQWEZxNXNN?oc=5": "2026-12-22T02:46:11.504347+00:00",
+  "https://news.google.com/rss/articles/CBMimgFBVV95cUxQbWkwc3JISUJRVkcxXzZSMnhRcENNUXBJQXpEWjRlNlNoUzBycnJaTDBycjF1VWFEdGxVTG9lQ216aTBQRThIM3dsY3kxRUNpWlEyUWlaVFRTN0dmS0drbjVKVHh5RUNzdkNqVHJKdVptYWtmVlpuRkd6VzFSXzB3ZzdXY3VvajRickotWVZHZ3NQTkFQWGQ0RWx3?oc=5": "2026-12-22T02:46:11.504347+00:00",
+  "https://news.google.com/rss/articles/CBMisgFBVV95cUxNaU93UUEzSFA0VnRxeUJFYzZObDNNWkNDU2JvOFFtT3lxclBJeEJjdnNtOU5WNk1qZzgtaVFjYjdSZFlSZmxNZVBjNGRkN0NGTl9heWVLcXRUTnZDaHJfaEUyZ2o2cUExcE5CNGxmV3JKamJBZlNUeDVBNDdQY2ROYWhkNk0teEdibHJRaXJGYWVrRmM5UFhxN2FwdlVxUGpHWXBFYjUzRnBCR0JZLWFMQ21n?oc=5": "2026-12-22T02:46:11.504347+00:00",
+  "https://news.google.com/rss/articles/CBMisgFBVV95cUxQWmlpWjUtbk1ZLWp3SEVITnNNaElLeEVseXpoWXdUcTRuajJ1clE1R3UyeU5DcUk0dGowQ1ZyUktNdlZicVN0cUtPOVZXNjJ1S3VYV0x5UDBQQ21EcUh3bzhpUV82QW1wQTloMUNQQ1phbllrTWJ6aE80SVRJQ1pSQXZkX2Z5bGxLZVZSX3NEME1XbEVfekhicm5nVjJYTUtVZHItV0ZpRG9iUDJPWTNPR1ZB?oc=5": "2026-12-22T02:46:11.504347+00:00",
+  "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQcUl3ZUE0LW1DM1B0YVpwUlJwU3ZaNGFHXzQ0OThkTlRpZTFqR3RzZUlsWGJsNHphRjBhYkhIdTFJX2ZKdkh0Y2J1cHpPMkUyTDJNLVFmYmdZOERKUGV0VThTUk1yX2NXZXdwclRoeTlveDNNdXNjQlpRVkJHOFlJVXFLN0p3a1h4bHFTQmR3OWlobDBYWTk4R0IxT0k3Yzd2dzNxS3NoZ25UZGg4MGdnYVdudW1Kb2RmTExwRTJmYWxLSkRRdTZVRU9aMlR0VWp3Ync?oc=5": "2026-12-22T02:46:11.504347+00:00",
+  "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPV21yb2Q2UFphS2lLS3JUMFQyT1FyVHAyemcwcjJqb1dPMEIxU1pBcXZ4NHhmY25qNC1GaXVCcGRZb1V4TzRJbTkwUE5BMFhGY0FoNloyZkltWnBpeGdjeTVVNHktY3BPNXl4bzFYVmFRanpQSEhEdnAzQ0dfY2NqNHJFaVJGMkJxSkN5QzlUc2pYLU9tSnM2YUdBRXRLTmo2UzhDNHBmNTZqZw?oc=5": "2026-12-22T02:46:11.504347+00:00",
+  "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPRlJTT3lKUTlCMDdPNlczOHhPN2pzWkVfTnpjZWlRTkxaSWZsbUV0c1RHVVRnNnBPX2tHajF1VnNBUU5pZE1lOWhoZC15ZGRtX0E3V0xKamFkUG1uQmcxdmlHZmdjU2VNRGhhZ0ZnYWRtVjlILXdDZ2R0MEp0S1FJbC0xNEZTTXNvZGl2TUVtX2FkQzNqbDA1MlZPa01od3BlR1JNenFIaVNyTDA?oc=5": "2026-12-22T02:46:11.504347+00:00",
+  "https://news.google.com/rss/articles/CBMinAFBVV95cUxNVm9kM3V3amh6WmpKTno4ei1UXzhFYU5ZTmZSVjBSdk9zV21iNHJRMmZITnRMS2Y3ODhLQWhOanpsRWY5UDFmS2RmR3RSQ1JSbC1pNS1oMWMxYXdhVUNjVDZVc3ZQNEJVSl9DSlAxcVB3RkRfLVVzQnlxMExDRnlDLUNEN2p0ZVYwVlYzLW9ncWFMV054M21FSHVHX3I?oc=5": "2026-12-22T02:46:11.504347+00:00",
+  "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9QTE9CZjg4eDdXR1VaQnVlZTFiNkNzTkFHWlliWmRLcWNBYzFWVk9oaWR2QUhEaWJjcGJvSGFRTXFGOHZyU3lVak1NZVZPNUpBVndwbUlzbVNWY1RUUko2VXB3?oc=5": "2026-12-22T02:46:11.504347+00:00",
+  "https://news.google.com/rss/articles/CBMiywFBVV95cUxQdW1wbUl3OUR6WDBtb1B0SUxRYlFVdWNJSzJJSlJqa2NEVHFwOUNpaE92UHBTcUtsbU9NOFc5UEpCOVJIVmN1ODZ1aWZFX0JrMzR4ZFViLUo5UTZ1anBaam1yZlJ6WEZuOEx0YW9ENlpxb2lWYWRkMndSaGU3UEpRNE9XTFBOUG1sM2VmZTRoT2pGSGxUVmJqeG9jOERvNWszZ0JyZEQ4UUkxMW9RRzk1eElUZ2FYOU9nMXBZaWN1TG1oRlhud2RpcDFUcw?oc=5": "2026-12-22T02:46:11.504347+00:00",
+  "https://news.google.com/rss/articles/CBMieEFVX3lxTFBkdVZWSFlWTktOaDgyWmowaE1nU2FPTzZ2M190ckNfOU5ySlNMNXJ4RG0xZE5FaTV6SF9lVWNmZGFaRUcyeVhIdEJhTHhrSEZTLWdGd3FrNEVtOFNTRFNVdlM1Y3BvSnY1cUhQTTl1NkRKcXpqVHQtMQ?oc=5": "2026-12-22T02:46:11.504347+00:00",
+  "https://news.google.com/rss/articles/CBMitwFBVV95cUxNSUo0Q2pXckJRdFVUUTlnUndlWXJnd1lxWi1VbW9fQUtZZTN4c2F6alByQUp0RnFEczlhajdXWkRFZWpkSTlLQVJCOE9SR0RPby01c3JSNVRtRmdmdHcwcVBPSTJIbDhvX0M1amcwWlVOaTlzRWMyTmtvajRybVVyamlFMUFoSEhCZmJPb2Y2QWM0cjZWVzBKRTU1T0k4aEh6T2R0bzB4Y0M1SkJ3RzRNNDJMeWdYWGM?oc=5": "2026-12-22T02:46:11.504347+00:00",
+  "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBTWHR4M3JzYUpfbDZzb3VKdlBEbExvYWRRTmszZDZRTGFIN0tXVmVrN2NETEdCUVpTYVBaYzIzUEFFajN1RmFTSXA2MHVTWjRwdlpTU3NVTU1vWE0?oc=5": "2026-12-22T02:46:11.504347+00:00",
+  "https://news.google.com/rss/articles/CBMif0FVX3lxTE14MnZFaldtRVdjbUVMQzNZaF91V1pwUnA4TkVoN3c1U3BMeXJTeXZESExRWFZwZ2JxVllkYlFOdUpOdjdOSHd1bzE5X0toakZXSnBLQzMyaHR1cUozbWdBSG5sbmFaeXM2eEM1cVVZaWxISkstcXgxUW5CUm43VVU?oc=5": "2026-12-22T02:46:11.504347+00:00"
  }
 }
